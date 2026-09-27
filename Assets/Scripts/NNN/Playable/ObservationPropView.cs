@@ -36,7 +36,7 @@ namespace NNN
         {
             State = state;
             if (marker != null) { target = marker; Moves++; }
-            if (state == ScenePropState.Stored || state == ScenePropState.Hidden) gameObject.SetActive(false);
+            gameObject.SetActive(state != ScenePropState.Stored && state != ScenePropState.Hidden);
         }
         private void Update()
         { if (target != null) transform.position = Vector3.MoveTowards(transform.position, target.position, 4 * Time.unscaledDeltaTime); }

@@ -62,7 +62,8 @@ namespace NNN
             UpdateCamera();
             if (Controller == null || Controller.Simulator == null) return;
             DayText.text = "DAY " + Controller.Day.ToString("00") + " / " + Controller.Definition.CatName;
-            LocationText.text = Controller.Presentation.BackgroundId == "SHOPPING_STREET" ? "商店街" : "佐藤宅";
+            LocationText.text = !string.IsNullOrEmpty(Controller.Presentation.BackgroundLabel) ? Controller.Presentation.BackgroundLabel
+                : Controller.Presentation.BackgroundId == "SHOPPING_STREET" ? "商店街" : "佐藤宅";
             UpdateLog();
             CaptionText.text = CaptionsVisible && !Controller.ReviewVisible ? Controller.Presentation.Caption : "";
             DebugToggle.SetIsOnWithoutNotify(Controller.DebugVisible);

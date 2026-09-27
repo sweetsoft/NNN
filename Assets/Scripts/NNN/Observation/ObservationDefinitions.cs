@@ -104,15 +104,22 @@ namespace NNN
         public CatAdaptationState CatAdaptation;
         public HomePreparation AddHomePreparation;
         public HomePreparation RemoveHomePreparation;
-        /// <summary>指定された軸だけを実行中の関係状態へ反映する。</summary>
+        /// <summary>同居の遷移元は保持し、同じ差分の受容・準備を反映した状態で条件を検証する。</summary>
+        public bool CanApply(RelationshipState state)
+        {
+            if (state == null || (AddHomePreparation & RemoveHomePreparation) != HomePreparation.None) return false;
+            if (!SetCohabitation) return true;
+            var candidate = state.Clone();
+            if (SetHumanAcceptance) candidate.HumanAcceptance = HumanAcceptance;
+            candidate.HomeReadiness = (candidate.HomeReadiness | AddHomePreparation) & ~RemoveHomePreparation;
+            return !SetCohabitation || candidate.CanTransitionTo(Cohabitation);
+        }
+        /// <summary>検証が成功してから全軸を反映する。失敗時には元Stateを一切変更しない。</summary>
         public void Apply(RelationshipState state)
         {
             if (state == null) throw new ArgumentNullException(nameof(state));
-            if ((AddHomePreparation & RemoveHomePreparation) != HomePreparation.None)
-                throw new InvalidOperationException("The same preparation cannot be added and removed together.");
-            // 遷移前の条件を検証し、失敗時は他の状態軸も変更しない。
-            if (SetCohabitation && !state.CanTransitionTo(Cohabitation))
-                throw new InvalidOperationException("Normal events only advance one stage; living together requires prior acceptance and preparation. Dissolution requires a separate explicit API.");
+            if (!CanApply(state))
+                throw new InvalidOperationException("Illegal atomic relationship change: cohabitation advances one stage and requires final acceptance and complete preparation.");
             if (SetHumanToCat) state.HumanToCat = HumanToCat;
             if (SetCatWariness) state.CatWariness = CatWariness;
             if (SetCohabitation) state.Cohabitation = Cohabitation;

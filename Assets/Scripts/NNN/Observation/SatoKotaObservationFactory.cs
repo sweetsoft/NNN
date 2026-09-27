@@ -93,28 +93,45 @@ namespace NNN
             // 導入は Contact → Entry → Living の履歴で直列化する。
             // Simulatorは一日の候補を生成した時点の履歴を使うため、同じ日に連鎖して同居しない。
             var e = Major(r, Contact, "近く、平気。", 100, new[] { Trait(Affinity), Trait(Curiosity) },
-                L(17, "CAT_LOOK", "コタが佐藤を見て、自分から歩み寄る。"),
-                L(17.1f, "CAT_APPROACH", "コタが佐藤の足元まで近づく。"),
-                L(17.2f, "CAT_SNIFF", "コタが佐藤の靴の匂いを嗅ぐ。"),
-                L(17.3f, "CAT_RUB", "コタが佐藤の脚に頬をこすりつける。"),
-                L(17.4f, "HUMAN_CROUCH", "佐藤がしゃがむ。コタはすぐそばに残る。"));
+                S("STREET", 17, "HUMAN_WALK", "夕方、佐藤が自宅近くの住宅街を歩いて帰る。"),
+                S("STREET", 17.1f, "CAT_LOOK", "コタが佐藤を見て、自分から歩み寄る。"),
+                S("STREET", 17.2f, "CAT_APPROACH", "コタが佐藤の足元まで近づく。"),
+                S("STREET", 17.3f, "CAT_SNIFF", "コタが佐藤の靴の匂いを嗅ぐ。"),
+                S("STREET", 17.4f, "CAT_RUB", "コタが佐藤の脚に頬をこすりつける。"),
+                S("STREET", 17.5f, "HUMAN_CROUCH", "佐藤がしゃがむ。コタは逃げず、すぐそばに残る。"));
             e.StateChange = new RelationshipStateChange { SetHumanAcceptance = true, HumanAcceptance = HumanAcceptanceState.Tolerating,
                 SetCatWariness = true, CatWariness = CatWarinessState.Low, SetHumanToCat = true, HumanToCat = HumanToCatState.Approach };
             e.AddHistoryFlags.AddRange(new[] { RelationshipHistoryFlag.Seen, RelationshipHistoryFlag.Approached, RelationshipHistoryFlag.SniffedHuman });
             e = Major(r, Entry, "中、面白い。", 100, new[] { Happened(Contact), Trait(Indoor), Trait(Exploration) },
-                L(18, "CAT_ENTER_HOME", "コタが開いた玄関から家へ入る。"),
-                L(18.1f, "HUMAN_PLACE", "佐藤が食事・水・トイレ・寝床を準備し、危険な隙間を確かめる。"),
-                L(18.2f, "CAT_EXPLORE", "コタが部屋へ進み、家具の下や棚の匂いを嗅ぐ。"));
+                S("REUNION", 17, "HUMAN_LOOK", "帰宅途中の佐藤が、自宅近くで昨日の猫を見つける。"),
+                S("REUNION", 17.1f, "CAT_APPROACH", "コタが佐藤へ近づく。"),
+                S("REUNION", 17.2f, "HUMAN_WALK", "佐藤が自宅へ向かう。"),
+                S("REUNION", 17.3f, "CAT_FOLLOW", "コタが少し後ろをついていく。"),
+                S("ENTRANCE", 17.4f, "HUMAN_DOOR", "佐藤が玄関を開ける。コタも後ろまで来ている。"),
+                S("ENTRANCE", 17.5f, "HUMAN_WALK", "佐藤が室内へ入る。"),
+                S("ENTRANCE", 17.6f, "CAT_ENTER_HOME", "コタも自分から、佐藤について玄関を入る。"),
+                S("ENTRANCE", 17.7f, "HUMAN_REACT_SMALL", "佐藤が振り返り、入ってきたコタに少し驚く。"),
+                S("EXPLORE", 18, "CAT_EXPLORE", "猫用品のない部屋で、コタが家具の下をのぞく。"),
+                S("EXPLORE", 18.1f, "CAT_SNIFF", "コタが棚や家具の匂いを嗅ぐ。"),
+                S("EXPLORE", 18.2f, "CAT_WALK", "コタが部屋の奥へ進む。"),
+                S("EXPLORE", 18.3f, "HUMAN_LOOK", "佐藤は少し戸惑いながら、危険な場所へ入らないか見守る。"));
             e.StateChange = new RelationshipStateChange { SetCohabitation = true, Cohabitation = CohabitationState.Visiting,
                 SetHumanAcceptance = true, HumanAcceptance = HumanAcceptanceState.Welcoming, SetCatAdaptation = true,
-                CatAdaptation = CatAdaptationState.Exploring, AddHomePreparation = HomePreparation.All, SetHumanToCat = true, HumanToCat = HumanToCatState.Care };
+                CatAdaptation = CatAdaptationState.Exploring, SetHumanToCat = true, HumanToCat = HumanToCatState.Care };
             e.AddHistoryFlags.Add(RelationshipHistoryFlag.EnteredHome);
-            // 同居の成立だけを変更する。受容Welcoming・適応Exploring・警戒Lowは維持し、
-            // 同居したという事実から他の状態軸の最大値を推論しない。
+            // 用品の準備と就寝を一つのMajor Event内で観察する。最終状態を原子的に検証する。
             e = Major(r, Living, "ここ、好き。", 100, new[] { Happened(Entry) },
-                L(20, "HUMAN_PLACE", "佐藤が翌朝の食事を準備し、コタの寝床の脇を空ける。"),
-                L(20.1f, "CAT_REST", "コタが家の寝床で丸くなる。佐藤が通ると顔を上げる。"));
-            e.StateChange = new RelationshipStateChange { SetCohabitation = true, Cohabitation = CohabitationState.LivingTogether };
+                S("PREPARE", 17, "HUMAN_PLACE", "佐藤が猫用品を持って帰宅し、フードと水皿を用意する。"),
+                S("PREPARE", 17.1f, "HUMAN_PLACE", "猫トイレと簡単な寝床も置き、危険な隙間をふさぐ。"),
+                S("USE", 18, "CAT_EAT", "コタが用意された食事を食べる。"),
+                S("USE", 18.1f, "CAT_DRINK", "コタが水皿から水を飲む。"),
+                S("USE", 18.2f, "CAT_REST", "コタが部屋でひと休みする。"),
+                S("NIGHT", 22, "CAT_SLEEP", "夜、コタが用意された寝床で丸くなる。"),
+                S("NIGHT", 22.1f, "HUMAN_WALK", "佐藤が寝床の近くを通る。"),
+                S("NIGHT", 22.2f, "CAT_LOOK", "コタが顔を上げるが、逃げずにそのまま寝床にいる。"),
+                S("NIGHT", 22.3f, "CAT_SLEEP", "コタは再び目を閉じ、この家で夜を過ごす。"));
+            e.StateChange = new RelationshipStateChange { AddHomePreparation = HomePreparation.All,
+                SetCohabitation = true, Cohabitation = CohabitationState.LivingTogether };
             e.AddHistoryFlags.Add(RelationshipHistoryFlag.CohabitationStarted);
             Major(r, DeskTrouble, "あそこ、面白い。", 100, new[] { Happened(Living), Trait(Curiosity), Trait(Affinity), Trait(Exploration) },
                 L(18, "HUMAN_PC", "佐藤がPCで作業を始める。"), L(18.1f, "CAT_APPROACH", "コタが佐藤の作業机へ近づく。"),
@@ -162,9 +179,9 @@ namespace NNN
                 L(18.5f, "CAT_PAW", "コタが前足を伸ばし、作業中のペンを一本だけ床へ落とす。"),
                 L(18.6f, "HUMAN_LOOK", "佐藤がペンを見て、短く息をつく。"));
 
-            Normal(r, "KOTA_NORMAL_LOOK", "そば、見てた。", 40, L(8, "CAT_LOOK", "コタが佐藤の手元を見る。"), Happened(Contact));
-            Normal(r, "KOTA_NORMAL_GROOM", "なめた。", 35, L(12, "CAT_GROOM", "コタが前足を舐める。"), Happened(Contact));
-            Normal(r, "KOTA_NORMAL_EAT", "食べた。", 40, L(9, "CAT_EAT", "コタがごはんを食べ、水を飲む。"), Happened(Entry));
+            Normal(r, "KOTA_NORMAL_LOOK", "そば、見てた。", 40, L(8, "CAT_LOOK", "コタが佐藤の手元を見る。"), Happened(Living));
+            Normal(r, "KOTA_NORMAL_GROOM", "なめた。", 35, L(12, "CAT_GROOM", "コタが前足を舐める。"), Happened(Living));
+            Normal(r, "KOTA_NORMAL_EAT", "食べた。", 40, L(9, "CAT_EAT", "コタがごはんを食べ、水を飲む。"), Happened(Living));
             Normal(r, "KOTA_NORMAL_REST", "ここで寝た。", 40, L(14, "CAT_REST", "コタが家の寝床で休む。"), Happened(Living));
             // 部分改善を候補条件で表現する。遊ぶ時間ができると激しい夜の往復を外し、
             // 短い遊びを追加する。DeskVisitはDeskSpotだけで切り替え、遊び・タワーでは消さない。
@@ -192,6 +209,8 @@ namespace NNN
             var e = Major(r, id, report, priority, conditions, log); e.Category = ObservationEventCategory.Normal; e.Role = ObservationEventRole.Optional; e.Repeatable = true;
             r.CatReports.Last().Priority = 10;
         }
+        private static ObservationLogTemplate S(string scene, float time, string action, string text)
+        { var log = L(time, action, text); log.SceneId = scene; return log; }
         private static ObservationLogTemplate L(float time, string action, string text) => new ObservationLogTemplate
             { Time = time, Actor = action.StartsWith("HUMAN_") ? ObservationActor.Human : ObservationActor.Cat, ActionId = action, Text = text };
         private static ObservationEventCondition Happened(string id) => new ObservationEventCondition { Type = ObservationConditionType.EventOccurred, StringValue = id };

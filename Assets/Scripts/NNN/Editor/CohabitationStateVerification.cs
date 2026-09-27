@@ -10,6 +10,7 @@ namespace NNN.Editor
     {
         public static void Verify()
         {
+            VerifyAtomicPreparation();
             foreach (CohabitationState from in Enum.GetValues(typeof(CohabitationState)))
                 foreach (CohabitationState to in Enum.GetValues(typeof(CohabitationState)))
                 {
@@ -90,6 +91,45 @@ namespace NNN.Editor
             Debug.Log("NNN independent cohabitation state checks: PASS");
         }
 
+        private static void VerifyAtomicPreparation()
+        {
+            var change = new RelationshipStateChange { AddHomePreparation = HomePreparation.All,
+                SetCohabitation = true, Cohabitation = CohabitationState.LivingTogether };
+            var state = new RelationshipState { Cohabitation = CohabitationState.Visiting, HumanAcceptance = HumanAcceptanceState.Welcoming };
+            string before = state.ToString();
+            Check(change.CanApply(state) && state.ToString() == before, "Atomic candidate check must be pure.");
+            var route = ScriptableObject.CreateInstance<ObservationRouteDefinition>();
+            var definition = ScriptableObject.CreateInstance<ObservationEventDefinition>();
+            try
+            {
+                definition.StateChange = change;
+                var simulation = new ObservationSimulator(route, 0); simulation.BeginDay(1);
+                simulation.State.Relationship.Cohabitation = CohabitationState.Visiting;
+                simulation.State.Relationship.HumanAcceptance = HumanAcceptanceState.Welcoming;
+                Check(ObservationConditionEvaluator.Evaluate(definition, route, simulation.State), "Prepared-in-event start must be a candidate.");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(route); UnityEngine.Object.DestroyImmediate(definition); }
+            change.Apply(state);
+            Check(state.Cohabitation == CohabitationState.LivingTogether && state.HasPreparation(HomePreparation.All), "Atomic preparation/start");
+            foreach (int invalid in new[] { 0, 1, 2, 3, 4, 5 })
+            {
+                state = new RelationshipState { Cohabitation = CohabitationState.Visiting, HumanAcceptance = HumanAcceptanceState.Welcoming };
+                var bad = new RelationshipStateChange { AddHomePreparation = HomePreparation.All,
+                    SetCohabitation = true, Cohabitation = CohabitationState.LivingTogether,
+                    SetCatWariness = true, CatWariness = CatWarinessState.Relaxed };
+                if (invalid == 0) bad.AddHomePreparation = HomePreparation.All & ~HomePreparation.ToiletReady;
+                if (invalid == 1) state.HumanAcceptance = HumanAcceptanceState.Tolerating;
+                if (invalid == 2) state.Cohabitation = CohabitationState.Outside;
+                if (invalid == 3) bad.RemoveHomePreparation = HomePreparation.ToiletReady;
+                if (invalid == 4) { bad.SetHumanAcceptance = true; bad.HumanAcceptance = HumanAcceptanceState.Reluctant; }
+                if (invalid == 5) { state.HomeReadiness = HomePreparation.All; bad.AddHomePreparation = HomePreparation.None; bad.RemoveHomePreparation = HomePreparation.BasicSafetyReady; }
+                before = state.ToString(); Check(!bad.CanApply(state), "Illegal final state candidate " + invalid);
+                bool rejected = false;
+                try { bad.Apply(state); } catch (InvalidOperationException) { rejected = true; }
+                Check(rejected && state.ToString() == before, "Illegal final state mutated input " + invalid);
+            }
+            Debug.Log("ATOMIC COHABITATION: PASS / candidate purity / preparation+start / incomplete, acceptance, skip-stage and conflict rejection");
+        }
         public static void VerifyRoute(IList<DaySimulationResult> days)
         {
             Check(days[0].StateAfter.Cohabitation == CohabitationState.Outside, "DAY1 contact is not an indoor visit.");

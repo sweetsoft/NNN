@@ -35,8 +35,7 @@ namespace NNN
         {
             if (definition == null || state.CurrentDay < definition.EarliestDay || state.CurrentDay > definition.LatestDay) return false;
             if (!definition.Repeatable && state.OccurredEventIds.Contains(definition.Id)) return false;
-            if (definition.StateChange.SetCohabitation
-                && !state.Relationship.CanTransitionTo(definition.StateChange.Cohabitation)) return false;
+            if (!definition.StateChange.CanApply(state.Relationship)) return false;
             // Conditionsが空なら期間と単発性だけで候補化する。複数条件はすべて満たす必要がある。
             return definition.Conditions.All(condition => Evaluate(condition, route, state));
         }

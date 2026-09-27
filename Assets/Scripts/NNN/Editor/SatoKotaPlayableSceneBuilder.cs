@@ -100,6 +100,7 @@ namespace NNN.Editor
             var controller = new GameObject("GameController").AddComponent<SatoHachiPlayableController>();
             controller.Content = content; controller.Definition = d; controller.Presentation = presenter;
             var ui = new GameObject("UI - Observation Review Report Action Result").AddComponent<SatoHachiPlayableUI>(); ui.Controller = controller; ui.WorldCamera = camera; PlayableUGUILayout.Build(ui);
+            SatoKotaIntroSceneSetup.ConfigureScene(controller);
             EditorUtility.SetDirty(d); AssetDatabase.SaveAssets(); EditorSceneManager.SaveScene(scene, KotaScenePath);
             // 起動Sceneはコタ。既存のテストScene登録は保持する。
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(KotaScenePath, true) }
@@ -140,6 +141,7 @@ namespace NNN.Editor
             Stage(d, "KOTA_NORMAL_NEAR_DESK", "Cat_Spot"); Stage(d, "KOTA_NORMAL_REST", "Cat_Bed");
             Stage(d, K.NightRun, "Cat_Default", to: "Cat_DeskFloor");
             ConfigureIndependentScenes(d);
+            SatoKotaIntroPresentation.Configure(d);
             string[] ids = { K.EveningKnowledge, K.PlayKnowledge, K.VerticalKnowledge, K.ExplorationKnowledge, K.ProximityKnowledge,
                 K.PlayRoutine, K.VerticalRoute, K.Tower, K.DeskSpot, K.DeskCleared };
             string[] labels = { "夕方～夜に活発", "遊びへの反応が強い", "高い場所を好んで使う", "部屋を巡回する傾向", "佐藤の近くで過ごす傾向",

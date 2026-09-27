@@ -67,40 +67,13 @@ MonoBehaviour:
     Motion: 0
   - ActionId: HUMAN_REACT_SMALL
     Motion: 2
+  - ActionId: HUMAN_DOOR
+    Motion: 0
+  - ActionId: CAT_DRINK
+    Motion: 0
+  - ActionId: CAT_SLEEP
+    Motion: 0
   Stages:
-  - EventId: KOTA_FIRST_CONTACT
-    SceneId: 
-    BackgroundId: HOME
-    HumanStartPoint: Human_Door
-    HumanFacing: 0
-    CatStartPoint: Cat_Door
-    CatFacing: 0
-    CatDestination: 
-    PropSetups: []
-    EventCgId: 
-    TriggerStep: -1
-  - EventId: KOTA_ENTER_HOME
-    SceneId: 
-    BackgroundId: HOME
-    HumanStartPoint: Human_Door
-    HumanFacing: 0
-    CatStartPoint: Cat_Door
-    CatFacing: 0
-    CatDestination: 
-    PropSetups: []
-    EventCgId: 
-    TriggerStep: -1
-  - EventId: KOTA_START_COHABITATION
-    SceneId: 
-    BackgroundId: HOME
-    HumanStartPoint: Human_Default
-    HumanFacing: 0
-    CatStartPoint: Cat_Bed
-    CatFacing: 0
-    CatDestination: 
-    PropSetups: []
-    EventCgId: 
-    TriggerStep: -1
   - EventId: KOTA_DESK_INTERRUPTION
     SceneId: 
     BackgroundId: HOME_EVENING
@@ -264,6 +237,223 @@ MonoBehaviour:
     PropSetups: []
     EventCgId: 
     TriggerStep: -1
+  - EventId: KOTA_FIRST_CONTACT
+    SceneId: STREET
+    BackgroundId: RESIDENTIAL_EVENING
+    HumanStartPoint: Human_Return
+    HumanFacing: 0
+    CatStartPoint: Cat_Street
+    CatFacing: 0
+    CatDestination: 
+    PropSetups:
+    - PropId: FOOD_BOWL
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: WATER_BOWL
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: CAT_TOILET
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: CAT_BED
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    EventCgId: 
+    TriggerStep: -1
+  - EventId: KOTA_ENTER_HOME
+    SceneId: REUNION
+    BackgroundId: RESIDENTIAL_EVENING
+    HumanStartPoint: Human_Meet
+    HumanFacing: 0
+    CatStartPoint: Cat_Street
+    CatFacing: 0
+    CatDestination: 
+    PropSetups:
+    - PropId: FOOD_BOWL
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: WATER_BOWL
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: CAT_TOILET
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: CAT_BED
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    EventCgId: 
+    TriggerStep: -1
+  - EventId: KOTA_ENTER_HOME
+    SceneId: ENTRANCE
+    BackgroundId: HOME_ENTRANCE_EVENING
+    HumanStartPoint: Human_Threshold
+    HumanFacing: 0
+    CatStartPoint: Cat_Threshold
+    CatFacing: 0
+    CatDestination: 
+    PropSetups:
+    - PropId: FOOD_BOWL
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: WATER_BOWL
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: CAT_TOILET
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: CAT_BED
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    EventCgId: 
+    TriggerStep: -1
+  - EventId: KOTA_ENTER_HOME
+    SceneId: EXPLORE
+    BackgroundId: INTRO_HOME_EVENING
+    HumanStartPoint: Human_Inside
+    HumanFacing: 0
+    CatStartPoint: Cat_Inside
+    CatFacing: 0
+    CatDestination: 
+    PropSetups:
+    - PropId: FOOD_BOWL
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: WATER_BOWL
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: CAT_TOILET
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: CAT_BED
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    EventCgId: 
+    TriggerStep: -1
+  - EventId: KOTA_START_COHABITATION
+    SceneId: PREPARE
+    BackgroundId: INTRO_HOME_EVENING
+    HumanStartPoint: Human_Supplies
+    HumanFacing: 0
+    CatStartPoint: Cat_Inside
+    CatFacing: 0
+    CatDestination: 
+    PropSetups:
+    - PropId: FOOD_BOWL
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: WATER_BOWL
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: CAT_TOILET
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    - PropId: CAT_BED
+      PointId: 
+      State: 0
+      Visible: 0
+      RequiredWorldFlag: 
+    EventCgId: 
+    TriggerStep: -1
+  - EventId: KOTA_START_COHABITATION
+    SceneId: USE
+    BackgroundId: INTRO_HOME_EVENING
+    HumanStartPoint: Human_Inside
+    HumanFacing: 0
+    CatStartPoint: Cat_Food
+    CatFacing: 0
+    CatDestination: 
+    PropSetups:
+    - PropId: FOOD_BOWL
+      PointId: 
+      State: 0
+      Visible: 1
+      RequiredWorldFlag: 
+    - PropId: WATER_BOWL
+      PointId: 
+      State: 0
+      Visible: 1
+      RequiredWorldFlag: 
+    - PropId: CAT_TOILET
+      PointId: 
+      State: 0
+      Visible: 1
+      RequiredWorldFlag: 
+    - PropId: CAT_BED
+      PointId: 
+      State: 0
+      Visible: 1
+      RequiredWorldFlag: 
+    EventCgId: 
+    TriggerStep: -1
+  - EventId: KOTA_START_COHABITATION
+    SceneId: NIGHT
+    BackgroundId: INTRO_HOME_NIGHT
+    HumanStartPoint: Human_Inside
+    HumanFacing: 0
+    CatStartPoint: Cat_IntroBed
+    CatFacing: 0
+    CatDestination: 
+    PropSetups:
+    - PropId: FOOD_BOWL
+      PointId: 
+      State: 0
+      Visible: 1
+      RequiredWorldFlag: 
+    - PropId: WATER_BOWL
+      PointId: 
+      State: 0
+      Visible: 1
+      RequiredWorldFlag: 
+    - PropId: CAT_TOILET
+      PointId: 
+      State: 0
+      Visible: 1
+      RequiredWorldFlag: 
+    - PropId: CAT_BED
+      PointId: 
+      State: 0
+      Visible: 1
+      RequiredWorldFlag: 
+    EventCgId: 
+    TriggerStep: -1
   Information:
   - Id: KNOW_KOTA_HIGH_EVENING_ACTIVITY
     Label: "\u5915\u65B9\uFF5E\u591C\u306B\u6D3B\u767A"
@@ -286,33 +476,6 @@ MonoBehaviour:
   - Id: FRAGILE_DESK_OBJECTS_STORED
     Label: "\u58CA\u308C\u3084\u3059\u3044\u5C0F\u7269\u3092\u53CE\u7D0D"
   LogStages:
-  - EventId: KOTA_FIRST_CONTACT
-    SceneId: 
-    StepIndex: 1
-    Steps: []
-    CatMarker: 
-    CatDestination: Cat_NearHuman
-    HumanMarker: 
-    PropId: 
-    PropDestination: 
-  - EventId: KOTA_ENTER_HOME
-    SceneId: 
-    StepIndex: 0
-    Steps: []
-    CatMarker: 
-    CatDestination: Cat_Default
-    HumanMarker: 
-    PropId: 
-    PropDestination: 
-  - EventId: KOTA_ENTER_HOME
-    SceneId: 
-    StepIndex: 2
-    Steps: []
-    CatMarker: 
-    CatDestination: Cat_OtherSide
-    HumanMarker: 
-    PropId: 
-    PropDestination: 
   - EventId: KOTA_DESK_INTERRUPTION
     SceneId: 
     StepIndex: 1
@@ -622,12 +785,253 @@ MonoBehaviour:
     HumanMarker: 
     PropId: 
     PropDestination: 
+  - EventId: KOTA_FIRST_CONTACT
+    SceneId: STREET
+    StepIndex: 0
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_WALK
+      TargetPointId: Human_Meet
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_FIRST_CONTACT
+    SceneId: STREET
+    StepIndex: 2
+    Steps:
+    - Actor: 1
+      ActionId: CAT_APPROACH
+      TargetPointId: Cat_Meet
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_ENTER_HOME
+    SceneId: REUNION
+    StepIndex: 1
+    Steps:
+    - Actor: 1
+      ActionId: CAT_APPROACH
+      TargetPointId: Cat_Meet
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_ENTER_HOME
+    SceneId: REUNION
+    StepIndex: 2
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_WALK
+      TargetPointId: Human_Gate
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_ENTER_HOME
+    SceneId: REUNION
+    StepIndex: 3
+    Steps:
+    - Actor: 1
+      ActionId: CAT_FOLLOW
+      TargetPointId: Cat_Gate
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_ENTER_HOME
+    SceneId: ENTRANCE
+    StepIndex: 1
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_WALK
+      TargetPointId: Human_Inside
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_ENTER_HOME
+    SceneId: ENTRANCE
+    StepIndex: 2
+    Steps:
+    - Actor: 1
+      ActionId: CAT_ENTER_HOME
+      TargetPointId: Cat_Inside
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_ENTER_HOME
+    SceneId: EXPLORE
+    StepIndex: 0
+    Steps:
+    - Actor: 1
+      ActionId: CAT_EXPLORE
+      TargetPointId: Cat_UnderFurniture
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_ENTER_HOME
+    SceneId: EXPLORE
+    StepIndex: 1
+    Steps:
+    - Actor: 1
+      ActionId: CAT_SNIFF
+      TargetPointId: Cat_UnderFurniture
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_ENTER_HOME
+    SceneId: EXPLORE
+    StepIndex: 2
+    Steps:
+    - Actor: 1
+      ActionId: CAT_WALK
+      TargetPointId: Cat_ExploreBack
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_START_COHABITATION
+    SceneId: PREPARE
+    StepIndex: 0
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_PLACE
+      TargetPointId: 
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    - Actor: 0
+      ActionId: 
+      TargetPointId: 
+      TargetPropId: FOOD_BOWL
+      PropState: 0
+      DurationSeconds: 0.15
+    - Actor: 0
+      ActionId: 
+      TargetPointId: 
+      TargetPropId: WATER_BOWL
+      PropState: 0
+      DurationSeconds: 0.15
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_START_COHABITATION
+    SceneId: PREPARE
+    StepIndex: 1
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_PLACE
+      TargetPointId: 
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    - Actor: 0
+      ActionId: 
+      TargetPointId: 
+      TargetPropId: CAT_TOILET
+      PropState: 0
+      DurationSeconds: 0.15
+    - Actor: 0
+      ActionId: 
+      TargetPointId: 
+      TargetPropId: CAT_BED
+      PropState: 0
+      DurationSeconds: 0.15
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_START_COHABITATION
+    SceneId: USE
+    StepIndex: 1
+    Steps:
+    - Actor: 1
+      ActionId: CAT_WALK
+      TargetPointId: Cat_Water
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 0.5
+    - Actor: 1
+      ActionId: CAT_DRINK
+      TargetPointId: 
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_START_COHABITATION
+    SceneId: NIGHT
+    StepIndex: 1
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_WALK
+      TargetPointId: Human_PassBed
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.2
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
   WorldPropSetups:
   - PropId: FRAGILE
     PointId: Object_Storage
     State: 4
     Visible: 1
     RequiredWorldFlag: FRAGILE_DESK_OBJECTS_STORED
+  PreviewFirstSceneOnDayStart: 1
   GuidedActions:
   - SKIP
   - SKIP

@@ -75,8 +75,11 @@ namespace NNN
             // 当日の観察は一度だけ実行し、以降は確定したScenesを再生する。Viewで再抽選しない。
             Simulator.BeginDay(day);
             Presentation.SyncWorld(Simulator.State.WorldFlags);
+            Presentation.SyncPreparation(Simulator.State.Relationship.HomeReadiness);
             while (Simulator.GenerateNextEvent() != null) Simulator.ExecuteNextEvent();
-            Scenes = Simulator.GetObservationScenes(); Presentation.ResetDay(); nextAuto = Time.unscaledTime + 0.9f;
+            Scenes = Simulator.GetObservationScenes(); Presentation.ResetDay();
+            if (Definition.PreviewFirstSceneOnDayStart && Scenes.Count > 0) Presentation.SetupScene(Scenes[0]);
+            nextAuto = Time.unscaledTime + 0.9f;
         }
         private void Update()
         {

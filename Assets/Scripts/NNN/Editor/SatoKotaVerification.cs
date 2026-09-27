@@ -51,11 +51,24 @@ namespace NNN.Editor
                     string shown = string.Join(" ", review.Updates.Concat(review.Changes).Select(x => x.Text)) + review.CurrentQuestion;
                     string all = shown + string.Join(" ", route.Actions.Select(x => x.Id + x.DisplayName)) + string.Join(" ", sim.State.PlayerKnowledgeFlags);
                     Check(!new[] { "HARNESS", "SHOPPING", "ShortTrip", "商店街", "ハーネス", "キャリー", "大通り", "細道" }.Any(x => all.IndexOf(x, StringComparison.OrdinalIgnoreCase) >= 0), "Outdoor contamination");
-                    if (day == 2) Check(sim.State.Relationship.Cohabitation == CohabitationState.Visiting, "DAY2 Visiting");
-                    if (day == 3) Check(sim.State.Relationship.Cohabitation == CohabitationState.LivingTogether
+                    if (day == 1) Check(sim.DayContext.ExecutedEventIds.Contains(K.Contact)
+                        && sim.State.Relationship.Cohabitation == CohabitationState.Outside
+                        && !sim.State.HistoryFlags.Contains(RelationshipHistoryFlag.EnteredHome)
+                        && sim.State.Relationship.HomeReadiness == HomePreparation.None, "DAY1 outside contact only");
+                    if (day == 2) Check(sim.DayContext.ExecutedEventIds.Contains(K.Entry)
+                        && sim.State.Relationship.Cohabitation == CohabitationState.Visiting
+                        && sim.State.Relationship.HumanAcceptance == HumanAcceptanceState.Welcoming
+                        && sim.State.Relationship.CatAdaptation == CatAdaptationState.Exploring
+                        && sim.State.Relationship.HumanToCat == HumanToCatState.Care
+                        && sim.State.HistoryFlags.Contains(RelationshipHistoryFlag.EnteredHome)
+                        && sim.State.Relationship.HomeReadiness == HomePreparation.None
+                        && !shown.Contains("準備した"), "DAY2 unprepared entry");
+                    if (day <= 3) Check(scenes.Count == (day == 1 ? 1 : 3), "Intro scene coverage");
+                    if (day == 3) Check(sim.State.Relationship.HasPreparation(HomePreparation.All) && sim.DayContext.ExecutedEventIds.Contains(K.Living)
+                        && sim.State.Relationship.Cohabitation == CohabitationState.LivingTogether
                         && sim.State.Relationship.HumanAcceptance == HumanAcceptanceState.Welcoming
                         && sim.State.Relationship.CatAdaptation == CatAdaptationState.Exploring, "Independent DAY3 state");
-                    if (day == 4) Check(review.CurrentQuestion == "なぜコタは作業中の机へ何度も来る？"
+                    if (day == 4) Check(sim.DayContext.ExecutedEventIds.Contains(K.DeskTrouble) && review.CurrentQuestion == "なぜコタは作業中の机へ何度も来る？"
                         && !shown.Contains("遊び不足") && !shown.Contains("高所欲求") && !shown.Contains("そばにいたい"), "DAY4 premature diagnosis");
                     if (policy == 0 && (day == 6 || day == 8)) Check(review.Changes.Count == 2, "Partial change comparison");
                     sim.CompleteCatReport(); baseline.CompleteCatReport();

@@ -7,7 +7,7 @@ namespace NNN
 {
     [Serializable] public sealed class WorldVisibilityBinding { public string Flag; public GameObject Target; public bool HideWhenSet; }
     /// <summary>複数Idから同じPlaceholderを参照してもよい。将来はStage Assetの背景へ差し替えられる。</summary>
-    [Serializable] public sealed class BackgroundVariantBinding { public string Id; public GameObject Root; }
+    [Serializable] public sealed class BackgroundVariantBinding { public string Id; public GameObject Root; public string DisplayName; }
 
     /// <summary>独立した短い生活場面の再生。位置・姿勢・小物状態を前Sceneから継承しない。</summary>
     public sealed class ObservationScenePresenter : MonoBehaviour
@@ -18,6 +18,11 @@ namespace NNN
         public GameObject ShoppingStreet;
         public List<BackgroundVariantBinding> Backgrounds = new List<BackgroundVariantBinding>();
         public List<WorldVisibilityBinding> WorldProps = new List<WorldVisibilityBinding>();
+        [Serializable] public sealed class PreparationPropBinding { public HomePreparation Required; public ObservationPropView Prop; }
+        public List<PreparationPropBinding> PreparationProps = new List<PreparationPropBinding>();
+        private HomePreparation preparationSnapshot;
+        public void SyncPreparation(HomePreparation preparation) => preparationSnapshot = preparation;
+        public string BackgroundLabel => Backgrounds.Find(x => x.Id == BackgroundId)?.DisplayName;
         public List<ObservationPropView> Props = new List<ObservationPropView>();
         // Simulatorのコレクションを保持せずコピーする。Presenterに書き戻し経路はない。
         private readonly HashSet<string> worldFlags = new HashSet<string>();
@@ -72,6 +77,10 @@ namespace NNN
             // デフォルト -> World由来Setup -> Scene Setup -> World表示制約の順。
             // 前SceneでFallenやStoredになったことは、この再構成には影響しない。
             foreach (var prop in Props) prop.ResetProp();
+            // 朝の準備状態は値コピー。場面Setupで準備途中を演出しても世界状態へ書き戻さない。
+            foreach (var preparation in PreparationProps)
+                if (preparation.Prop != null) preparation.Prop.ApplySetup(preparation.Prop.RestMarker, ScenePropState.Normal,
+                    (preparationSnapshot & preparation.Required) == preparation.Required);
             ApplySetups(Actions.Definition.WorldPropSetups);
             SetBackground(binding.BackgroundId);
             Actions.Human.ResetPose(); Actions.Cat.ResetPose();

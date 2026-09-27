@@ -45,7 +45,11 @@ namespace NNN.Editor
                 Check(humanModel != null, "Human prefab reference");
                 humanAnimationAdvanced |= humanModel.MasterAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime > .02f;
                 Check(c.Route.Cat.Id == "CAT_KOTA" && c.Definition.CatName == "コタ", "Wrong demo content");
-                Check(c.Presentation.BackgroundId.StartsWith("HOME"), "Outdoor background");
+                Check(c.Presentation.BackgroundId.StartsWith("HOME") || c.Presentation.BackgroundId.StartsWith("INTRO_HOME")
+                    || (c.Day <= 2 && c.Presentation.BackgroundId == "RESIDENTIAL_EVENING"), "Unexpected background");
+                if (c.Day <= 2) Check(c.Presentation.PreparationProps.All(x => !x.Prop.gameObject.activeInHierarchy), "Early cat supplies");
+                if (c.Presentation.EventId == K.Living && (c.Presentation.SceneId == "USE" || c.Presentation.SceneId == "NIGHT"))
+                    Check(c.Presentation.PreparationProps.All(x => x.Prop.gameObject.activeInHierarchy), "DAY3 supplies visible");
                 Check(string.IsNullOrEmpty(c.Error), c.Error);
                 foreach (var prop in c.Presentation.WorldProps)
                 {
@@ -113,7 +117,7 @@ namespace NNN.Editor
                 }
                 foreach (var stage in c.Definition.LogStages)
                 {
-                    Check(c.Route.Events.Any(x => x.Id == stage.EventId && x.Logs.Count > stage.StepIndex), "Invalid log binding");
+                    Check(c.Route.Events.Any(x => x.Id == stage.EventId && x.Logs.Count(log => (log.SceneId ?? "") == (stage.SceneId ?? "")) > stage.StepIndex), "Invalid log binding");
                     foreach (var marker in new[] { stage.CatMarker, stage.CatDestination, stage.HumanMarker, stage.PropDestination }.Where(x => !string.IsNullOrEmpty(x)))
                         Check(c.Presentation.Markers.Find(marker) != null, "Missing marker " + marker);
                     foreach (var step in stage.Steps)

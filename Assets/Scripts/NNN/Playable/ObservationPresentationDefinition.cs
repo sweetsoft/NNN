@@ -66,6 +66,7 @@ namespace NNN
         public List<InformationLabel> Information = new List<InformationLabel>();
         public List<LogStageBinding> LogStages = new List<LogStageBinding>();
         public List<ScenePropSetup> WorldPropSetups = new List<ScenePropSetup>();
+        public bool PreviewFirstSceneOnDayStart;
         public List<string> GuidedActions = new List<string>();
         public string HumanName = "佐藤";
         public string CatName = "ハチ";

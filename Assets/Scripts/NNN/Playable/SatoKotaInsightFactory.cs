@@ -15,9 +15,9 @@ namespace NNN
             var list = new List<ObservationInsightDefinition>();
             var d = Add(list, Contact, "コタはこの人と、どこまで近づける？", "コタは自分から佐藤に近づき、脚に頬を寄せた", "佐藤がしゃがんでも、そばに残った");
             Change(d, "NEW 佐藤との接触が始まった");
-            d = Add(list, Entry, "コタはこの家をどう使う？", "コタが佐藤宅へ入り、家具の周りを探索した", "佐藤は食事・水・トイレ・寝床を準備した");
+            d = Add(list, Entry, "コタはこの家をどう使う？", "昨日会ったコタが佐藤についてきて、自分から家に入った", "猫用品のない部屋を探索し、佐藤は見守った");
             Change(d, "NEW 室内へ入った", InsightComparison.CohabitationChanged);
-            d = Add(list, Living, "一緒に暮らすと、どんなことが起きる？", "佐藤が翌朝の世話を準備した", "コタは家の寝床で休んだ");
+            d = Add(list, Living, "一緒に暮らすと、どんなことが起きる？", "佐藤が食事・水皿・トイレ・寝床を用意した", "コタは用品を使い、家の寝床で夜を過ごした");
             Change(d, "↑ 滞在から同居へ進んだ", InsightComparison.CohabitationChanged);
             d = Add(list, DeskTrouble, "なぜコタは作業中の机へ何度も来る？", "コタは作業机へ何度も近づいた", "机の小物を前足で落とした");
             Change(d, "NEW 同居後の生活トラブルを確認");
