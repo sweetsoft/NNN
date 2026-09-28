@@ -15,6 +15,7 @@ namespace NNN
         public Canvas Canvas;
         public RawImage ObservationImage;
         public Text DayText, TimeText, LocationText, CaptionText, PhaseText, BodyText, DetailText, LogText, DebugText, ErrorText;
+        public Text HumanLineText;
         public Button NextButton, GuidedButton;
         public Button[] ActionButtons;
         public Toggle DebugToggle, AutoToggle, GuidedToggle, CaptionToggle;
@@ -30,6 +31,7 @@ namespace NNN
         private void Awake()
         {
             if (Canvas == null) PlayableUGUILayout.Build(this);
+            PlayableUGUILayout.EnsureHumanLine(this);
             runtimeFont = Font.CreateDynamicFontFromOSFont(new[] { "Yu Gothic", "Meiryo", "Arial" }, 22);
             foreach (var label in Canvas.GetComponentsInChildren<Text>(true)) label.font = runtimeFont;
             NextButton.onClick.AddListener(() => { if (Controller.SliceComplete) Controller.Restart(); else Controller.Advance(); });
@@ -64,6 +66,10 @@ namespace NNN
             DayText.text = "DAY " + Controller.Day.ToString("00") + " / " + Controller.Definition.CatName;
             LocationText.text = !string.IsNullOrEmpty(Controller.Presentation.BackgroundLabel) ? Controller.Presentation.BackgroundLabel
                 : Controller.Presentation.BackgroundId == "SHOPPING_STREET" ? "商店街" : "佐藤宅";
+            var line = Controller.Presentation.CurrentLine;
+            bool showLine = line != null && Controller.Phase == ObservationDayPhase.Observing && Controller.SceneIndex >= 0 && !Controller.ReviewVisible;
+            HumanLineText.transform.parent.gameObject.SetActive(showLine);
+            HumanLineText.text = showLine ? FormatLine(line) : "";
             UpdateLog();
             CaptionText.text = CaptionsVisible && !Controller.ReviewVisible ? Controller.Presentation.Caption : "";
             DebugToggle.SetIsOnWithoutNotify(Controller.DebugVisible);
@@ -155,6 +161,12 @@ namespace NNN
             if (value == lastLog) return;
             lastLog = value; LogText.text = value;
             UnityEngine.Canvas.ForceUpdateCanvases(); LogScroll.verticalNormalizedPosition = 0;
+        }
+        private string FormatLine(PresentationLine line)
+        {
+            string name = line.Speaker == PresentationSpeaker.Human ? Controller.Definition.HumanName : Controller.Definition.CatName;
+            string kind = line.LineType == PresentationLineType.Mutter ? " · 独り言" : line.LineType == PresentationLineType.Thought ? " · 心の声" : "";
+            return name + kind + "\n" + (line.LineType == PresentationLineType.Thought ? "（" + line.Text + "）" : "「" + line.Text + "」");
         }
         private static string Clock(float hours)
         {

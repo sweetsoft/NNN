@@ -107,6 +107,36 @@ namespace NNN.Editor
                 p.SetupScene(Scene(K.DeskTrouble));
                 Check(At(cat.transform, p, "Cat_DeskFloor"), "Following endpoint not inherited");
                 Check(Signature(c) == before, "Presentation changed Simulation state");
+                // Lineのない旧Sceneと、同じ事実に複数Lineを重ねたSceneを比較する。
+                var reaction = Scene("LINE_TEST");
+                reaction.Logs.Add(new ObservationLogEntry { Actor = ObservationActor.Human, ActionId = "HUMAN_LOOK", Text = "事実のみ" });
+                definition.LogStages.Add(new LogStageBinding { EventId = "LINE_TEST", StepIndex = 0, Steps = new List<PresentationStep> {
+                    new PresentationStep { Line = new PresentationLine { Text = "反応1", DurationSeconds = 5 } },
+                    new PresentationStep { Line = new PresentationLine { Speaker = PresentationSpeaker.Cat, LineType = PresentationLineType.Thought, Text = "反応2" } } } });
+                var heard = new List<string>();
+                Action<PresentationLine> listener = line => heard.Add(line.Text);
+                p.LinePresented += listener;
+                p.PlayScene(reaction, false);
+                Check(p.CurrentLine.Text == "反応1" && p.LineTimer > 4 && p.Caption == "事実のみ", "Normal line duration/caption");
+                p.SetupScene(Scene(K.Entry, "ENTRANCE"));
+                Check(p.CurrentLine == null && p.LineTimer == 0, "Scene line reset");
+                p.PlayScene(reaction, false); p.ResetDay();
+                Check(p.CurrentLine == null && p.LineTimer == 0, "Day line reset");
+                heard.Clear(); p.PlayScene(reaction, true);
+                while (p.IsPlaying) yield return null;
+                Check(heard.SequenceEqual(new[] { "反応1", "反応2" }) && p.CurrentLine == null, "Multiple lines per log / end clear");
+                p.LinePresented -= listener;
+                definition.LogStages.RemoveAll(x => x.EventId == "LINE_TEST");
+                p.PlayScene(reaction, true);
+                while (p.IsPlaying) yield return null;
+                Check(p.CurrentLine == null && p.Caption == "事実のみ" && Signature(c) == before, "Missing line / Simulation isolation");
+                var hachi = SatoHachiObservationFactory.CreateRoute().Events.First(x => x.Logs.Count > 0);
+                var legacy = Scene(hachi.Id); legacy.Logs.AddRange(hachi.Logs.Select(x =>
+                    new ObservationLogEntry { Actor = x.Actor, ActionId = x.ActionId, Text = x.Text }));
+                p.PlayScene(legacy, true);
+                while (p.IsPlaying) yield return null;
+                Check(p.CurrentLine == null && Signature(c) == before, "Hachi no-line scene compatibility");
+                Debug.Log("HUMAN LINE ISOLATION: PASS / scene / day / duration / multiple lines / no-line Hachi / Simulation state");
                 Debug.Log("PRESENTATION V0.2: PASS / Scene independence / prop reset / world snapshot / isolation / SceneId / caption / DAY4 DAY11 setup / DAY9 follow / CG hook / legacy fallback.");
             }
             finally

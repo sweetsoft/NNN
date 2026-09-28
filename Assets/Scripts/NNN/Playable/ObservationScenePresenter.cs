@@ -32,6 +32,17 @@ namespace NNN
             foreach (var binding in WorldProps)
                 if (binding.Target != null) binding.Target.SetActive(worldFlags.Contains(binding.Flag) != binding.HideWhenSet);
         }
+        public PresentationLine CurrentLine { get; private set; }
+        public float LineTimer { get; private set; }
+        public event Action<PresentationLine> LinePresented;
+        public void ClearLine() { CurrentLine = null; LineTimer = 0; }
+        private void Update()
+        {
+            if (CurrentLine == null) return;
+            LineTimer = Mathf.Max(0, LineTimer - Time.unscaledDeltaTime);
+            if (LineTimer == 0) ClearLine();
+        }
+        private void OnDisable() { Stop(); }
         public string Caption { get; private set; }
         public string BackgroundId { get; private set; } = "HOME";
         public string EventId { get; private set; }
@@ -54,6 +65,7 @@ namespace NNN
         /// <summary>Coroutineだけでなく、途中のActor/Prop移動も打ち切る。</summary>
         public void Stop()
         {
+            ClearLine();
             if (sequence != null) StopCoroutine(sequence); sequence = null;
             if (Actions != null) { Actions.Human.ResetPose(); Actions.Cat.ResetPose(); }
             foreach (var prop in Props) prop.StopMotion();
@@ -138,7 +150,15 @@ namespace NNN
                         if (!string.IsNullOrEmpty(step.ActionId)) Actions.Play(step.Actor, step.ActionId, Marker(step.TargetPointId));
                         if (!string.IsNullOrEmpty(step.TargetPropId))
                             Props.Find(x => x.Id == step.TargetPropId)?.MoveTo(Marker(step.TargetPointId), step.PropState);
-                        yield return new WaitForSecondsRealtime(fast ? .7f / logs.Count / stage.Steps.Count : Mathf.Max(.05f, step.DurationSeconds));
+                        float duration = Mathf.Max(.05f, step.DurationSeconds);
+                        if (step.Line != null && !string.IsNullOrWhiteSpace(step.Line.Text))
+                        {
+                            CurrentLine = step.Line;
+                            LineTimer = fast ? .01f : Mathf.Max(.1f, step.Line.DurationSeconds);
+                            duration = Mathf.Max(duration, LineTimer);
+                            LinePresented?.Invoke(step.Line);
+                        }
+                        yield return new WaitForSecondsRealtime(fast ? .7f / logs.Count / stage.Steps.Count : duration);
                     }
                 }
                 else
@@ -154,7 +174,7 @@ namespace NNN
                     EventCgRequested?.Invoke(CurrentEventCgId);
                 }
             }
-            sequence = null;
+            ClearLine(); sequence = null;
         }
     }
 }

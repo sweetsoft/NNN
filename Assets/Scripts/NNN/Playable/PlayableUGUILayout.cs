@@ -56,6 +56,14 @@ namespace NNN
             // Space/EnterはControllerが処理する。uGUI Submitとの二重進行を防ぐ。
             Object.FindFirstObjectByType<EventSystem>().sendNavigationEvents = false;
         }
+        // 既存のレイアウトを再生成せず、観察画面内に独立した反応欄だけ追加する。
+        public static void EnsureHumanLine(SatoHachiPlayableUI ui)
+        {
+            if (ui.HumanLineText != null) return;
+            var panel = Panel(ui.ObservationImage.transform, "Human Line", 20, 578, 1048, 86, new Color(.98f, .96f, .9f, .94f));
+            ui.HumanLineText = Label(panel, "Reaction", 18, 8, 1012, 70, 25);
+            panel.gameObject.SetActive(false);
+        }
         public static void EnsureDisplayCamera(SatoHachiPlayableUI ui)
         {
             // WorldCameraはオフスクリーン出力。Display側にもCameraを置き、Game Viewの

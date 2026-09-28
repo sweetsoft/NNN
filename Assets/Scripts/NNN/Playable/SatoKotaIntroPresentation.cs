@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using static NNN.SatoKotaObservationFactory;
 
 namespace NNN
@@ -12,6 +13,9 @@ namespace NNN
             d.Stages.RemoveAll(x => x.EventId == Contact || x.EventId == Entry || x.EventId == Living);
             d.LogStages.RemoveAll(x => x.EventId == Contact || x.EventId == Entry || x.EventId == Living);
             d.PreviewFirstSceneOnDayStart = true;
+            foreach (var binding in d.LogStages.Where(x => x.EventId == DeskTrouble))
+                binding.Steps.RemoveAll(x => x.Line != null &&
+                    (x.Line.Text == "そこは仕事するところ" || x.Line.Text == "……また来た"));
             foreach (var id in new[] { "HUMAN_DOOR", "CAT_DRINK", "CAT_SLEEP" })
                 if (!d.Actions.Exists(x => x.ActionId == id)) d.Actions.Add(new ActionMotionBinding { ActionId = id, Motion = ActorMotion.Idle });
             Stage(d, Contact, "STREET", "RESIDENTIAL_EVENING", "Human_Return", "Cat_Street");
@@ -35,6 +39,28 @@ namespace NNN
             Step(d, Living, "USE", 1, Act(ObservationActor.Cat, "CAT_WALK", "Cat_Water", .5f), Act(ObservationActor.Cat, "CAT_DRINK"));
             Stage(d, Living, "NIGHT", "INTRO_HOME_NIGHT", "Human_Inside", "Cat_IntroBed", true);
             Step(d, Living, "NIGHT", 1, Act(ObservationActor.Human, "HUMAN_WALK", "Human_PassBed"));
+            AddLine(d, Contact, "STREET", 2, "……人懐っこいな");
+            AddLine(d, Entry, "REUNION", 0, "あ、昨日の猫");
+            AddLine(d, Entry, "REUNION", 3, "……ついてくるの？", PresentationLineType.Spoken);
+            AddLine(d, Entry, "ENTRANCE", 2, "え、ちょっと", PresentationLineType.Spoken);
+            AddLine(d, Entry, "EXPLORE", 3, "……どうしよう");
+            AddLine(d, Living, "PREPARE", 1, "とりあえず、これくらいあれば……");
+            AddLine(d, Living, "NIGHT", 3, "帰る気、ないのかな");
+            AddLine(d, DeskTrouble, "", 2, "そこは仕事するところ", PresentationLineType.Spoken);
+            AddLine(d, DeskTrouble, "", 5, "……また来た");
+        }
+        private static void AddLine(ObservationPresentationDefinition d, string e, string scene, int index, string text,
+            PresentationLineType type = PresentationLineType.Mutter)
+        {
+            var binding = d.FindStep(e, scene, index);
+            if (binding == null) { binding = new LogStageBinding { EventId = e, SceneId = scene, StepIndex = index }; d.LogStages.Add(binding); }
+            // 旧fallbackの動作を保持してから反応を後置。Simulationの事実ログは読むだけ。
+            if (binding.Steps.Count == 0)
+            {
+                var log = CreateRoute().Events.Single(x => x.Id == e).Logs.Where(x => (x.SceneId ?? "") == scene).ElementAt(index);
+                binding.Steps.Add(Act(log.Actor, log.ActionId, binding.CatDestination, 1.5f));
+            }
+            binding.Steps.Add(new PresentationStep { Line = new PresentationLine { Text = text, LineType = type, DurationSeconds = 2.5f } });
         }
         private static void Stage(ObservationPresentationDefinition d, string e, string scene, string background, string human, string cat, bool supplies = false)
         {

@@ -7,6 +7,16 @@ namespace NNN
 {
     public enum ActorMotion { Idle, Walk, Look, Sit, Crouch, Phone, Place, Hold, Meow, Paw, Jump, Groom, Eat }
     [Serializable] public sealed class ActionMotionBinding { public string ActionId; public ActorMotion Motion; }
+    public enum PresentationSpeaker { Human, Cat }
+    public enum PresentationLineType { Spoken, Mutter, Thought }
+    /// <summary>観察事実と独立した短い反応。Simulationへの効果は持たない。</summary>
+    [Serializable] public sealed class PresentationLine
+    {
+        public PresentationSpeaker Speaker;
+        public PresentationLineType LineType;
+        public string Text;
+        public float DurationSeconds = 2.5f;
+    }
     public enum ActorFacing { Default, Left, Right }
     public enum ScenePropState { Normal, Moved, Fallen, Tipped, Stored, Hidden }
     /// <summary>Scene内だけの小物状態。RequiredWorldFlagは読み取り条件で、フラグを作成しない。</summary>
@@ -27,6 +37,7 @@ namespace NNN
         public string TargetPropId;
         public ScenePropState PropState = ScenePropState.Moved;
         public float DurationSeconds = .75f;
+        public PresentationLine Line;
     }
     [Serializable] public sealed class SceneStageBinding
     {

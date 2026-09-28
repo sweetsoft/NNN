@@ -19,6 +19,7 @@ namespace NNN.Editor
             var scene = EditorSceneManager.OpenScene(SatoKotaPlayableSceneBuilder.KotaScenePath);
             var c = UnityEngine.Object.FindFirstObjectByType<SatoHachiPlayableController>();
             SatoKotaIntroPresentation.Configure(c.Definition);
+            PlayableUGUILayout.EnsureHumanLine(UnityEngine.Object.FindFirstObjectByType<SatoHachiPlayableUI>());
             ConfigureScene(c); EditorUtility.SetDirty(c.Definition);
             EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene); AssetDatabase.SaveAssets();
         }

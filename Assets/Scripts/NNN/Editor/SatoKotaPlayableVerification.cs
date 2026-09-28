@@ -20,6 +20,8 @@ namespace NNN.Editor
         private const string Key = "NNN.KotaPlayableVerification";
         private static double deadline;
         private static bool humanAnimationAdvanced;
+        private static readonly System.Collections.Generic.List<string> lines = new System.Collections.Generic.List<string>();
+        private static bool listening;
         private static readonly System.Collections.Generic.HashSet<Sprite> idleFrames = new System.Collections.Generic.HashSet<Sprite>();
         static SatoKotaPlayableVerification() { EditorApplication.update += Tick; }
         /// <summary>Scene生成は別の検証入口が担当する。ここでは保存済みSceneの参照切れも検出する。</summary>
@@ -37,6 +39,13 @@ namespace NNN.Editor
                 Check(EditorApplication.timeSinceStartup < deadline, "Kota playable timeout");
                 var c = UnityEngine.Object.FindFirstObjectByType<SatoHachiPlayableController>();
                 if (c == null || c.Simulator == null) return;
+                if (!listening)
+                {
+                    listening = true;
+                    c.Presentation.LinePresented += line => lines.Add(c.Day + ":" + line.Text);
+                }
+                if (c.Phase != ObservationDayPhase.Observing || c.SceneIndex < 0)
+                    Check(c.Presentation.CurrentLine == null && c.Presentation.LineTimer == 0, "Human Line leaked outside observation");
                 var sprite = c.Presentation.Actions.Cat.SpriteAnimation;
                 Check(sprite != null && sprite.Renderer != null && sprite.Renderer.sprite != null, "Cat sprite references");
                 if (sprite.CurrentClip == sprite.Idle) idleFrames.Add(sprite.Renderer.sprite);
@@ -60,6 +69,9 @@ namespace NNN.Editor
                     Check(prop.Target.activeSelf == (allowed && !temporaryHidden), "World prop visibility");
                 }
                 if (!c.SliceComplete) return;
+                Check(lines.SequenceEqual(new[] { "1:……人懐っこいな", "2:あ、昨日の猫", "2:……ついてくるの？", "2:え、ちょっと", "2:……どうしよう",
+                    "3:とりあえず、これくらいあれば……", "3:帰る気、ないのかな", "4:そこは仕事するところ", "4:……また来た" }), "Human Line occurrence/order");
+                Debug.Log("HUMAN LINE: PASS / DAY1-4 order / fast occurrence / review and day isolation");
                 Check(humanAnimationAdvanced, "Stepped human animation must advance during Play Mode");
                 HumanPrefabSceneSetup.Verify(c.Presentation.Actions.Human);
                 Check(idleFrames.Count > 1, "Idle sprite frames must advance during Play Mode");
