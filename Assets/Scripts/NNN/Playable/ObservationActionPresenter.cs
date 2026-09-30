@@ -10,7 +10,7 @@ namespace NNN {
         public void Play(ObservationLogEntry log, Transform catDestination)
             => Play(log.Actor, log.ActionId, log.Actor == ObservationActor.Cat ? catDestination : null);
         /// <summary>Presentation専用Actionにも対応する。渡されたLogを変更しない。</summary>
-        public void Play(ObservationActor actorKind, string actionId, Transform destination)
+        public void Play(ObservationActor actorKind, string actionId, Transform destination, bool faceMovement = true)
         {
             var actor = actorKind == ObservationActor.Cat ? Cat : actorKind == ObservationActor.Human ? Human : null;
             if (actor == null) return;
@@ -19,7 +19,7 @@ namespace NNN {
             string visualAction = actor == Cat && motion == ActorMotion.Jump && destination != null &&
                 destination.position.y < actor.transform.position.y - .01f ? "CAT_JUMP_DOWN" : actionId;
             actor.PlayAction(motion, visualAction);
-            if (motion == ActorMotion.Walk || motion == ActorMotion.Jump) actor.MoveTo(destination);
+            if (motion == ActorMotion.Walk || motion == ActorMotion.Jump) actor.MoveTo(destination, faceMovement);
         }
     }
 }

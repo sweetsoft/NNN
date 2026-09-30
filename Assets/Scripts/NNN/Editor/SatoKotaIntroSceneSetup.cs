@@ -20,7 +20,9 @@ namespace NNN.Editor
             var c = UnityEngine.Object.FindFirstObjectByType<SatoHachiPlayableController>();
             SatoKotaIntroPresentation.Configure(c.Definition);
             PlayableUGUILayout.EnsureHumanLine(UnityEngine.Object.FindFirstObjectByType<SatoHachiPlayableUI>());
-            ConfigureScene(c); EditorUtility.SetDirty(c.Definition);
+            ConfigureScene(c);
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(EventShotPrefabMigration.Folder + "/PF_Kota_FirstContact_Street.prefab") != null) EventShotPrefabMigration.Configure(c);
+            EditorUtility.SetDirty(c.Definition);
             EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene); AssetDatabase.SaveAssets();
         }
         public static void ConfigureScene(SatoHachiPlayableController c)

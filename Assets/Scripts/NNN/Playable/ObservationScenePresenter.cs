@@ -55,7 +55,85 @@ namespace NNN
         private Coroutine sequence;
         private SceneStageBinding currentStage;
         public bool IsPlaying => sequence != null;
-        private Transform Marker(string id) => string.IsNullOrEmpty(id) || Markers == null ? null : Markers.Find(id);
+        public ObservationStageView CurrentStage { get; private set; }
+        public Camera StageCamera;
+        private Vector3 cameraPosition;
+        private Quaternion cameraRotation;
+        private float cameraSize;
+        private bool cameraCaptured;
+        public IEnumerable<ObservationPropView> ActiveProps => CurrentStage != null ? CurrentStage.StageProps : Props;
+        public readonly Dictionary<string, int> ShotPropMoves = new Dictionary<string, int>();
+        public Transform ResolvePoint(string id) => Marker(id);
+        private Transform Marker(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            var point = CurrentStage != null ? CurrentStage.ResolvePoint(id) : Markers == null ? null : Markers.Find(id);
+            if (point == null) Debug.LogWarning("Missing stage point: " + id, this);
+            return point;
+        }
+        private ObservationPropView Prop(string id)
+        {
+            foreach (var prop in ActiveProps) if (prop.Id == id) return prop;
+            Debug.LogWarning("Missing stage prop: " + id, this); return null;
+        }
+        public void ResetShotTelemetry() { DisposeStage(); ShotPropMoves.Clear(); }
+        private void DisposeStage()
+        {
+            if (CurrentStage == null) return;
+            foreach (var prop in CurrentStage.StageProps)
+                ShotPropMoves[prop.Id] = (ShotPropMoves.TryGetValue(prop.Id, out int count) ? count : 0) + prop.Moves;
+            CurrentStage.gameObject.SetActive(false); Destroy(CurrentStage.gameObject); CurrentStage = null;
+            if (StageCamera != null && cameraCaptured)
+            { StageCamera.transform.SetPositionAndRotation(cameraPosition, cameraRotation); StageCamera.orthographicSize = cameraSize; }
+        }
+        private void InstantiateStage(SceneStageBinding binding)
+        {
+            DisposeStage();
+            if (binding.StagePrefab == null) return;
+            if (binding.StagePrefab.GetComponent<ObservationStageView>() == null)
+            { Debug.LogWarning("Stage prefab root is missing ObservationStageView", binding.StagePrefab); return; }
+            CurrentStage = Instantiate(binding.StagePrefab, transform).GetComponent<ObservationStageView>();
+            CurrentStage.gameObject.SetActive(true);
+            CurrentStage.BindActor(Actions.Human.GetComponent<ObservationStageTarget>());
+            CurrentStage.BindActor(Actions.Cat.GetComponent<ObservationStageTarget>());
+            if (StageCamera != null && CurrentStage.CameraPoint != null)
+            {
+                if (!cameraCaptured) { cameraPosition = StageCamera.transform.position; cameraRotation = StageCamera.transform.rotation; cameraSize = StageCamera.orthographicSize; cameraCaptured = true; }
+                StageCamera.transform.SetPositionAndRotation(CurrentStage.CameraPoint.position, CurrentStage.CameraPoint.rotation);
+                StageCamera.orthographicSize = CurrentStage.CameraSize;
+            }
+        }
+        private void PlayStep(PresentationStep step)
+        {
+            var actor = step.Actor == ObservationActor.Cat ? Actions.Cat : Actions.Human;
+            if (!string.IsNullOrEmpty(step.StartPointId)) actor.PlaceAt(Marker(step.StartPointId));
+            Transform target = null;
+            if (!string.IsNullOrEmpty(step.TargetId))
+            {
+                var resolved = CurrentStage != null ? CurrentStage.ResolveTarget(step.TargetId) : null;
+                if (resolved == null && step.TargetType == StageTargetType.Actor)
+                {
+                    foreach (var view in new[] { Actions.Human, Actions.Cat })
+                    { var t = view.GetComponent<ObservationStageTarget>(); if (t != null && t.Id == step.TargetId) resolved = t; }
+                }
+                target = resolved != null && resolved.TargetType == step.TargetType ? resolved.ResolveAnchor(step.TargetAnchorId) : null;
+                if (target == null) Debug.LogWarning("Missing stage target/anchor: " + step.TargetId + "." + step.TargetAnchorId, this);
+            }
+            var destination = Marker(string.IsNullOrEmpty(step.DestinationPointId) ? step.TargetPointId : step.DestinationPointId);
+            var facingTransform = actor.ModelAnimation != null ? actor.ModelAnimation.transform : actor.Visual;
+            var facing = facingTransform.rotation;
+            bool flip = actor.SpriteAnimation != null && actor.SpriteAnimation.Renderer.flipX;
+            if (!string.IsNullOrEmpty(step.ActionId)) Actions.Play(step.Actor, step.ActionId, destination, CurrentStage == null);
+            // Prefab points own facing; legacy per-animation facing overrides only apply to v0.2 shots.
+            if (CurrentStage != null)
+            {
+                facingTransform.rotation = facing;
+                if (actor.SpriteAnimation != null) actor.SpriteAnimation.Renderer.flipX = flip;
+            }
+            // MoveTo may face the movement direction; explicit target-facing wins at action start.
+            if (step.FaceTarget && target != null) actor.Face(target.position - actor.transform.position);
+            if (!string.IsNullOrEmpty(step.TargetPropId)) Prop(step.TargetPropId)?.MoveTo(destination, step.PropState);
+        }
 
         public void ResetDay()
         {
@@ -67,8 +145,12 @@ namespace NNN
         {
             ClearLine();
             if (sequence != null) StopCoroutine(sequence); sequence = null;
-            if (Actions != null) { Actions.Human.ResetPose(); Actions.Cat.ResetPose(); }
-            foreach (var prop in Props) prop.StopMotion();
+            if (Actions != null)
+            {
+                if (Actions.Human != null) Actions.Human.ResetPose();
+                if (Actions.Cat != null) Actions.Cat.ResetPose();
+            }
+            foreach (var prop in ActiveProps) if (prop != null) prop.StopMotion();
         }
         /// <summary>再生と独立したSetup入口。未定義SceneもDefault Markerから必ず組み立てる。</summary>
         public void SetupScene(ObservationScene scene)
@@ -88,9 +170,11 @@ namespace NNN
         {
             // デフォルト -> World由来Setup -> Scene Setup -> World表示制約の順。
             // 前SceneでFallenやStoredになったことは、この再構成には影響しない。
-            foreach (var prop in Props) prop.ResetProp();
+            InstantiateStage(binding);
+            foreach (var prop in Props) prop.gameObject.SetActive(CurrentStage == null);
+            foreach (var prop in ActiveProps) prop.ResetProp();
             // 朝の準備状態は値コピー。場面Setupで準備途中を演出しても世界状態へ書き戻さない。
-            foreach (var preparation in PreparationProps)
+            foreach (var preparation in CurrentStage != null ? CurrentStage.Preparation : PreparationProps)
                 if (preparation.Prop != null) preparation.Prop.ApplySetup(preparation.Prop.RestMarker, ScenePropState.Normal,
                     (preparationSnapshot & preparation.Required) == preparation.Required);
             ApplySetups(Actions.Definition.WorldPropSetups);
@@ -99,14 +183,20 @@ namespace NNN
             Actions.Human.SetVisible(true); Actions.Cat.SetVisible(true);
             Actions.Human.PlaceAt(Marker(binding.HumanStartPoint) ?? Marker("Human_Default"));
             Actions.Cat.PlaceAt(Marker(binding.CatStartPoint) ?? Marker("Cat_Default"));
+            if (CurrentStage != null)
+            {
+                var h = Marker(binding.HumanStartPoint); var cat = Marker(binding.CatStartPoint);
+                if (h != null) Actions.Human.Face(h.forward);
+                if (cat != null) Actions.Cat.Face(cat.forward);
+            }
             Face(Actions.Human, binding.HumanFacing); Face(Actions.Cat, binding.CatFacing);
             ApplySetups(binding.PropSetups);
-            foreach (var world in WorldProps)
+            foreach (var world in CurrentStage != null ? CurrentStage.WorldVisibility : WorldProps)
             {
                 if (world.Target == null) continue;
                 bool allowed = worldFlags.Contains(world.Flag) != world.HideWhenSet;
                 // Scene側で非表示としたPropをWorld側から再表示しない。
-                bool isProp = Props.Exists(x => x.gameObject == world.Target);
+                bool isProp = false; foreach (var prop in ActiveProps) if (prop.gameObject == world.Target) isProp = true;
                 world.Target.SetActive(allowed && (!isProp || world.Target.activeSelf));
             }
         }
@@ -115,7 +205,7 @@ namespace NNN
             foreach (var setup in setups)
             {
                 if (!string.IsNullOrEmpty(setup.RequiredWorldFlag) && !worldFlags.Contains(setup.RequiredWorldFlag)) continue;
-                Props.Find(x => x.Id == setup.PropId)?.ApplySetup(Marker(setup.PointId), setup.State, setup.Visible);
+                Prop(setup.PropId)?.ApplySetup(Marker(setup.PointId), setup.State, setup.Visible);
             }
         }
         private static void Face(CharacterActorView actor, ActorFacing facing)
@@ -130,7 +220,7 @@ namespace NNN
             foreach (var background in Backgrounds) if (background.Root != null) background.Root.SetActive(false);
             var selected = Backgrounds.Find(x => x.Id == BackgroundId)?.Root;
             if (selected == null) selected = BackgroundId == "SHOPPING_STREET" ? ShoppingStreet : Home;
-            if (selected != null) selected.SetActive(true);
+            if (selected != null && CurrentStage == null) selected.SetActive(true);
         }
         private IEnumerator PlayLogs(List<ObservationLogEntry> logs, bool fast)
         {
@@ -147,9 +237,7 @@ namespace NNN
                 {
                     foreach (var step in stage.Steps)
                     {
-                        if (!string.IsNullOrEmpty(step.ActionId)) Actions.Play(step.Actor, step.ActionId, Marker(step.TargetPointId));
-                        if (!string.IsNullOrEmpty(step.TargetPropId))
-                            Props.Find(x => x.Id == step.TargetPropId)?.MoveTo(Marker(step.TargetPointId), step.PropState);
+                        PlayStep(step);
                         float duration = Mathf.Max(.05f, step.DurationSeconds);
                         if (step.Line != null && !string.IsNullOrWhiteSpace(step.Line.Text))
                         {
@@ -165,7 +253,7 @@ namespace NNN
                 {
                     // 旧データは元ログのActionへfallback。Captionはどちらの経路でも変更しない。
                     Actions.Play(logs[i], Marker(!string.IsNullOrEmpty(stage?.CatDestination) ? stage.CatDestination : currentStage.CatDestination));
-                    if (!string.IsNullOrEmpty(stage?.PropId)) Props.Find(x => x.Id == stage.PropId)?.MoveTo(Marker(stage.PropDestination));
+                    if (!string.IsNullOrEmpty(stage?.PropId)) Prop(stage.PropId)?.MoveTo(Marker(stage.PropDestination));
                     yield return new WaitForSecondsRealtime(fast ? .7f / logs.Count : 1.5f);
                 }
                 if (currentStage.TriggerStep == i && !string.IsNullOrEmpty(currentStage.EventCgId))

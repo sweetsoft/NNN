@@ -33,7 +33,11 @@ namespace NNN
     {
         public ObservationActor Actor;
         public string ActionId;
-        public string TargetPointId;
+        public string TargetPointId; // v0.2 destination alias
+        public StageTargetType TargetType;
+        public string TargetId, TargetAnchorId;
+        public string StartPointId, DestinationPointId;
+        public bool FaceTarget;
         public string TargetPropId;
         public ScenePropState PropState = ScenePropState.Moved;
         public float DurationSeconds = .75f;
@@ -43,6 +47,7 @@ namespace NNN
     {
         public string EventId;
         public string SceneId;
+        public GameObject StagePrefab;
         public string BackgroundId = "HOME";
         [FormerlySerializedAs("HumanMarker")] public string HumanStartPoint = "Human_Default";
         public ActorFacing HumanFacing;

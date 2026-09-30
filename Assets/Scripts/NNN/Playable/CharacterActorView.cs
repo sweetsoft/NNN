@@ -59,7 +59,7 @@ namespace NNN
         /// 移動モーション自体は選ばないため、PlayActionと組み合わせて使用する。
         /// nullなら何も変更せず、すでに進行中の移動も止めない。
         /// </summary>
-        public void MoveTo(Transform marker) { if (marker != null) { destination = marker.position; moving = true; Face(destination - transform.position); } }
+        public void MoveTo(Transform marker, bool faceMovement = true) { if (marker != null) { destination = marker.position; moving = true; if (faceMovement) Face(destination - transform.position); } }
         /// <summary>
         /// 場面開始や配置切替用の即時移動。歩行補間を行わず、進行中の移動を解除する。
         /// Markerがnullでも移動は停止するが、位置・向き・モーションはそのままにする。
@@ -86,6 +86,8 @@ namespace NNN
         public void ResetPose()
         {
             motion = ActorMotion.Idle; moving = false;
+            // Scene終了時は子Visualが先に破棄される場合がある。破棄済み素材には触れない。
+            if (Visual == null) return;
             if (SpriteAnimation != null) SpriteAnimation.ResetPose();
             if (ModelAnimation != null) ModelAnimation.ResetPose();
             Visual.localPosition = Vector3.zero; Visual.localScale = baseScale; Visual.localRotation = Quaternion.identity;

@@ -54,7 +54,7 @@ namespace NNN
         /// </summary>
         public void Restart()
         {
-            Presentation.Stop(); Measurements.Clear(); DayResults.Clear(); SliceComplete = false; Error = null;
+            Presentation.Stop(); Presentation.ResetShotTelemetry(); Measurements.Clear(); DayResults.Clear(); SliceComplete = false; Error = null;
             foreach (var prop in Presentation.Props) prop.ResetProp(true);
             Route = Content != null ? Content.CreateRoute() : SatoHachiObservationFactory.CreateRoute();
             Simulator = new ObservationSimulator(Route, Seed);

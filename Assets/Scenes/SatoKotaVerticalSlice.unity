@@ -1282,6 +1282,11 @@ MonoBehaviour:
     State: HUMAN_PC
     OverrideFacing: 1
     FacingEuler: {x: 0, y: 0, z: 0}
+--- !u!4 &209472539 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7350036432443832289, guid: cd9f2ff5d26e7eb45bf4bc5c107080fb, type: 3}
+  m_PrefabInstance: {fileID: 209472534}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &209494921
 GameObject:
   m_ObjectHideFlags: 0
@@ -1754,6 +1759,51 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: 
+--- !u!1 &287787018
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 287787019}
+  - component: {fileID: 287787020}
+  m_Layer: 0
+  m_Name: BODY
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &287787019
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 287787018}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.25, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 554152643}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &287787020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 287787018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0e4b1fb23c54f149057d69b964c5800, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationTargetAnchor
+  Id: BODY
 --- !u!1 &324455315
 GameObject:
   m_ObjectHideFlags: 0
@@ -3352,6 +3402,7 @@ GameObject:
   m_Component:
   - component: {fileID: 554152643}
   - component: {fileID: 554152642}
+  - component: {fileID: 554152644}
   m_Layer: 0
   m_Name: CatActor
   m_TagString: Untagged
@@ -3390,8 +3441,25 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1258135310}
+  - {fileID: 2092433054}
+  - {fileID: 287787019}
+  - {fileID: 1815217297}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &554152644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 554152641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 577da0953c0c4318b5ea92762d1d8d63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationStageTarget
+  Id: CAT
+  TargetType: 0
 --- !u!1 &556142739
 GameObject:
   m_ObjectHideFlags: 0
@@ -3633,6 +3701,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationPropView
   Id: FRAGILE
+  InitialState: 0
   RestMarker: {fileID: 1607010117}
 --- !u!4 &573245913
 Transform:
@@ -3856,6 +3925,7 @@ GameObject:
   m_Component:
   - component: {fileID: 649471941}
   - component: {fileID: 649471940}
+  - component: {fileID: 649471942}
   m_Layer: 0
   m_Name: HumanActor
   m_TagString: Untagged
@@ -3894,8 +3964,26 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2009992966}
+  - {fileID: 740312661}
+  - {fileID: 1872764460}
+  - {fileID: 1147959733}
+  - {fileID: 948366513}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &649471942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649471939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 577da0953c0c4318b5ea92762d1d8d63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationStageTarget
+  Id: HUMAN
+  TargetType: 0
 --- !u!1 &660317404
 GameObject:
   m_ObjectHideFlags: 0
@@ -4168,6 +4256,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1391807401}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &740312660
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 740312661}
+  - component: {fileID: 740312662}
+  m_Layer: 0
+  m_Name: HEAD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &740312661
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 740312660}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.65, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 649471941}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &740312662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 740312660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0e4b1fb23c54f149057d69b964c5800, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationTargetAnchor
+  Id: HEAD
 --- !u!1 &766189422
 GameObject:
   m_ObjectHideFlags: 0
@@ -4728,6 +4861,51 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &948366512
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 948366513}
+  - component: {fileID: 948366514}
+  m_Layer: 0
+  m_Name: FEET
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &948366513
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948366512}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 649471941}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &948366514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948366512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0e4b1fb23c54f149057d69b964c5800, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationTargetAnchor
+  Id: FEET
 --- !u!1 &999889124
 GameObject:
   m_ObjectHideFlags: 0
@@ -5475,6 +5653,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationPropView
   Id: CAT_BED
+  InitialState: 0
   RestMarker: {fileID: 1305282919}
 --- !u!23 &1100440432
 MeshRenderer:
@@ -5532,6 +5711,51 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1100440429}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1147959732
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1147959733}
+  - component: {fileID: 1147959734}
+  m_Layer: 0
+  m_Name: LEG
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1147959733
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147959732}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.45, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 649471941}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1147959734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147959732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0e4b1fb23c54f149057d69b964c5800, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationTargetAnchor
+  Id: LEG
 --- !u!1 &1185887587
 GameObject:
   m_ObjectHideFlags: 0
@@ -6341,6 +6565,7 @@ MonoBehaviour:
   - {fileID: 1703532575}
   - {fileID: 1923694602}
   - {fileID: 1100440431}
+  StageCamera: {fileID: 1295886966}
 --- !u!114 &1314603697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6529,6 +6754,88 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: 
+--- !u!1001 &1381384743
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2009992966}
+    m_Modifications:
+    - target: {fileID: 951517236002820007, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 951517236002820007, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 951517236002820007, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1681203953466722528, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_Name
+      value: FaceAnim
+      objectReference: {fileID: 0}
+    - target: {fileID: 4146120967801493554, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: viewCamera
+      value: 
+      objectReference: {fileID: 1295886966}
+    - target: {fileID: 7632312441472192746, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1359.3107
+      objectReference: {fileID: 0}
+    - target: {fileID: 7632312441472192746, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 374.31207
+      objectReference: {fileID: 0}
+    - target: {fileID: 7632312441472192746, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 31.13147
+      objectReference: {fileID: 0}
+    - target: {fileID: 7632312441472192746, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7632312441472192746, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7632312441472192746, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7632312441472192746, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7632312441472192746, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7632312441472192746, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7632312441472192746, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8465775858752190716, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+      propertyPath: Target
+      value: 
+      objectReference: {fileID: 209472539}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+--- !u!4 &1381384744 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7632312441472192746, guid: d76235387aaaf7c48945831c9dcc9490, type: 3}
+  m_PrefabInstance: {fileID: 1381384743}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1390049356
 GameObject:
   m_ObjectHideFlags: 0
@@ -7241,6 +7548,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationPropView
   Id: PEN
+  InitialState: 0
   RestMarker: {fileID: 1401410011}
 --- !u!23 &1520237849
 MeshRenderer:
@@ -7959,6 +8267,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationPropView
   Id: CAT_CUSHION
+  InitialState: 0
   RestMarker: {fileID: 0}
 --- !u!4 &1682252490
 Transform:
@@ -8223,6 +8532,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationPropView
   Id: WATER_BOWL
+  InitialState: 0
   RestMarker: {fileID: 534888855}
 --- !u!23 &1703532576
 MeshRenderer:
@@ -8977,6 +9287,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1810408352}
   m_CullTransparentMesh: 1
+--- !u!1 &1815217296
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1815217297}
+  - component: {fileID: 1815217298}
+  m_Layer: 0
+  m_Name: PAW
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1815217297
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1815217296}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.05, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 554152643}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1815217298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1815217296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0e4b1fb23c54f149057d69b964c5800, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationTargetAnchor
+  Id: PAW
 --- !u!1 &1816810944
 GameObject:
   m_ObjectHideFlags: 0
@@ -9307,6 +9662,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1258135310}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1872764459
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1872764460}
+  - component: {fileID: 1872764461}
+  m_Layer: 0
+  m_Name: HAND
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1872764460
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872764459}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 649471941}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1872764461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872764459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0e4b1fb23c54f149057d69b964c5800, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationTargetAnchor
+  Id: HAND
 --- !u!1 &1910746006
 GameObject:
   m_ObjectHideFlags: 0
@@ -9516,6 +9916,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationPropView
   Id: CAT_TOILET
+  InitialState: 0
   RestMarker: {fileID: 1796103387}
 --- !u!23 &1923694603
 MeshRenderer:
@@ -9812,6 +10213,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 209472536}
+  - {fileID: 1381384744}
   m_Father: {fileID: 649471941}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2012178479
@@ -10117,6 +10519,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1391807401}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2092433053
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2092433054}
+  - component: {fileID: 2092433055}
+  m_Layer: 0
+  m_Name: HEAD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2092433054
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2092433053}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.45, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 554152643}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2092433055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2092433053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0e4b1fb23c54f149057d69b964c5800, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationTargetAnchor
+  Id: HEAD
 --- !u!1 &2093664958
 GameObject:
   m_ObjectHideFlags: 0
@@ -10562,6 +11009,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationPropView
   Id: FOOD_BOWL
+  InitialState: 0
   RestMarker: {fileID: 1692327670}
 --- !u!23 &2142050497
 MeshRenderer:

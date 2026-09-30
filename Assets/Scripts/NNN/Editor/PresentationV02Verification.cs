@@ -48,6 +48,50 @@ namespace NNN.Editor
             Action<string> onCg = null;
             try
             {
+                foreach (var shot in definition.Stages.Where(x => x.StagePrefab != null).ToArray())
+                {
+                    var fixture = Scene(shot.EventId, shot.SceneId);
+                    fixture.Logs.AddRange(c.Route.Events.Single(x => x.Id == shot.EventId).Logs.Where(x => (x.SceneId ?? "") == (shot.SceneId ?? ""))
+                        .Select(x => new ObservationLogEntry { Actor = x.Actor, ActionId = x.ActionId, Text = x.Text }));
+                    p.PlayScene(fixture, true);
+                    var instance = p.CurrentStage;
+                    Check(instance != null && instance.ResolveTarget("HUMAN").transform == human.transform, "Stage actor binding");
+                    Check(instance.ResolveTargetAnchor("HUMAN", "FEET") != null, "Actor anchor resolution");
+                    while (p.IsPlaying) yield return null;
+                    p.SetupScene(fixture);
+                    Check(p.CurrentStage != instance && !instance.gameObject.activeSelf && p.CurrentLine == null, "Stage lifecycle reset");
+                    Check(p.ActiveProps.Single(x => x.Id == "PEN").State == p.ActiveProps.Single(x => x.Id == "PEN").InitialState, "Prefab prop independence");
+                }
+                var contact = definition.Stages.First(x => x.StagePrefab != null);
+                var editable = UnityEngine.Object.Instantiate(contact.StagePrefab);
+                editable.SetActive(false);
+                try
+                {
+                    var stage = editable.GetComponent<ObservationStageView>();
+                    stage.ResolvePoint(contact.HumanStartPoint).position = new Vector3(1, 0, 0);
+                    stage.ResolvePoint(contact.HumanStartPoint).rotation = Quaternion.Euler(0, 90, 0);
+                    stage.ResolvePoint(contact.CatStartPoint).position = new Vector3(-1, 0, 0);
+                    definition.Stages.Add(new SceneStageBinding { EventId = "PREFAB_EDIT", StagePrefab = editable,
+                        HumanStartPoint = contact.HumanStartPoint, CatStartPoint = contact.CatStartPoint });
+                    definition.LogStages.Add(new LogStageBinding { EventId = "PREFAB_EDIT", Steps = new List<PresentationStep> {
+                        new PresentationStep { Actor = ObservationActor.Human, ActionId = "HUMAN_PC", DurationSeconds = .1f },
+                        new PresentationStep { Actor = ObservationActor.Cat, ActionId = "CAT_APPROACH", TargetId = "HUMAN", TargetType = StageTargetType.Actor,
+                            TargetAnchorId = "FEET", DestinationPointId = "Cat_Meet", FaceTarget = true, DurationSeconds = 2 } } });
+                    var edit = Scene("PREFAB_EDIT"); edit.Logs.Add(new ObservationLogEntry { Actor = ObservationActor.Cat, ActionId = "CAT_LOOK", Text = "事実" });
+                    p.PlayScene(edit, false);
+                    Check(Vector3.Distance(human.transform.position, new Vector3(1, 0, 0)) < .01f, "Prefab edited position");
+                    Check(Vector3.Dot(human.ModelAnimation.transform.forward, Vector3.right) > .99f, "Point facing survives PC animation");
+                    while (p.IsPlaying) yield return null;
+                    Check(Vector3.Distance(cat.transform.position, p.ResolvePoint("Cat_Meet").position) < .05f
+                        && Vector3.Distance(cat.transform.position, human.transform.position) > .2f, "Destination independent of actor target");
+                    Check(cat.SpriteAnimation.Renderer.flipX, "FaceTarget resolves actor anchor");
+                }
+                finally { p.Stop(); UnityEngine.Object.Destroy(editable); }
+                Check(Signature(c) == before, "Stage prefab changed Simulation");
+                // Re-run existing v0.2 fixtures without Prefabs to verify mixed migration fallback.
+                foreach (var shot in definition.Stages) shot.StagePrefab = null;
+                p.ResetDay();
+                Debug.Log("EVENT SHOT RUNTIME: PASS / seven prefabs / actor targets / instance disposal / props / lines / Simulation isolation / v0.2 fallback");
                 var flags = new HashSet<string>(c.Simulator.State.WorldFlags);
                 Check(flags.Contains(K.Tower) && flags.Contains(K.DeskSpot) && flags.Contains(K.DeskCleared), "World fixture");
                 p.SyncWorld(flags); flags.Clear(); // 受け取り元の変更が表示スナップショットへ逆流しない。

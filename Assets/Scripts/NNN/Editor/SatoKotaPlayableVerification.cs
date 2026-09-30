@@ -56,15 +56,15 @@ namespace NNN.Editor
                 Check(c.Route.Cat.Id == "CAT_KOTA" && c.Definition.CatName == "コタ", "Wrong demo content");
                 Check(c.Presentation.BackgroundId.StartsWith("HOME") || c.Presentation.BackgroundId.StartsWith("INTRO_HOME")
                     || (c.Day <= 2 && c.Presentation.BackgroundId == "RESIDENTIAL_EVENING"), "Unexpected background");
-                if (c.Day <= 2) Check(c.Presentation.PreparationProps.All(x => !x.Prop.gameObject.activeInHierarchy), "Early cat supplies");
+                if (c.Day <= 2) Check((c.Presentation.CurrentStage != null ? c.Presentation.CurrentStage.Preparation : c.Presentation.PreparationProps).All(x => !x.Prop.gameObject.activeInHierarchy), "Early cat supplies");
                 if (c.Presentation.EventId == K.Living && (c.Presentation.SceneId == "USE" || c.Presentation.SceneId == "NIGHT"))
                     Check(c.Presentation.PreparationProps.All(x => x.Prop.gameObject.activeInHierarchy), "DAY3 supplies visible");
                 Check(string.IsNullOrEmpty(c.Error), c.Error);
-                foreach (var prop in c.Presentation.WorldProps)
+                foreach (var prop in c.Presentation.CurrentStage != null ? c.Presentation.CurrentStage.WorldVisibility : c.Presentation.WorldProps)
                 {
                     bool allowed = c.Simulator.State.WorldFlags.Contains(prop.Flag) != prop.HideWhenSet;
                     // Worldは表示可能性を決める。Scene内のStored/Hiddenで一時非表示になるPropもある。
-                    bool temporaryHidden = c.Presentation.Props.Any(x => x.gameObject == prop.Target &&
+                    bool temporaryHidden = c.Presentation.ActiveProps.Any(x => x.gameObject == prop.Target &&
                         (x.State == ScenePropState.Stored || x.State == ScenePropState.Hidden));
                     Check(prop.Target.activeSelf == (allowed && !temporaryHidden), "World prop visibility");
                 }
@@ -139,8 +139,8 @@ namespace NNN.Editor
                     }
                 }
                 // 終了位置は最後のSceneのSetup次第。永続位置ではなく演出回数とWorld由来状態を確認する。
-                var pen = c.Presentation.Props.Single(x => x.Id == "PEN");
-                Check(pen.Moves == 2, "Two pen drop sequences");
+                var pen = c.Presentation.ActiveProps.Single(x => x.Id == "PEN");
+                Check(pen.Moves + (c.Presentation.ShotPropMoves.TryGetValue("PEN", out var penMoves) ? penMoves : 0) == 2, "Two pen drop sequences");
                 Check(c.Presentation.Props.Single(x => x.Id == "FRAGILE").Moves == 1, "Human clearing presentation");
                 var fragile = c.Presentation.Props.Single(x => x.Id == "FRAGILE");
                 Check(fragile.State == ScenePropState.Stored && !fragile.gameObject.activeSelf && Vector3.Distance(fragile.transform.position, c.Presentation.Markers.Find("Object_Storage").position) < .05f, "World setup reconstructs storage");
@@ -150,7 +150,7 @@ namespace NNN.Editor
                 PresentationV02Verification.Run(c, () =>
                 {
                     c.AutoAdvance = false; c.Restart();
-                    Check(pen.Moves == 0 && fragile.Moves == 0 && fragile.State == ScenePropState.Normal && Vector3.Distance(fragile.transform.position, fragile.RestMarker.position) < .05f, "Replay prop reset");
+                    Check(c.Presentation.Props.Single(x => x.Id == "PEN").Moves == 0 && fragile.Moves == 0 && fragile.State == ScenePropState.Normal && Vector3.Distance(fragile.transform.position, fragile.RestMarker.position) < .05f, "Replay prop reset");
                     SatoKotaVerification.Verify();
                     SatoHachiVerification.Verify(); SatoHachiInsightVerification.Verify();
                     NNNObservationBatchRunner.RunStressTest();

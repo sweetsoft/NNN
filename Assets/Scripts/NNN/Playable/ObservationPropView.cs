@@ -5,6 +5,7 @@ namespace NNN
     public sealed class ObservationPropView : MonoBehaviour
     {
         public string Id;
+        public ScenePropState InitialState = ScenePropState.Normal;
         public Transform RestMarker;
         public int Moves { get; private set; }
         public ScenePropState State { get; private set; }
@@ -23,7 +24,7 @@ namespace NNN
         {
             Initialize(); StopMotion();
             transform.position = RestMarker != null ? RestMarker.position : initialPosition;
-            transform.rotation = initialRotation; State = ScenePropState.Normal; gameObject.SetActive(true);
+            transform.rotation = initialRotation; State = InitialState; gameObject.SetActive(State != ScenePropState.Hidden && State != ScenePropState.Stored);
             if (newSession) Moves = 0;
         }
         public void ApplySetup(Transform point, ScenePropState state, bool visible)

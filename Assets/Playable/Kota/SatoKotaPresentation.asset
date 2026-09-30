@@ -76,6 +76,7 @@ MonoBehaviour:
   Stages:
   - EventId: KOTA_DESK_INTERRUPTION
     SceneId: 
+    StagePrefab: {fileID: 3673150492907883731, guid: 41c138cfb9c7f6744841d4421c929a52, type: 3}
     BackgroundId: HOME_EVENING
     HumanStartPoint: Human_PCDesk
     HumanFacing: 0
@@ -92,6 +93,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_EVENING_PLAY
     SceneId: 
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME_NIGHT
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -103,6 +105,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_PLAY_ROUTINE_RESPONSE
     SceneId: 
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -114,6 +117,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_VERTICAL_EXPLORATION
     SceneId: 
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -125,6 +129,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_ALLOWED_ROUTE_RESPONSE
     SceneId: 
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -136,6 +141,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_FOLLOW_HUMAN
     SceneId: 
+    StagePrefab: {fileID: 8392056278396424451, guid: b5b6c268ef87cd44cb30fffe22058674, type: 3}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -147,6 +153,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_HUMAN_ADAPT_ENVIRONMENT
     SceneId: 
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -158,6 +165,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_SHARED_DESK_SPACE
     SceneId: 
+    StagePrefab: {fileID: 4096266747677656739, guid: 8dedc95c13e2ee642b55cd3338dcd428, type: 3}
     BackgroundId: HOME_EVENING
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -184,6 +192,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_NORMAL_DESK_VISIT
     SceneId: 
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -195,6 +204,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_NORMAL_TOWER_JUMP
     SceneId: 
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -206,6 +216,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_NORMAL_NEAR_DESK
     SceneId: 
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -217,6 +228,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_NORMAL_REST
     SceneId: 
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -228,6 +240,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_NORMAL_NIGHT_RUN
     SceneId: 
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -239,6 +252,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_FIRST_CONTACT
     SceneId: STREET
+    StagePrefab: {fileID: 2651132857191635419, guid: 26db83e818dce694c817acc7368a8c05, type: 3}
     BackgroundId: RESIDENTIAL_EVENING
     HumanStartPoint: Human_Return
     HumanFacing: 0
@@ -270,6 +284,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_ENTER_HOME
     SceneId: REUNION
+    StagePrefab: {fileID: 524691611977789298, guid: 74aaadb135f4eb94b8014b4c3a1e6edb, type: 3}
     BackgroundId: RESIDENTIAL_EVENING
     HumanStartPoint: Human_Meet
     HumanFacing: 0
@@ -301,6 +316,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_ENTER_HOME
     SceneId: ENTRANCE
+    StagePrefab: {fileID: 4242047330243583363, guid: fa80009bb606e8048a3d17f691e5d7e0, type: 3}
     BackgroundId: HOME_ENTRANCE_EVENING
     HumanStartPoint: Human_Threshold
     HumanFacing: 0
@@ -332,6 +348,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_ENTER_HOME
     SceneId: EXPLORE
+    StagePrefab: {fileID: 6188143878722876931, guid: 93bfb54b202a6cf40abcb4cb2ded79e0, type: 3}
     BackgroundId: INTRO_HOME_EVENING
     HumanStartPoint: Human_Inside
     HumanFacing: 0
@@ -363,6 +380,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_START_COHABITATION
     SceneId: PREPARE
+    StagePrefab: {fileID: 0}
     BackgroundId: INTRO_HOME_EVENING
     HumanStartPoint: Human_Supplies
     HumanFacing: 0
@@ -394,6 +412,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_START_COHABITATION
     SceneId: USE
+    StagePrefab: {fileID: 0}
     BackgroundId: INTRO_HOME_EVENING
     HumanStartPoint: Human_Inside
     HumanFacing: 0
@@ -425,6 +444,7 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_START_COHABITATION
     SceneId: NIGHT
+    StagePrefab: {fileID: 0}
     BackgroundId: INTRO_HOME_NIGHT
     HumanStartPoint: Human_Inside
     HumanFacing: 0
@@ -479,7 +499,24 @@ MonoBehaviour:
   - EventId: KOTA_DESK_INTERRUPTION
     SceneId: 
     StepIndex: 1
-    Steps: []
+    Steps:
+    - Actor: 1
+      ActionId: CAT_APPROACH
+      TargetPointId: Cat_DeskFloor
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Cat_DeskFloor
+      FaceTarget: 1
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
     CatMarker: 
     CatDestination: Cat_DeskFloor
     HumanMarker: 
@@ -492,6 +529,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_JUMP
       TargetPointId: Cat_Desk
+      TargetType: 2
+      TargetId: DESK
+      TargetAnchorId: TOP
+      StartPointId: 
+      DestinationPointId: Cat_Desk
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.5
@@ -503,6 +546,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.75
@@ -523,6 +572,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_PAW
       TargetPointId: 
+      TargetType: 1
+      TargetId: PEN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.55
@@ -534,6 +589,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: Pen_Floor
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Pen_Floor
+      FaceTarget: 0
       TargetPropId: PEN
       PropState: 2
       DurationSeconds: 0.65
@@ -545,6 +606,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_REACT_SMALL
       TargetPointId: 
+      TargetType: 1
+      TargetId: PEN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.3
@@ -561,7 +628,24 @@ MonoBehaviour:
   - EventId: KOTA_DESK_INTERRUPTION
     SceneId: 
     StepIndex: 4
-    Steps: []
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_HOLD
+      TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
     CatMarker: Cat_DeskFloor
     CatDestination: 
     HumanMarker: 
@@ -574,6 +658,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_APPROACH
       TargetPointId: Cat_DeskFloor
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Cat_DeskFloor
+      FaceTarget: 1
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.5
@@ -585,6 +675,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.75
@@ -704,6 +800,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_STAND_UP
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.35
@@ -715,6 +817,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_WALK
       TargetPointId: Human_OtherSide
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Human_OtherSide
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.9
@@ -735,6 +843,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_JUMP_DOWN
       TargetPointId: Cat_DeskFloor
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Cat_DeskFloor
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.8
@@ -746,6 +860,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_FOLLOW
       TargetPointId: Cat_OtherSide
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Cat_OtherSide
+      FaceTarget: 1
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.1
@@ -766,6 +886,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_CLEAR_TABLE
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.6
@@ -777,6 +903,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: Object_Storage
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: FRAGILE
       PropState: 1
       DurationSeconds: 0.5
@@ -788,6 +920,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: FRAGILE
       PropState: 4
       DurationSeconds: 0.4
@@ -813,7 +951,24 @@ MonoBehaviour:
   - EventId: KOTA_SHARED_DESK_SPACE
     SceneId: 
     StepIndex: 1
-    Steps: []
+    Steps:
+    - Actor: 1
+      ActionId: CAT_APPROACH
+      TargetPointId: Cat_DeskFloor
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Cat_DeskFloor
+      FaceTarget: 1
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
     CatMarker: 
     CatDestination: Cat_DeskFloor
     HumanMarker: 
@@ -822,7 +977,24 @@ MonoBehaviour:
   - EventId: KOTA_SHARED_DESK_SPACE
     SceneId: 
     StepIndex: 2
-    Steps: []
+    Steps:
+    - Actor: 1
+      ActionId: CAT_JUMP
+      TargetPointId: Cat_Spot
+      TargetType: 2
+      TargetId: DESK
+      TargetAnchorId: TOP
+      StartPointId: 
+      DestinationPointId: Cat_Spot
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
     CatMarker: 
     CatDestination: Cat_Spot
     HumanMarker: 
@@ -831,7 +1003,24 @@ MonoBehaviour:
   - EventId: KOTA_SHARED_DESK_SPACE
     SceneId: 
     StepIndex: 3
-    Steps: []
+    Steps:
+    - Actor: 1
+      ActionId: CAT_LOOK
+      TargetPointId: 
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 1
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
     CatMarker: Cat_Spot
     CatDestination: 
     HumanMarker: 
@@ -844,6 +1033,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_PAW
       TargetPointId: 
+      TargetType: 1
+      TargetId: PEN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.55
@@ -855,6 +1050,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: Pen_Floor
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Pen_Floor
+      FaceTarget: 0
       TargetPropId: PEN
       PropState: 2
       DurationSeconds: 0.65
@@ -866,6 +1067,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_REACT_SMALL
       TargetPointId: 
+      TargetType: 1
+      TargetId: PEN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.3
@@ -886,6 +1093,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_REACT_SMALL
       TargetPointId: 
+      TargetType: 1
+      TargetId: PEN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.5
@@ -906,6 +1119,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_WALK
       TargetPointId: Human_Meet
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Human_Meet
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -926,6 +1145,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_APPROACH
       TargetPointId: Cat_Meet
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Cat_Meet
+      FaceTarget: 1
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -937,6 +1162,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.75
@@ -957,6 +1188,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_APPROACH
       TargetPointId: Cat_Meet
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Cat_Meet
+      FaceTarget: 1
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -977,6 +1214,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_WALK
       TargetPointId: Human_Gate
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Human_Gate
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -997,6 +1240,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_FOLLOW
       TargetPointId: Cat_Gate
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Cat_Gate
+      FaceTarget: 1
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -1008,6 +1257,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.75
@@ -1028,6 +1283,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_WALK
       TargetPointId: Human_Inside
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Human_Inside
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -1048,6 +1309,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_ENTER_HOME
       TargetPointId: Cat_Inside
+      TargetType: 2
+      TargetId: HOME_INTERIOR
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Cat_Inside
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -1059,6 +1326,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.75
@@ -1079,6 +1352,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_EXPLORE
       TargetPointId: Cat_UnderFurniture
+      TargetType: 2
+      TargetId: ROOM_INTERIOR
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Cat_UnderFurniture
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -1099,6 +1378,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_SNIFF
       TargetPointId: Cat_UnderFurniture
+      TargetType: 2
+      TargetId: SHELF
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Cat_UnderFurniture
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -1119,6 +1404,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_WALK
       TargetPointId: Cat_ExploreBack
+      TargetType: 2
+      TargetId: ROOM_INTERIOR
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: Cat_ExploreBack
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -1139,6 +1430,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_PLACE
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -1150,6 +1447,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: FOOD_BOWL
       PropState: 0
       DurationSeconds: 0.15
@@ -1161,6 +1464,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: WATER_BOWL
       PropState: 0
       DurationSeconds: 0.15
@@ -1181,6 +1490,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_PLACE
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -1192,6 +1507,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: CAT_TOILET
       PropState: 0
       DurationSeconds: 0.15
@@ -1203,6 +1524,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: CAT_BED
       PropState: 0
       DurationSeconds: 0.15
@@ -1214,6 +1541,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.75
@@ -1234,6 +1567,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_WALK
       TargetPointId: Cat_Water
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.5
@@ -1245,6 +1584,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_DRINK
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -1265,6 +1610,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_WALK
       TargetPointId: Human_PassBed
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.2
@@ -1285,6 +1636,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_LOOK
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.5
@@ -1296,6 +1653,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.75
@@ -1316,6 +1679,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: HUMAN_LOOK
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.5
@@ -1327,6 +1696,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.75
@@ -1347,6 +1722,12 @@ MonoBehaviour:
     - Actor: 1
       ActionId: CAT_SLEEP
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 1.5
@@ -1358,6 +1739,12 @@ MonoBehaviour:
     - Actor: 0
       ActionId: 
       TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
       TargetPropId: 
       PropState: 1
       DurationSeconds: 0.75
@@ -1365,6 +1752,292 @@ MonoBehaviour:
         Speaker: 0
         LineType: 1
         Text: "\u5E30\u308B\u6C17\u3001\u306A\u3044\u306E\u304B\u306A"
+        DurationSeconds: 2.5
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_DESK_INTERRUPTION
+    SceneId: 
+    StepIndex: 0
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_PC
+      TargetPointId: 
+      TargetType: 2
+      TargetId: PC
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_FOLLOW_HUMAN
+    SceneId: 
+    StepIndex: 0
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_PC
+      TargetPointId: 
+      TargetType: 2
+      TargetId: PC
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_FOLLOW_HUMAN
+    SceneId: 
+    StepIndex: 1
+    Steps:
+    - Actor: 1
+      ActionId: CAT_SIT
+      TargetPointId: 
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_SHARED_DESK_SPACE
+    SceneId: 
+    StepIndex: 0
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_PC
+      TargetPointId: 
+      TargetType: 2
+      TargetId: PC
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_SHARED_DESK_SPACE
+    SceneId: 
+    StepIndex: 4
+    Steps:
+    - Actor: 1
+      ActionId: CAT_REST
+      TargetPointId: 
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_FIRST_CONTACT
+    SceneId: STREET
+    StepIndex: 1
+    Steps:
+    - Actor: 1
+      ActionId: CAT_LOOK
+      TargetPointId: 
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 1
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_FIRST_CONTACT
+    SceneId: STREET
+    StepIndex: 3
+    Steps:
+    - Actor: 1
+      ActionId: CAT_SNIFF
+      TargetPointId: 
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: FEET
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_FIRST_CONTACT
+    SceneId: STREET
+    StepIndex: 4
+    Steps:
+    - Actor: 1
+      ActionId: CAT_RUB
+      TargetPointId: 
+      TargetType: 0
+      TargetId: HUMAN
+      TargetAnchorId: LEG
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_FIRST_CONTACT
+    SceneId: STREET
+    StepIndex: 5
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_CROUCH
+      TargetPointId: 
+      TargetType: 0
+      TargetId: CAT
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 1
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_ENTER_HOME
+    SceneId: ENTRANCE
+    StepIndex: 0
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_DOOR
+      TargetPointId: 
+      TargetType: 2
+      TargetId: DOOR
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_ENTER_HOME
+    SceneId: ENTRANCE
+    StepIndex: 3
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_REACT_SMALL
+      TargetPointId: 
+      TargetType: 1
+      TargetId: PEN
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 1.5
+      Line:
+        Speaker: 0
+        LineType: 0
+        Text: 
         DurationSeconds: 2.5
     CatMarker: 
     CatDestination: 
