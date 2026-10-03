@@ -8,6 +8,12 @@ public class IKLookAt : MonoBehaviour
 
     [SerializeField, Range(0, 1)]
     private float lookAtWeight = 1.0f;
+    /// <summary>イベント演出から視線IKを切り替える。0ならアニメーション本来の姿勢を使う。</summary>
+    public float LookAtWeight
+    {
+        get => lookAtWeight;
+        set => lookAtWeight = Mathf.Clamp01(value);
+    }
     [SerializeField, Range(0, 1)]
     private float bodyWeight = 0.4f;
     [SerializeField, Range(0, 1)]
@@ -29,13 +35,10 @@ public class IKLookAt : MonoBehaviour
 
     void OnAnimatorIK(int layorIndex)
     {
-        if (null == lookAtObj)
-            return;
-
         if (avator)
         {
-            avator.SetLookAtWeight(lookAtWeight, bodyWeight, headWeight, eyesWeight, clampWeight);
-            avator.SetLookAtPosition(lookAtObj.position);
+            avator.SetLookAtWeight(lookAtObj != null ? lookAtWeight : 0f, bodyWeight, headWeight, eyesWeight, clampWeight);
+            if (lookAtObj != null && lookAtWeight > 0f) avator.SetLookAtPosition(lookAtObj.position);
         }
     }
 }

@@ -21,24 +21,40 @@ namespace NNN
         private Vector3 defaultLookPosition;
         private Quaternion defaultLookRotation;
         private bool lookCaptured;
-        private void Awake() => CaptureLook();
+        private IKLookAt[] lookControllers;
+        private float[] defaultLookWeights;
+        private void Awake() => ResetLook();
         private void CaptureLook()
         {
             if (lookCaptured || HumanView == null || HumanView.LookTarget == null) return;
             defaultLookPosition = HumanView.LookTarget.localPosition;
             defaultLookRotation = HumanView.LookTarget.localRotation;
+            lookControllers = HumanView.GetComponentsInChildren<IKLookAt>(true);
+            defaultLookWeights = new float[lookControllers.Length];
+            for (int i = 0; i < lookControllers.Length; i++) defaultLookWeights[i] = lookControllers[i].LookAtWeight;
             lookCaptured = true;
+        }
+        private void SetLookEnabled(bool active)
+        {
+            if (lookControllers == null) return;
+            for (int i = 0; i < lookControllers.Length; i++)
+                if (lookControllers[i] != null) lookControllers[i].LookAtWeight = active ? defaultLookWeights[i] : 0f;
         }
         /// <summary>所有権はPrefabに残し、移動するTarget/Anchorの位置だけを追従する。</summary>
         public void LookAt(Transform target)
         {
             CaptureLook(); gazeTarget = target;
             if (target == null) ResetLook();
-            else if (HumanView != null && HumanView.LookTarget != null) HumanView.LookTarget.position = target.position;
+            else if (HumanView != null && HumanView.LookTarget != null)
+            {
+                HumanView.LookTarget.position = target.position;
+                SetLookEnabled(true);
+            }
         }
         public void ResetLook()
         {
             CaptureLook(); gazeTarget = null;
+            SetLookEnabled(false);
             if (!lookCaptured || HumanView == null || HumanView.LookTarget == null) return;
             HumanView.LookTarget.localPosition = defaultLookPosition;
             HumanView.LookTarget.localRotation = defaultLookRotation;
