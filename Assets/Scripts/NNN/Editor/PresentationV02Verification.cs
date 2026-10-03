@@ -48,6 +48,29 @@ namespace NNN.Editor
             Action<string> onCg = null;
             try
             {
+                // 視線は動く対象へ追従し、対象破棄・Sceneリセット時にはPrefab初期位置へ戻る。
+                var humanModel = human.ModelAnimation;
+                var look = humanModel.HumanView.LookTarget;
+                var lookParent = look.parent;
+                humanModel.ResetLook();
+                var lookRest = look.localPosition;
+                var gazeFixture = new GameObject("Gaze verification");
+                try
+                {
+                    gazeFixture.transform.position = new Vector3(2, 1, 3);
+                    humanModel.LookAt(gazeFixture.transform);
+                    Check(Vector3.Distance(look.position, gazeFixture.transform.position) < .001f, "Look target initial position");
+                    gazeFixture.transform.position += Vector3.right;
+                    yield return null; yield return null;
+                    Check(Vector3.Distance(look.position, gazeFixture.transform.position) < .001f && look.parent == lookParent, "Moving gaze target tracking/ownership");
+                    UnityEngine.Object.Destroy(gazeFixture);
+                    yield return null; yield return null;
+                    Check(look != null && Vector3.Distance(look.localPosition, lookRest) < .001f, "Destroyed gaze target fallback");
+                    humanModel.LookAt(cat.transform); p.ResetDay();
+                    Check(Vector3.Distance(look.localPosition, lookRest) < .001f, "Scene gaze reset");
+                }
+                finally { if (gazeFixture != null) UnityEngine.Object.Destroy(gazeFixture); humanModel.ResetLook(); }
+                Debug.Log("HUMAN GAZE: PASS / moving target / independent ownership / destroyed target / scene reset");
                 foreach (var shot in definition.Stages.Where(x => x.StagePrefab != null).ToArray())
                 {
                     var fixture = Scene(shot.EventId, shot.SceneId);
@@ -74,13 +97,16 @@ namespace NNN.Editor
                     definition.Stages.Add(new SceneStageBinding { EventId = "PREFAB_EDIT", StagePrefab = editable,
                         HumanStartPoint = contact.HumanStartPoint, CatStartPoint = contact.CatStartPoint });
                     definition.LogStages.Add(new LogStageBinding { EventId = "PREFAB_EDIT", Steps = new List<PresentationStep> {
-                        new PresentationStep { Actor = ObservationActor.Human, ActionId = "HUMAN_PC", DurationSeconds = .1f },
+                        new PresentationStep { Actor = ObservationActor.Human, ActionId = "HUMAN_PC", DurationSeconds = .1f,
+                            TargetId = "PC", TargetType = StageTargetType.Furniture, TargetAnchorId = "CENTER" },
                         new PresentationStep { Actor = ObservationActor.Cat, ActionId = "CAT_APPROACH", TargetId = "HUMAN", TargetType = StageTargetType.Actor,
                             TargetAnchorId = "FEET", DestinationPointId = "Cat_Meet", FaceTarget = true, DurationSeconds = 2 } } });
                     var edit = Scene("PREFAB_EDIT"); edit.Logs.Add(new ObservationLogEntry { Actor = ObservationActor.Cat, ActionId = "CAT_LOOK", Text = "事実" });
                     p.PlayScene(edit, false);
                     Check(Vector3.Distance(human.transform.position, new Vector3(1, 0, 0)) < .01f, "Prefab edited position");
                     Check(Vector3.Dot(human.ModelAnimation.transform.forward, Vector3.right) > .99f, "Point facing survives PC animation");
+                    Check(Vector3.Distance(look.position, p.CurrentStage.ResolveTargetAnchor("PC", "CENTER").position) < .001f,
+                        "Presentation step target drives human gaze");
                     while (p.IsPlaying) yield return null;
                     Check(Vector3.Distance(cat.transform.position, p.ResolvePoint("Cat_Meet").position) < .05f
                         && Vector3.Distance(cat.transform.position, human.transform.position) > .2f, "Destination independent of actor target");

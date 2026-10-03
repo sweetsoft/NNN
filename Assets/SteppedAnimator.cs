@@ -9,7 +9,7 @@ public sealed class SteppedAnimator : MonoBehaviour
     [SerializeField, Min(0.001f)] private float stepInterval = 0.1f;
     [Tooltip("Body Animator. All parts must use the same Animator Controller.")]
     [SerializeField] private Animator masterAnimator;
-    /// <summary>再生ステートの照合元。Playはパーツ同期を保つためグループAPIを使用する。</summary>
+    // 演出側のステート検証用。再生操作はHumanActorView.Playを経由する。
     public Animator MasterAnimator => masterAnimator;
 
     private Animator[] animators;

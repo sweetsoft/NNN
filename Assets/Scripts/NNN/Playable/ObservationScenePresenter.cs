@@ -132,7 +132,18 @@ namespace NNN
             }
             // MoveTo may face the movement direction; explicit target-facing wins at action start.
             if (step.FaceTarget && target != null) actor.Face(target.position - actor.transform.position);
+            if (step.Actor == ObservationActor.Human && !string.IsNullOrEmpty(step.ActionId))
+                Actions.Human.ModelAnimation?.LookAt(target != null ? target : HumanLookTarget(step.ActionId));
             if (!string.IsNullOrEmpty(step.TargetPropId)) Prop(step.TargetPropId)?.MoveTo(destination, step.PropState);
+        }
+
+        // 旧ログにも視線を与える。新Stepの明示Target/Anchorを最優先する。
+        private Transform HumanLookTarget(string actionId)
+        {
+            if (actionId == "HUMAN_LOOK" || actionId == "HUMAN_CROUCH" || actionId == "HUMAN_PET" || actionId == "HUMAN_PLAY")
+                return Actions.Cat.GetComponent<ObservationStageTarget>()?.ResolveAnchor("HEAD") ?? Actions.Cat.transform;
+            if (actionId == "HUMAN_PC") return CurrentStage?.ResolveTargetAnchor("PC", "CENTER");
+            return null;
         }
 
         public void ResetDay()
@@ -253,6 +264,8 @@ namespace NNN
                 {
                     // 旧データは元ログのActionへfallback。Captionはどちらの経路でも変更しない。
                     Actions.Play(logs[i], Marker(!string.IsNullOrEmpty(stage?.CatDestination) ? stage.CatDestination : currentStage.CatDestination));
+                    if (logs[i].Actor == ObservationActor.Human)
+                        Actions.Human.ModelAnimation?.LookAt(HumanLookTarget(logs[i].ActionId));
                     if (!string.IsNullOrEmpty(stage?.PropId)) Prop(stage.PropId)?.MoveTo(Marker(stage.PropDestination));
                     yield return new WaitForSecondsRealtime(fast ? .7f / logs.Count : 1.5f);
                 }

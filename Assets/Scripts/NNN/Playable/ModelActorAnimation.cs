@@ -4,7 +4,8 @@ using UnityEngine;
 
 namespace NNN
 {
-    /// <summary>SteppedAnimatorのMasterのステートへActionを接続する。移動とSimulationは担当しない。</summary>
+    /// <summary>ActionをHumanActorView.Playへ接続する。視線は演出対象へ追従し、Simulationは変更しない。</summary>
+    [DefaultExecutionOrder(900)] // SteppedAnimator(1000)のIK評価前に視線位置を更新する。
     public sealed class ModelActorAnimation : MonoBehaviour
     {
         [Serializable] public sealed class ActionState
@@ -15,6 +16,39 @@ namespace NNN
             public Vector3 FacingEuler;
         }
         public SteppedAnimator Stepped;
+        public HumanActorView HumanView;
+        private Transform gazeTarget;
+        private Vector3 defaultLookPosition;
+        private Quaternion defaultLookRotation;
+        private bool lookCaptured;
+        private void Awake() => CaptureLook();
+        private void CaptureLook()
+        {
+            if (lookCaptured || HumanView == null || HumanView.LookTarget == null) return;
+            defaultLookPosition = HumanView.LookTarget.localPosition;
+            defaultLookRotation = HumanView.LookTarget.localRotation;
+            lookCaptured = true;
+        }
+        /// <summary>所有権はPrefabに残し、移動するTarget/Anchorの位置だけを追従する。</summary>
+        public void LookAt(Transform target)
+        {
+            CaptureLook(); gazeTarget = target;
+            if (target == null) ResetLook();
+            else if (HumanView != null && HumanView.LookTarget != null) HumanView.LookTarget.position = target.position;
+        }
+        public void ResetLook()
+        {
+            CaptureLook(); gazeTarget = null;
+            if (!lookCaptured || HumanView == null || HumanView.LookTarget == null) return;
+            HumanView.LookTarget.localPosition = defaultLookPosition;
+            HumanView.LookTarget.localRotation = defaultLookRotation;
+        }
+        private void LateUpdate()
+        {
+            if (gazeTarget != null && HumanView != null && HumanView.LookTarget != null)
+                HumanView.LookTarget.position = gazeTarget.position;
+            else ResetLook(); // Stageの破棄・対象消失でも前の位置を残さない。
+        }
         public string IdleState = "HUMAN_IDLE_STAND";
         public Vector3 DefaultEuler = new Vector3(0, 180, 0);
         public List<ActionState> Actions = new List<ActionState>();
@@ -32,10 +66,12 @@ namespace NNN
             if (string.IsNullOrEmpty(state) || !master.HasState(0, Animator.StringToHash(state))) state = IdleState;
             CurrentState = state;
             // MasterだけにPlayを送ると服や髪が旧ステートに残る。既存APIでMasterを含む全パーツへ送る。
-            if (Stepped.isActiveAndEnabled) Stepped.Play(state);
+            if (HumanView != null && HumanView.isActiveAndEnabled) HumanView.Play(state);
+            else if (HumanView == null && Stepped.isActiveAndEnabled) Stepped.Play(state); // 旧Scene互換
         }
         public void ResetPose()
         {
+            ResetLook();
             transform.localRotation = Quaternion.Euler(DefaultEuler);
             Play(IdleState);
         }

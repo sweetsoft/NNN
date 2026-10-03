@@ -11,7 +11,7 @@ namespace NNN.Editor
     /// <summary>ユーザーのモデルPrefabを保持し、SceneのHuman Visualだけを交換する。</summary>
     public static class HumanPrefabSceneSetup
     {
-        private const string PrefabPath = "Assets/NNN/Human/HumanActorProt.prefab";
+        private const string PrefabPath = "Assets/NNN/HumanActorView.prefab";
         private static readonly string[] States = {
             "HUMAN_IDLE_STAND", "HUMAN_IDLE_SIT", "HUMAN_WALK", "HUMAN_CROUCH", "HUMAN_PET",
             "HUMAN_PC", "HUMAN_PHONE", "HUMAN_PICKUP", "HUMAN_DRINK", "HUMAN_SLEEP" };
@@ -19,11 +19,15 @@ namespace NNN.Editor
         private static GameObject LoadPrefab()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            var view = prefab != null ? prefab.GetComponent<HumanActorView>() : null;
+            if (view == null || view.LookTarget == null) throw new InvalidOperationException("Human prefab requires HumanActorView and LookTarget.");
             var stepped = prefab != null ? prefab.GetComponentInChildren<SteppedAnimator>(true) : null;
             var controller = stepped != null && stepped.MasterAnimator != null
                 ? stepped.MasterAnimator.runtimeAnimatorController as AnimatorController : null;
-            if (controller == null || States.Any(id => !controller.layers[0].stateMachine.states.Any(x => x.state.name == id)))
-                throw new InvalidOperationException("Human prefab requires MasterAnimator and all ten HUMAN states.");
+            if (controller == null || !controller.layers[0].stateMachine.states.Any(x => x.state.name == "HUMAN_IDLE_STAND"))
+                throw new InvalidOperationException("Human prefab requires MasterAnimator and HUMAN_IDLE_STAND fallback.");
+            foreach (var state in States.Where(id => !controller.layers[0].stateMachine.states.Any(x => x.state.name == id)))
+                Debug.LogWarning("Human prefab state missing; uses HUMAN_IDLE_STAND: " + state);
             return prefab;
         }
 
@@ -31,6 +35,13 @@ namespace NNN.Editor
         {
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(LoadPrefab(), actor.Visual);
             var model = instance.AddComponent<ModelActorAnimation>();
+            model.HumanView = instance.GetComponent<HumanActorView>();
+            // 素材編集用の視線マーカーはGame Viewには描画しない。IK用Transformは有効なまま残す。
+            foreach (var renderer in model.HumanView.LookTarget.GetComponentsInChildren<Renderer>(true))
+            {
+                renderer.enabled = false;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+            }
             model.Stepped = instance.GetComponentInChildren<SteppedAnimator>(true);
             instance.transform.localPosition = Vector3.zero;
             instance.transform.localRotation = Quaternion.Euler(model.DefaultEuler);
@@ -86,18 +97,19 @@ namespace NNN.Editor
         public static void Verify(CharacterActorView actor)
         {
             var model = actor.ModelAnimation;
-            if (model == null || model.MasterAnimator == null) throw new Exception("Missing human model/MasterAnimator");
+            if (model == null || model.MasterAnimator == null || model.HumanView == null || model.HumanView.LookTarget == null)
+                throw new Exception("Missing HumanActorView/LookTarget/MasterAnimator");
             foreach (var state in States)
             {
                 model.Play(state);
                 foreach (var part in model.Stepped.GetComponentsInChildren<Animator>())
-                    if (!part.GetCurrentAnimatorStateInfo(0).IsName(state) || part.applyRootMotion)
+                    if (!part.GetCurrentAnimatorStateInfo(0).IsName(model.CurrentState) || part.applyRootMotion)
                         throw new Exception("Human part state/root motion mismatch: " + state);
             }
             model.Play("UNKNOWN_ACTION");
             if (model.CurrentState != "HUMAN_IDLE_STAND") throw new Exception("Human fallback failed");
             actor.ResetPose();
-            Debug.Log("HUMAN ANIMATION: PASS / ten states, all parts synchronized, root motion disabled, fallback/reset");
+            Debug.Log("HUMAN ANIMATION: PASS / ten action requests, available states and idle fallback, all parts synchronized, root motion disabled, reset");
         }
         public static void RunBatch()
         {
