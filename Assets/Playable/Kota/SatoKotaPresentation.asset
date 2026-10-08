@@ -556,6 +556,76 @@ MonoBehaviour:
       RequiredWorldFlag: 
     EventCgId: KOTA_START_COHABITATION
     TriggerStep: 3
+  - EventId: KOTA_NORMAL_LOOK
+    SceneId: 
+    Comment: "\u30B3\u30BF\u304C\u4F50\u85E4\u306E\u624B\u5143\u3092\u898B\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\uFF0F\u6642\u9593\u5E2F\uFF1A\u671D
+      08:00)"
+    StagePrefab: {fileID: 3315792765924684276, guid: ecc82391df52a5147863f9d0a879c2c0, type: 3}
+    BackgroundId: HOME
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
+    CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
+  - EventId: KOTA_NORMAL_GROOM
+    SceneId: 
+    Comment: "\u30B3\u30BF\u304C\u524D\u8DB3\u3092\u8210\u3081\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\uFF0F\u6642\u9593\u5E2F\uFF1A\u663C
+      12:00)"
+    StagePrefab: {fileID: 3315792765924684276, guid: a247d99a4c1f4154dae1f5ab75235d85, type: 3}
+    BackgroundId: HOME
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
+    CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
+  - EventId: KOTA_NORMAL_EAT
+    SceneId: 
+    Comment: "\u30B3\u30BF\u304C\u3054\u306F\u3093\u3092\u98DF\u3079\u3001\u6C34\u3092\u98F2\u3080\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\uFF0F\u6642\u9593\u5E2F\uFF1A\u671D
+      09:00)"
+    StagePrefab: {fileID: 3315792765924684276, guid: ecc82391df52a5147863f9d0a879c2c0, type: 3}
+    BackgroundId: HOME
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
+    CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
+  - EventId: KOTA_NORMAL_SHORT_PLAY
+    SceneId: 
+    Comment: "\u30B3\u30BF\u304C\u77ED\u304F\u304A\u3082\u3061\u3083\u3092\u8FFD\u3063\u3066\u904A\u3076\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\uFF0F\u6642\u9593\u5E2F\uFF1A\u591C
+      20:00)"
+    StagePrefab: {fileID: 3315792765924684276, guid: c92a1ad5c495f6c48a42de6b41751c83, type: 3}
+    BackgroundId: HOME
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
+    CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
+  - EventId: KOTA_NORMAL_PAW_TOY
+    SceneId: 
+    Comment: "\u30B3\u30BF\u304C\u5E8A\u306E\u304A\u3082\u3061\u3083\u3092\u524D\u8DB3\u3067\u8EE2\u304C\u3059\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\uFF0F\u6642\u9593\u5E2F\uFF1A\u663C
+      15:00)"
+    StagePrefab: {fileID: 3315792765924684276, guid: a247d99a4c1f4154dae1f5ab75235d85, type: 3}
+    BackgroundId: HOME
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
+    CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   Information:
   - Id: KNOW_KOTA_HIGH_EVENING_ACTIVITY
     Label: "\u5915\u65B9\uFF5E\u591C\u306B\u6D3B\u767A"
