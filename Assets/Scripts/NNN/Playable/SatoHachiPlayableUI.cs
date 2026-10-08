@@ -27,11 +27,85 @@ namespace NNN
         private Rect previousRect;
         private readonly Vector3[] corners = new Vector3[4];
         private string lastLog;
+        private RectTransform wipeMask;
+        [Serializable] public sealed class EventCgImage { public string Id; public Texture Image; }
+        public EventCgImage[] EventCgImages = new EventCgImage[0];
+        private RawImage eventCg;
+        private Text eventCgLabel;
+        private RenderTexture cgSnapshot;
+        private string shownCg;
+        private void UpdateEventCg()
+        {
+            string id = Controller.Presentation.CurrentEventCgId;
+            bool visible = !string.IsNullOrEmpty(id) && Controller.Phase == ObservationDayPhase.Observing && !Controller.SliceComplete;
+            if (!visible)
+            {
+                shownCg = null;
+                if (eventCg != null) eventCg.gameObject.SetActive(false);
+                ReleaseCgSnapshot(); return;
+            }
+            if (shownCg == id) return;
+            if (eventCg == null)
+            {
+                var go = new GameObject("Event CG", typeof(RectTransform), typeof(UnityEngine.UI.RawImage));
+                eventCg = go.GetComponent<UnityEngine.UI.RawImage>();
+                var rect = eventCg.rectTransform; rect.SetParent(ObservationImage.transform, false);
+                rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero;
+                eventCg.raycastTarget = false;
+                var caption = new GameObject("CG Label", typeof(RectTransform), typeof(UnityEngine.UI.Text));
+                eventCgLabel = caption.GetComponent<UnityEngine.UI.Text>();
+                var labelRect = eventCgLabel.rectTransform; labelRect.SetParent(rect, false);
+                labelRect.anchorMin = new Vector2(0, .85f); labelRect.anchorMax = Vector2.one;
+                labelRect.offsetMin = new Vector2(20, 0); labelRect.offsetMax = new Vector2(-20, -12);
+                eventCgLabel.font = runtimeFont; eventCgLabel.fontSize = 24;
+                eventCgLabel.color = Color.white; eventCgLabel.raycastTarget = false;
+                caption.AddComponent<UnityEngine.UI.Outline>().effectColor = Color.black;
+            }
+            ReleaseCgSnapshot();
+            var assigned = EventCgImages?.FirstOrDefault(x => x != null && x.Id == id)?.Image;
+            if (assigned == null)
+            {
+                if (texture == null) return; // RenderTextureの準備後に再試行する。
+                cgSnapshot = new RenderTexture(texture.width, texture.height, 0) { name = "Event CG Placeholder" };
+                cgSnapshot.Create(); Graphics.Blit(texture, cgSnapshot);
+            }
+            eventCg.texture = assigned != null ? assigned : cgSnapshot;
+            eventCgLabel.text = assigned != null ? "" : "EVENT CG · 仮画像\n" + id;
+            eventCg.gameObject.SetActive(true);
+            eventCg.transform.SetAsFirstSibling(); // Human LineとワイプはCGより上に表示。
+            shownCg = id;
+        }
+        private void ReleaseCgSnapshot()
+        {
+            if (cgSnapshot == null) return;
+            if (eventCg != null) eventCg.texture = null;
+            cgSnapshot.Release(); Destroy(cgSnapshot); cgSnapshot = null;
+        }
+        /// <summary>観察枠内だけを左から覆う。0=表示、1=全面黒。右端を左へ戻して開く。</summary>
+        public void SetWipe(float coverage)
+        {
+            if (ObservationImage == null) return;
+            if (wipeMask == null)
+            {
+                var mask = new GameObject("Shot Wipe", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+                wipeMask = (RectTransform)mask.transform;
+                wipeMask.SetParent(ObservationImage.transform, false);
+                mask.GetComponent<UnityEngine.UI.Image>().color = Color.black;
+                mask.GetComponent<UnityEngine.UI.Image>().raycastTarget = false;
+            }
+            wipeMask.SetAsLastSibling();
+            wipeMask.anchorMin = Vector2.zero;
+            wipeMask.anchorMax = new Vector2(Mathf.Clamp01(coverage), 1);
+            wipeMask.offsetMin = wipeMask.offsetMax = Vector2.zero;
+            wipeMask.gameObject.SetActive(coverage > 0);
+        }
 
         private void Awake()
         {
             if (Canvas == null) PlayableUGUILayout.Build(this);
             PlayableUGUILayout.EnsureHumanLine(this);
+            Controller.TransitionUI = this;
+            SetWipe(0);
             runtimeFont = Font.CreateDynamicFontFromOSFont(new[] { "Yu Gothic", "Meiryo", "Arial" }, 22);
             foreach (var label in Canvas.GetComponentsInChildren<Text>(true)) label.font = runtimeFont;
             NextButton.onClick.AddListener(() => { if (Controller.SliceComplete) Controller.Restart(); else Controller.Advance(); });
@@ -53,6 +127,8 @@ namespace NNN
         }
         private void OnDisable()
         {
+            shownCg = null; ReleaseCgSnapshot();
+            if (eventCg != null) eventCg.gameObject.SetActive(false);
             if (WorldCamera != null) { WorldCamera.targetTexture = previousTarget; WorldCamera.rect = previousRect; }
             if (ObservationImage != null) ObservationImage.texture = null;
             if (texture != null) { texture.Release(); Destroy(texture); texture = null; }
@@ -63,6 +139,7 @@ namespace NNN
         {
             UpdateCamera();
             if (Controller == null || Controller.Simulator == null) return;
+            UpdateEventCg();
             DayText.text = "DAY " + Controller.Day.ToString("00") + " / " + Controller.Definition.CatName;
             LocationText.text = !string.IsNullOrEmpty(Controller.Presentation.BackgroundLabel) ? Controller.Presentation.BackgroundLabel
                 : Controller.Presentation.BackgroundId == "SHOPPING_STREET" ? "商店街" : "佐藤宅";

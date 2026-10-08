@@ -175,6 +175,11 @@ namespace NNN
         public void PlayScene(ObservationScene scene, bool fast)
         {
             SetupScene(scene);
+            PlayPreparedScene(scene, fast);
+        }
+        /// <summary>ワイプ中に配置済みのSceneを、再配置せず開幕後から再生する。</summary>
+        public void PlayPreparedScene(ObservationScene scene, bool fast)
+        {
             if (scene.Logs.Count > 0) sequence = StartCoroutine(PlayLogs(scene.Logs, fast));
         }
         private void SetStage(SceneStageBinding binding)

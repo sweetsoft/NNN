@@ -1075,7 +1075,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 319, y: 0}
+  m_SizeDelta: {x: 319, y: 19}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &206384281
 MonoBehaviour:
@@ -1547,7 +1547,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 320, y: 0}
+  m_SizeDelta: {x: 320, y: 23}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &281452692
 MonoBehaviour:
@@ -4388,6 +4388,19 @@ MonoBehaviour:
   CaptionToggle: {fileID: 526081547}
   DebugPanel: {fileID: 16734935}
   LogScroll: {fileID: 1616491950}
+  EventCgImages:
+  - Id: KOTA_FIRST_CONTACT
+    Image: {fileID: 2800000, guid: f615657784650dd44ae8fe1c3d2433d1, type: 3}
+  - Id: KOTA_START_COHABITATION
+    Image: {fileID: 2800000, guid: 1e0a7284716f76f49bfb1a75da74277e, type: 3}
+  - Id: KOTA_DESK_INTERRUPTION
+    Image: {fileID: 2800000, guid: 0323c2b5e59792c468a50d7f681c6026, type: 3}
+  - Id: KOTA_EVENING_PLAY
+    Image: {fileID: 2800000, guid: 48a2e0713b748a04ba093fdd1c575771, type: 3}
+  - Id: KOTA_FOLLOW_HUMAN
+    Image: {fileID: 2800000, guid: 12220663b5b633844b0b9728d44b8faf, type: 3}
+  - Id: KOTA_SHARED_DESK_SPACE
+    Image: {fileID: 2800000, guid: 6e47c8fe0495f2840934b5291f4dfc80, type: 3}
 --- !u!4 &821220121
 Transform:
   m_ObjectHideFlags: 0
@@ -4571,6 +4584,7 @@ MonoBehaviour:
   AutoAdvance: 0
   GuidedMode: 0
   DebugVisible: 1
+  WipeSeconds: 0.3
 --- !u!4 &910708708
 Transform:
   m_ObjectHideFlags: 0

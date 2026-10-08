@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -25,6 +26,10 @@ namespace NNN
         public bool AutoAdvance;
         public bool GuidedMode;
         public bool DebugVisible;
+        [NonSerialized] public SatoHachiPlayableUI TransitionUI;
+        [Min(0.01f)] public float WipeSeconds = .3f;
+        public bool IsTransitioning { get; private set; }
+        private Coroutine transition;
         public ObservationSimulator Simulator { get; private set; }
         public ObservationRouteDefinition Route { get; private set; }
         public ObservationDayPhase Phase => Simulator?.DayContext?.Phase ?? ObservationDayPhase.Completed;
@@ -46,7 +51,43 @@ namespace NNN
         private PlayableDayMeasurement measurement;
         private double dayStart;
         private float nextAuto;
-        public bool CanAdvance => !SliceComplete && Phase != ObservationDayPhase.ActionSelection && !Presentation.IsPlaying;
+        public bool CanAdvance => !IsTransitioning && !SliceComplete && Phase != ObservationDayPhase.ActionSelection && !Presentation.IsPlaying;
+        private void CancelTransition()
+        {
+            if (transition != null) StopCoroutine(transition);
+            transition = null; IsTransitioning = false;
+            if (TransitionUI != null) TransitionUI.SetWipe(0);
+        }
+        private void OnDisable() => CancelTransition();
+        private void ChangeView(Action covered, Action revealed = null)
+        {
+            if (TransitionUI == null) { covered(); revealed?.Invoke(); return; }
+            IsTransitioning = true;
+            transition = StartCoroutine(Wipe(covered, revealed));
+        }
+        private IEnumerator Wipe(Action covered, Action revealed)
+        {
+            try
+            {
+                float duration = Mathf.Max(.01f, WipeSeconds);
+                for (float elapsed = 0; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+                { TransitionUI.SetWipe(elapsed / duration); yield return null; }
+                TransitionUI.SetWipe(1);
+                yield return null; // 全面黒を描画してから配置を変更する。
+                covered();
+                yield return null; // 新しいカメラ映像をRenderTextureへ描画してから開く。
+                for (float elapsed = 0; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+                { TransitionUI.SetWipe(1 - elapsed / duration); yield return null; }
+                TransitionUI.SetWipe(0);
+                revealed?.Invoke(); // 最初の動作・台詞をマスクの裏で消費しない。
+            }
+            finally
+            {
+                if (TransitionUI != null) TransitionUI.SetWipe(0);
+                IsTransitioning = false; transition = null;
+                nextAuto = Time.unscaledTime + .9f;
+            }
+        }
         private void Start() { Restart(); }
         /// <summary>
         /// Route・Simulator・Insight比較履歴・計測を新しいセッションへ切り替える。
@@ -54,6 +95,7 @@ namespace NNN
         /// </summary>
         public void Restart()
         {
+            CancelTransition();
             Presentation.Stop(); Presentation.ResetShotTelemetry(); Measurements.Clear(); DayResults.Clear(); SliceComplete = false; Error = null;
             foreach (var prop in Presentation.Props) prop.ResetProp(true);
             Route = Content != null ? Content.CreateRoute() : SatoHachiObservationFactory.CreateRoute();
@@ -103,9 +145,15 @@ namespace NNN
             switch (Phase)
             {
                 case ObservationDayPhase.Observing:
-                    if (++SceneIndex < Scenes.Count) { measurement.Scenes++; Presentation.PlayScene(Scenes[SceneIndex], AutoAdvance); }
+                    if (SceneIndex + 1 < Scenes.Count)
+                    {
+                        int nextScene = SceneIndex + 1;
+                        ChangeView(() => { SceneIndex = nextScene; measurement.Scenes++; Presentation.SetupScene(Scenes[SceneIndex]); },
+                            () => Presentation.PlayPreparedScene(Scenes[SceneIndex], AutoAdvance));
+                    }
                     else
                     {
+                        SceneIndex++;
                         Presentation.Stop(); Simulator.CompleteObservation(); measurement.CatReportId = Simulator.DayContext.CatReport.Id;
                         Review = insights.Build(Simulator, Scenes); Reviews.Add(Review); ReviewVisible = true;
                     }
@@ -115,21 +163,21 @@ namespace NNN
                     if (ReviewVisible) { ReviewVisible = false; break; }
                     Simulator.CompleteCatReport(); Options = Simulator.GetNNNActionOptions(); break;
                 case ObservationDayPhase.Completed:
-                    FinishDay();
-                    if (Day == 11) SliceComplete = true; else BeginDay(Day + 1);
+                    if (Day == 11) { FinishDay(); SliceComplete = true; }
+                    else ChangeView(() => { FinishDay(); BeginDay(Day + 1); });
                     break;
             }
         }
         public void SelectGuided()
         {
-            if (Phase != ObservationDayPhase.ActionSelection || SliceComplete) return;
+            if (IsTransitioning || Phase != ObservationDayPhase.ActionSelection || SliceComplete) return;
             string id = Definition.GuidedActions[Day - 1];
             if (!Options.Any(x => x.Definition.Id == id && x.IsAvailable)) { Error = "Guided候補がありません: " + id; AutoAdvance = false; return; }
             SelectAction(id);
         }
         public void SelectAction(string id)
         {
-            if (Phase != ObservationDayPhase.ActionSelection || !Options.Any(x => x.Definition.Id == id && x.IsAvailable)) return;
+            if (IsTransitioning || Phase != ObservationDayPhase.ActionSelection || !Options.Any(x => x.Definition.Id == id && x.IsAvailable)) return;
             SelectedAction = Route.Actions.Single(x => x.Id == id);
             // 比較元は工作適用前のスナップショット。翌日のInsightが実際の環境差を説明するために使う。
             if (SelectedAction.Kind == NNNActionKind.Operation) insights.RecordOperation(id, Simulator);

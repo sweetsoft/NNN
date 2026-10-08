@@ -89,8 +89,8 @@ MonoBehaviour:
       State: 0
       Visible: 1
       RequiredWorldFlag: 
-    EventCgId: 
-    TriggerStep: -1
+    EventCgId: KOTA_DESK_INTERRUPTION
+    TriggerStep: 3
   - EventId: KOTA_EVENING_PLAY
     SceneId: 
     StagePrefab: {fileID: 0}
@@ -101,8 +101,8 @@ MonoBehaviour:
     CatFacing: 0
     CatDestination: 
     PropSetups: []
-    EventCgId: 
-    TriggerStep: -1
+    EventCgId: KOTA_EVENING_PLAY
+    TriggerStep: 0
   - EventId: KOTA_PLAY_ROUTINE_RESPONSE
     SceneId: 
     StagePrefab: {fileID: 0}
@@ -149,8 +149,8 @@ MonoBehaviour:
     CatFacing: 0
     CatDestination: 
     PropSetups: []
-    EventCgId: 
-    TriggerStep: -1
+    EventCgId: KOTA_FOLLOW_HUMAN
+    TriggerStep: 3
   - EventId: KOTA_HUMAN_ADAPT_ENVIRONMENT
     SceneId: 
     StagePrefab: {fileID: 0}
@@ -188,8 +188,8 @@ MonoBehaviour:
       State: 0
       Visible: 1
       RequiredWorldFlag: DESK_SIDE_CAT_SPOT_AVAILABLE
-    EventCgId: 
-    TriggerStep: -1
+    EventCgId: KOTA_SHARED_DESK_SPACE
+    TriggerStep: 5
   - EventId: KOTA_NORMAL_DESK_VISIT
     SceneId: 
     StagePrefab: {fileID: 0}
@@ -280,8 +280,8 @@ MonoBehaviour:
       State: 0
       Visible: 0
       RequiredWorldFlag: 
-    EventCgId: 
-    TriggerStep: -1
+    EventCgId: KOTA_FIRST_CONTACT
+    TriggerStep: 4
   - EventId: KOTA_ENTER_HOME
     SceneId: REUNION
     StagePrefab: {fileID: 524691611977789298, guid: 74aaadb135f4eb94b8014b4c3a1e6edb, type: 3}
@@ -472,8 +472,8 @@ MonoBehaviour:
       State: 0
       Visible: 1
       RequiredWorldFlag: 
-    EventCgId: 
-    TriggerStep: -1
+    EventCgId: KOTA_START_COHABITATION
+    TriggerStep: 3
   Information:
   - Id: KNOW_KOTA_HIGH_EVENING_ACTIVITY
     Label: "\u5915\u65B9\uFF5E\u591C\u306B\u6D3B\u767A"
