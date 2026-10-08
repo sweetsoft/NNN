@@ -3580,7 +3580,7 @@ Transform:
   m_GameObject: {fileID: 6123106259995238336}
   serializedVersion: 2
   m_LocalRotation: {x: 0.12005773, y: -0, z: -0, w: 0.9927669}
-  m_LocalPosition: {x: 0, y: 3.7, z: -11}
+  m_LocalPosition: {x: 0, y: 4.5, z: -11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5828,7 +5828,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationStageView
   StageId: PF_SatoHome_FollowHuman
   CameraPoint: {fileID: 8701966589678663755}
-  CameraSize: 2.25
+  CameraSize: 2.67
   WorldVisibility:
   - Flag: FRAGILE_DESK_OBJECTS_STORED
     Target: {fileID: 6723652985363484257}
