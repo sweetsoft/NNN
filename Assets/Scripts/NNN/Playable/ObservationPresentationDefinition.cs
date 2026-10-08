@@ -47,6 +47,8 @@ namespace NNN
     {
         public string EventId;
         public string SceneId;
+        [TextArea(2, 5), Tooltip("このStageで描く場面の説明。ゲーム進行には使用しません。")]
+        public string Comment;
         public GameObject StagePrefab;
         public string BackgroundId = "HOME";
         [FormerlySerializedAs("HumanMarker")] public string HumanStartPoint = "Human_Default";

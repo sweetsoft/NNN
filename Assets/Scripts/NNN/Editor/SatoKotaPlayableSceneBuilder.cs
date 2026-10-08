@@ -143,6 +143,7 @@ namespace NNN.Editor
             Stage(d, K.NightRun, "Cat_Default", to: "Cat_DeskFloor");
             ConfigureIndependentScenes(d);
             SatoKotaIntroPresentation.Configure(d);
+            KotaRoomShotMigration.Configure(d);
             string[] ids = { K.EveningKnowledge, K.PlayKnowledge, K.VerticalKnowledge, K.ExplorationKnowledge, K.ProximityKnowledge,
                 K.PlayRoutine, K.VerticalRoute, K.Tower, K.DeskSpot, K.DeskCleared };
             string[] labels = { "夕方～夜に活発", "遊びへの反応が強い", "高い場所を好んで使う", "部屋を巡回する傾向", "佐藤の近くで過ごす傾向",

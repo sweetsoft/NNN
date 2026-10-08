@@ -32,6 +32,9 @@ namespace NNN.Editor
             Shot(c, K.Entry, "REUNION", "PF_Kota_Reunion");
             Shot(c, K.Entry, "ENTRANCE", "PF_Kota_Entrance");
             Shot(c, K.Entry, "EXPLORE", "PF_Kota_HomeExplore");
+            Shot(c, K.Living, "PREPARE", "PF_Kota_HomePrepare");
+            Shot(c, K.Living, "USE", "PF_Kota_HomeUse");
+            Shot(c, K.Living, "NIGHT", "PF_Kota_HomeSleep");
             Shot(c, K.DeskTrouble, "", "PF_SatoHome_DeskTrouble");
             Shot(c, K.Proximity, "", "PF_SatoHome_FollowHuman");
             Shot(c, K.SharedSpace, "", "PF_SatoHome_SharedDesk");
@@ -39,6 +42,40 @@ namespace NNN.Editor
             EventShotVerification.Validate(c);
         }
         public static void RunBatch() { Apply(); SatoKotaPlayableVerification.RunBatch(); }
+        [InitializeOnLoadMethod]
+        private static void PendingIntroMigration() => EditorApplication.delayCall += () =>
+        {
+            const string request = "Temp/MigrateIntroShots.request";
+            if (!File.Exists(request)) return;
+            File.Delete(request);
+            try { ApplyIntroShots(); File.WriteAllText("Temp/MigrateIntroShots.result", "PASS"); }
+            catch (Exception e) { File.WriteAllText("Temp/MigrateIntroShots.result", e.ToString()); Debug.LogException(e); }
+        };
+        [MenuItem("NNN/Playable/Migrate Remaining Intro Shots")]
+        public static void ApplyIntroShots()
+        {
+            if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play Mode first.");
+            var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(SatoKotaPlayableSceneBuilder.KotaScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(SatoKotaPlayableSceneBuilder.KotaScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var c = scene.GetRootGameObjects().SelectMany(x => x.GetComponentsInChildren<SatoHachiPlayableController>(true)).Single();
+                Undo.RecordObject(c.Definition, "Migrate Intro Shots");
+                // 既存Step・CG・編集済みPrefabは変更しない。未移行のDAY3だけを追加する。
+                Shot(c, K.Living, "PREPARE", "PF_Kota_HomePrepare");
+                Shot(c, K.Living, "USE", "PF_Kota_HomeUse");
+                Shot(c, K.Living, "NIGHT", "PF_Kota_HomeSleep");
+                var remaining = c.Definition.Stages.Where(x => x.StagePrefab == null &&
+                    c.Presentation.Backgrounds.Any(b => b.Id == x.BackgroundId && b.Root != null &&
+                        b.Root.transform.parent != null && b.Root.transform.parent.name == "Intro Stages")).ToArray();
+                if (remaining.Length != 0) throw new InvalidOperationException("Unmigrated Intro Shots: " + string.Join(",", remaining.Select(x => x.EventId + "/" + x.SceneId)));
+                EventShotVerification.Validate(c);
+                EditorUtility.SetDirty(c.Definition); AssetDatabase.SaveAssets();
+                Debug.Log("INTRO SHOTS: PASS / PREPARE, USE, NIGHT / no legacy Intro Stages references in shot bindings");
+            }
+            finally { if (opened) EditorSceneManager.CloseScene(scene, true); }
+        }
         private static void ActorTarget(CharacterActorView actor, string id, string[] anchors)
         {
             var target = actor.GetComponent<ObservationStageTarget>() ?? actor.gameObject.AddComponent<ObservationStageTarget>();
@@ -67,7 +104,7 @@ namespace NNN.Editor
                 foreach (Transform marker in p.Markers)
                 {
                     var t = Child(points, marker.name); t.SetPositionAndRotation(marker.position, marker.rotation);
-                    if (marker.name.StartsWith("Human") && (e == K.Contact || e == K.Entry) && marker.rotation == Quaternion.identity)
+                    if (marker.name.StartsWith("Human") && (e == K.Contact || e == K.Entry || e == K.Living) && marker.rotation == Quaternion.identity)
                         t.rotation = Quaternion.Euler(c.Presentation.Actions.Human.ModelAnimation.DefaultEuler);
                     var point = t.gameObject.AddComponent<ObservationStagePoint>(); point.Id = marker.name;
                     point.Type = marker.name.StartsWith("Human") || marker.name.StartsWith("Cat") ? StagePointType.Actor : StagePointType.PropAnchor;

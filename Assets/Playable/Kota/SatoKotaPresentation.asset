@@ -76,6 +76,8 @@ MonoBehaviour:
   Stages:
   - EventId: KOTA_DESK_INTERRUPTION
     SceneId: 
+    Comment: "\u4F50\u85E4\u304CPC\u3067\u4F5C\u696D\u3092\u59CB\u3081\u308B\u3002\n\u3057\u3070\u3089\u304F\u3059\u308B\u3068\u3001\u30B3\u30BF\u306F\u307E\u305F\u673A\u3078\u8FD1\u3065\u304F\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u4ED5\u4E8B\u5834\u30FB\u4F5C\u696D\u673A\u30FB\u5915\u65B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      18:00\u301C18:30)"
     StagePrefab: {fileID: 3673150492907883731, guid: 41c138cfb9c7f6744841d4421c929a52, type: 3}
     BackgroundId: HOME_EVENING
     HumanStartPoint: Human_PCDesk
@@ -93,7 +95,9 @@ MonoBehaviour:
     TriggerStep: 3
   - EventId: KOTA_EVENING_PLAY
     SceneId: 
-    StagePrefab: {fileID: 0}
+    Comment: "\u30B3\u30BF\u304C\u90E8\u5C4B\u3092\u5F80\u5FA9\u3057\u3001\u7D19\u888B\u3078\u98DB\u3073\u8FBC\u3080\u3002\n\u5C11\u3057\u904A\u3093\u3060\u3042\u3068\u3001\u30B3\u30BF\u304C\u5E8A\u306B\u4F0F\u305B\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u591C\uFF0F\u6642\u9593\u5E2F\uFF1A\u591C
+      21:00\u301C21:24)"
+    StagePrefab: {fileID: 3673150492907883731, guid: fb5df99b0738bdc42a7c95b65b326874, type: 3}
     BackgroundId: HOME_NIGHT
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -104,9 +108,39 @@ MonoBehaviour:
     EventCgId: KOTA_EVENING_PLAY
     TriggerStep: 0
   - EventId: KOTA_PLAY_ROUTINE_RESPONSE
-    SceneId: 
-    StagePrefab: {fileID: 0}
-    BackgroundId: HOME
+    SceneId: LIVING
+    Comment: "\u4F50\u85E4\u304C\u5E30\u5B85\u5F8C\u3001\u524D\u3088\u308A\u9577\u304F\u30B3\u30BF\u3068\u904A\u3076\u3002\n\u904A\u3093\u3060\u3042\u3068\u306E\u591C\u3001\u30B3\u30BF\u306F\u524D\u306B\u8D70\u308A\u56DE\u3063\u305F\u6642\u9593\u3092\u5E8A\u3067\u4F11\u3093\u3067\u904E\u3054\u3059\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u904A\u3073\u5834\u30FB\u591C\uFF0F\u6642\u9593\u5E2F\uFF1A\u591C
+      19:00\u301C21:00)"
+    StagePrefab: {fileID: 3315792765924684276, guid: c92a1ad5c495f6c48a42de6b41751c83, type: 3}
+    BackgroundId: HOME_NIGHT
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
+    CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
+  - EventId: KOTA_PLAY_ROUTINE_RESPONSE
+    SceneId: DESK
+    Comment: "\u4F11\u3093\u3060\u3042\u3068\u3001\u30B3\u30BF\u304C\u307E\u305F\u673A\u3078\u767B\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u4ED5\u4E8B\u5834\u30FB\u4F5C\u696D\u673A\u30FB\u591C\uFF0F\u6642\u9593\u5E2F\uFF1A\u591C
+      21:06)"
+    StagePrefab: {fileID: 3673150492907883731, guid: fb5df99b0738bdc42a7c95b65b326874, type: 3}
+    BackgroundId: HOME_NIGHT
+    HumanStartPoint: Human_PCDesk
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
+    CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
+  - EventId: KOTA_VERTICAL_EXPLORATION
+    SceneId: LIVING
+    Comment: "\u30B3\u30BF\u304C\u68DA\u306E\u7A7A\u3044\u305F\u6BB5\u3078\u98DB\u3073\u4E57\u308B\u3002\n\u9AD8\u3044\u4F4D\u7F6E\u304B\u3089\u90E8\u5C4B\u3092\u898B\u6E21\u3059\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u68DA\uFF0F\u9AD8\u6240\u30FB\u5915\u65B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      17:00\u301C17:06)"
+    StagePrefab: {fileID: 3315792765924684276, guid: ff90f00fab3d1a344a33e580eb30f38e, type: 3}
+    BackgroundId: HOME_EVENING
     HumanStartPoint: Human_Default
     HumanFacing: 0
     CatStartPoint: Cat_Default
@@ -116,9 +150,25 @@ MonoBehaviour:
     EventCgId: 
     TriggerStep: -1
   - EventId: KOTA_VERTICAL_EXPLORATION
-    SceneId: 
-    StagePrefab: {fileID: 0}
-    BackgroundId: HOME
+    SceneId: DESK
+    Comment: "\u68DA\u3092\u964D\u308A\u305F\u3042\u3068\u3001\u30B3\u30BF\u304C\u4F50\u85E4\u306E\u673A\u3078\u6B69\u304F\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u4ED5\u4E8B\u5834\u30FB\u4F5C\u696D\u673A\u30FB\u5915\u65B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      17:12)"
+    StagePrefab: {fileID: 3673150492907883731, guid: 598589f4567ce744aaee543b880bdaf0, type: 3}
+    BackgroundId: HOME_EVENING
+    HumanStartPoint: Human_PCDesk
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
+    CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
+  - EventId: KOTA_ALLOWED_ROUTE_RESPONSE
+    SceneId: LIVING
+    Comment: "\u30B3\u30BF\u304C\u65B0\u3057\u3044\u30BF\u30EF\u30FC\u3078\u98DB\u3073\u4E57\u308B\u3002\n\u7A7A\u3051\u305F\u68DA\u304B\u3089\u7A93\u8FBA\u307E\u3067\u3001\u30B3\u30BF\u304C\u6B69\u304F\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u68DA\uFF0F\u9AD8\u6240\u30FB\u5915\u65B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      17:00\u301C17:06)"
+    StagePrefab: {fileID: 3315792765924684276, guid: ff90f00fab3d1a344a33e580eb30f38e, type: 3}
+    BackgroundId: HOME_EVENING
     HumanStartPoint: Human_Default
     HumanFacing: 0
     CatStartPoint: Cat_Default
@@ -128,10 +178,12 @@ MonoBehaviour:
     EventCgId: 
     TriggerStep: -1
   - EventId: KOTA_ALLOWED_ROUTE_RESPONSE
-    SceneId: 
-    StagePrefab: {fileID: 0}
-    BackgroundId: HOME
-    HumanStartPoint: Human_Default
+    SceneId: DESK
+    Comment: "\u4F50\u85E4\u304CPC\u4F5C\u696D\u3092\u59CB\u3081\u308B\u3002\n\u30B3\u30BF\u304C\u30AD\u30FC\u30DC\u30FC\u30C9\u306E\u6A2A\u3078\u5EA7\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u4ED5\u4E8B\u5834\u30FB\u4F5C\u696D\u673A\u30FB\u5915\u65B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      18:00\u301C18:12)"
+    StagePrefab: {fileID: 3673150492907883731, guid: 598589f4567ce744aaee543b880bdaf0, type: 3}
+    BackgroundId: HOME_EVENING
+    HumanStartPoint: Human_PCDesk
     HumanFacing: 0
     CatStartPoint: Cat_Default
     CatFacing: 0
@@ -141,6 +193,8 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_FOLLOW_HUMAN
     SceneId: 
+    Comment: "\u4F50\u85E4\u304CPC\u4F5C\u696D\u3092\u3057\u3066\u3044\u308B\u3002\u30B3\u30BF\u304C\u8FD1\u304F\u306B\u6765\u308B\u3002\n\u30B3\u30BF\u304C\u673A\u3092\u964D\u308A\u3001\u4F50\u85E4\u306E\u3042\u3068\u3092\u8FFD\u3046\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u4ED5\u4E8B\u5834\u30FB\u4F5C\u696D\u673A\u304B\u3089\u90E8\u5C4B\u306E\u53CD\u5BFE\u5074\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      18:00\u301C18:18)"
     StagePrefab: {fileID: 8392056278396424451, guid: b5b6c268ef87cd44cb30fffe22058674, type: 3}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
@@ -153,7 +207,9 @@ MonoBehaviour:
     TriggerStep: 3
   - EventId: KOTA_HUMAN_ADAPT_ENVIRONMENT
     SceneId: 
-    StagePrefab: {fileID: 0}
+    Comment: "\u4F50\u85E4\u304C\u673A\u306E\u58CA\u308C\u3084\u3059\u3044\u5C0F\u7269\u3092\u53CE\u7D0D\u3057\u3001\u6A2A\u306E\u6905\u5B50\u3092\u7A7A\u3051\u308B\u3002\n\u30B3\u30BF\u304C\u304A\u3082\u3061\u3083\u3092\u524D\u8DB3\u3067\u8EE2\u304C\u3059\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u4ED5\u4E8B\u5834\u30FB\u4F5C\u696D\u673A\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      18:00\u301C18:12)"
+    StagePrefab: {fileID: 3673150492907883731, guid: 598589f4567ce744aaee543b880bdaf0, type: 3}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -165,6 +221,8 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_SHARED_DESK_SPACE
     SceneId: 
+    Comment: "\u4F50\u85E4\u304CPC\u4F5C\u696D\u3092\u59CB\u3081\u308B\u3002\u58CA\u308C\u3084\u3059\u3044\u5C0F\u7269\u306F\u53CE\u7D0D\u3055\u308C\u3066\u3044\u308B\u3002\n\u4F50\u85E4\u304C\u30DA\u30F3\u3092\u898B\u3066\u3001\u77ED\u304F\u606F\u3092\u3064\u304F\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u4ED5\u4E8B\u5834\u30FB\u673A\u6A2A\u306E\u732B\u30B9\u30DA\u30FC\u30B9\u30FB\u5915\u65B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      18:00\u301C18:36)"
     StagePrefab: {fileID: 4096266747677656739, guid: 8dedc95c13e2ee642b55cd3338dcd428, type: 3}
     BackgroundId: HOME_EVENING
     HumanStartPoint: Human_Default
@@ -192,7 +250,9 @@ MonoBehaviour:
     TriggerStep: 5
   - EventId: KOTA_NORMAL_DESK_VISIT
     SceneId: 
-    StagePrefab: {fileID: 0}
+    Comment: "\u30B3\u30BF\u304C\u4F50\u85E4\u306E\u673A\u3078\u767B\u308A\u3001\u624B\u5143\u3092\u898B\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u4ED5\u4E8B\u5834\u30FB\u4F5C\u696D\u673A\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      16:00)"
+    StagePrefab: {fileID: 3673150492907883731, guid: 598589f4567ce744aaee543b880bdaf0, type: 3}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -204,7 +264,9 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_NORMAL_TOWER_JUMP
     SceneId: 
-    StagePrefab: {fileID: 0}
+    Comment: "\u30B3\u30BF\u304C\u30BF\u30EF\u30FC\u3078\u52E2\u3044\u3088\u304F\u98DB\u3073\u4E57\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u30AD\u30E3\u30C3\u30C8\u30BF\u30EF\u30FC\uFF0F\u6642\u9593\u5E2F\uFF1A\u671D
+      10:00)"
+    StagePrefab: {fileID: 3315792765924684276, guid: ecc82391df52a5147863f9d0a879c2c0, type: 3}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -216,7 +278,9 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_NORMAL_NEAR_DESK
     SceneId: 
-    StagePrefab: {fileID: 0}
+    Comment: "\u30B3\u30BF\u304C\u673A\u6A2A\u306E\u30AF\u30C3\u30B7\u30E7\u30F3\u304B\u3089\u4F50\u85E4\u3092\u898B\u3066\u3044\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u4ED5\u4E8B\u5834\u30FB\u673A\u6A2A\u306E\u732B\u30B9\u30DA\u30FC\u30B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      16:00)"
+    StagePrefab: {fileID: 3673150492907883731, guid: 598589f4567ce744aaee543b880bdaf0, type: 3}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -228,7 +292,9 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_NORMAL_REST
     SceneId: 
-    StagePrefab: {fileID: 0}
+    Comment: "\u30B3\u30BF\u304C\u5BB6\u306E\u5BDD\u5E8A\u3067\u4F11\u3080\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u732B\u306E\u5BDD\u5E8A\uFF0F\u6642\u9593\u5E2F\uFF1A\u663C
+      14:00)"
+    StagePrefab: {fileID: 3315792765924684276, guid: a247d99a4c1f4154dae1f5ab75235d85, type: 3}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -240,7 +306,9 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_NORMAL_NIGHT_RUN
     SceneId: 
-    StagePrefab: {fileID: 0}
+    Comment: "\u30B3\u30BF\u304C\u591C\u306E\u90E8\u5C4B\u3092\u4F55\u5EA6\u3082\u8D70\u308A\u56DE\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\uFF0F\u6642\u9593\u5E2F\uFF1A\u591C
+      22:00)"
+    StagePrefab: {fileID: 3315792765924684276, guid: c92a1ad5c495f6c48a42de6b41751c83, type: 3}
     BackgroundId: HOME
     HumanStartPoint: Human_Default
     HumanFacing: 0
@@ -252,6 +320,8 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_FIRST_CONTACT
     SceneId: STREET
+    Comment: "\u5915\u65B9\u3001\u4F50\u85E4\u304C\u81EA\u5B85\u8FD1\u304F\u306E\u4F4F\u5B85\u8857\u3092\u6B69\u3044\u3066\u5E30\u308B\u3002\n\u4F50\u85E4\u304C\u3057\u3083\u304C\u3080\u3002\u30B3\u30BF\u306F\u9003\u3052\u305A\u3001\u3059\u3050\u305D\u3070\u306B\u6B8B\u308B\u3002\n(\u80CC\u666F\uFF1A\u4F4F\u5B85\u8857\u30FB\u81EA\u5B85\u8FD1\u304F\u306E\u8DEF\u4E0A\u30FB\u5915\u65B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      17:00\u301C17:30)"
     StagePrefab: {fileID: 2651132857191635419, guid: 26db83e818dce694c817acc7368a8c05, type: 3}
     BackgroundId: RESIDENTIAL_EVENING
     HumanStartPoint: Human_Return
@@ -284,6 +354,8 @@ MonoBehaviour:
     TriggerStep: 4
   - EventId: KOTA_ENTER_HOME
     SceneId: REUNION
+    Comment: "\u5E30\u5B85\u9014\u4E2D\u306E\u4F50\u85E4\u304C\u3001\u81EA\u5B85\u8FD1\u304F\u3067\u6628\u65E5\u306E\u732B\u3092\u898B\u3064\u3051\u308B\u3002\n\u30B3\u30BF\u304C\u5C11\u3057\u5F8C\u308D\u3092\u3064\u3044\u3066\u3044\u304F\u3002\n(\u80CC\u666F\uFF1A\u4F4F\u5B85\u8857\u30FB\u81EA\u5B85\u307E\u3067\u306E\u5E30\u308A\u9053\u30FB\u5915\u65B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      17:00\u301C17:18)"
     StagePrefab: {fileID: 524691611977789298, guid: 74aaadb135f4eb94b8014b4c3a1e6edb, type: 3}
     BackgroundId: RESIDENTIAL_EVENING
     HumanStartPoint: Human_Meet
@@ -316,6 +388,8 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_ENTER_HOME
     SceneId: ENTRANCE
+    Comment: "\u4F50\u85E4\u304C\u7384\u95A2\u3092\u958B\u3051\u308B\u3002\u30B3\u30BF\u3082\u5F8C\u308D\u307E\u3067\u6765\u3066\u3044\u308B\u3002\n\u4F50\u85E4\u304C\u632F\u308A\u8FD4\u308A\u3001\u5165\u3063\u3066\u304D\u305F\u30B3\u30BF\u306B\u5C11\u3057\u9A5A\u304F\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u7384\u95A2\u30FB\u5915\u65B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      17:24\u301C17:42)"
     StagePrefab: {fileID: 4242047330243583363, guid: fa80009bb606e8048a3d17f691e5d7e0, type: 3}
     BackgroundId: HOME_ENTRANCE_EVENING
     HumanStartPoint: Human_Threshold
@@ -348,6 +422,8 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_ENTER_HOME
     SceneId: EXPLORE
+    Comment: "\u732B\u7528\u54C1\u306E\u306A\u3044\u90E8\u5C4B\u3067\u3001\u30B3\u30BF\u304C\u5BB6\u5177\u306E\u4E0B\u3092\u306E\u305E\u304F\u3002\n\u4F50\u85E4\u306F\u5C11\u3057\u6238\u60D1\u3044\u306A\u304C\u3089\u3001\u5371\u967A\u306A\u5834\u6240\u3078\u5165\u3089\u306A\u3044\u304B\u898B\u5B88\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u5BB6\u5177\u306E\u5468\u8FBA\u30FB\u5915\u65B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      18:00\u301C18:18)"
     StagePrefab: {fileID: 6188143878722876931, guid: 93bfb54b202a6cf40abcb4cb2ded79e0, type: 3}
     BackgroundId: INTRO_HOME_EVENING
     HumanStartPoint: Human_Inside
@@ -380,7 +456,9 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_START_COHABITATION
     SceneId: PREPARE
-    StagePrefab: {fileID: 0}
+    Comment: "\u4F50\u85E4\u304C\u732B\u7528\u54C1\u3092\u6301\u3063\u3066\u5E30\u5B85\u3057\u3001\u30D5\u30FC\u30C9\u3068\u6C34\u76BF\u3092\u7528\u610F\u3059\u308B\u3002\n\u732B\u30C8\u30A4\u30EC\u3068\u7C21\u5358\u306A\u5BDD\u5E8A\u3082\u7F6E\u304D\u3001\u5371\u967A\u306A\u9699\u9593\u3092\u3075\u3055\u3050\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u732B\u7528\u54C1\u306E\u8A2D\u7F6E\u5834\u6240\u30FB\u5915\u65B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      17:00\u301C17:06)"
+    StagePrefab: {fileID: 3315792765924684276, guid: bfa1074d10af892479e57345fbb7a612, type: 3}
     BackgroundId: INTRO_HOME_EVENING
     HumanStartPoint: Human_Supplies
     HumanFacing: 0
@@ -412,7 +490,9 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_START_COHABITATION
     SceneId: USE
-    StagePrefab: {fileID: 0}
+    Comment: "\u30B3\u30BF\u304C\u7528\u610F\u3055\u308C\u305F\u98DF\u4E8B\u3092\u98DF\u3079\u308B\u3002\n\u30B3\u30BF\u304C\u90E8\u5C4B\u3067\u3072\u3068\u4F11\u307F\u3059\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u98DF\u4E8B\uFF0F\u6C34\u98F2\u307F\u5834\u30FB\u5915\u65B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      18:00\u301C18:12)"
+    StagePrefab: {fileID: 5253346829030511754, guid: 2651d9ae763edc44584adc0eb4c177ac, type: 3}
     BackgroundId: INTRO_HOME_EVENING
     HumanStartPoint: Human_Inside
     HumanFacing: 0
@@ -444,7 +524,9 @@ MonoBehaviour:
     TriggerStep: -1
   - EventId: KOTA_START_COHABITATION
     SceneId: NIGHT
-    StagePrefab: {fileID: 0}
+    Comment: "\u591C\u3001\u30B3\u30BF\u304C\u7528\u610F\u3055\u308C\u305F\u5BDD\u5E8A\u3067\u4E38\u304F\u306A\u308B\u3002\n\u30B3\u30BF\u306F\u518D\u3073\u76EE\u3092\u9589\u3058\u3001\u3053\u306E\u5BB6\u3067\u591C\u3092\u904E\u3054\u3059\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u732B\u306E\u5BDD\u5E8A\u30FB\u591C\uFF0F\u6642\u9593\u5E2F\uFF1A\u591C
+      22:00\u301C22:18)"
+    StagePrefab: {fileID: 6176530687158805413, guid: 2c19c7c473e508b4bbb8227418690a68, type: 3}
     BackgroundId: INTRO_HOME_NIGHT
     HumanStartPoint: Human_Inside
     HumanFacing: 0
@@ -722,17 +804,17 @@ MonoBehaviour:
     PropId: 
     PropDestination: 
   - EventId: KOTA_PLAY_ROUTINE_RESPONSE
-    SceneId: 
+    SceneId: LIVING
     StepIndex: 2
     Steps: []
     CatMarker: 
-    CatDestination: Cat_DeskFloor
+    CatDestination: Cat_OtherSide
     HumanMarker: 
     PropId: 
     PropDestination: 
   - EventId: KOTA_PLAY_ROUTINE_RESPONSE
-    SceneId: 
-    StepIndex: 4
+    SceneId: DESK
+    StepIndex: 0
     Steps: []
     CatMarker: 
     CatDestination: Cat_Desk
@@ -740,7 +822,7 @@ MonoBehaviour:
     PropId: 
     PropDestination: 
   - EventId: KOTA_VERTICAL_EXPLORATION
-    SceneId: 
+    SceneId: LIVING
     StepIndex: 0
     Steps: []
     CatMarker: 
@@ -749,8 +831,8 @@ MonoBehaviour:
     PropId: 
     PropDestination: 
   - EventId: KOTA_VERTICAL_EXPLORATION
-    SceneId: 
-    StepIndex: 2
+    SceneId: DESK
+    StepIndex: 0
     Steps: []
     CatMarker: Cat_Default
     CatDestination: Cat_DeskFloor
@@ -758,7 +840,7 @@ MonoBehaviour:
     PropId: 
     PropDestination: 
   - EventId: KOTA_ALLOWED_ROUTE_RESPONSE
-    SceneId: 
+    SceneId: LIVING
     StepIndex: 0
     Steps: []
     CatMarker: 
@@ -767,7 +849,7 @@ MonoBehaviour:
     PropId: 
     PropDestination: 
   - EventId: KOTA_ALLOWED_ROUTE_RESPONSE
-    SceneId: 
+    SceneId: LIVING
     StepIndex: 1
     Steps: []
     CatMarker: Cat_Tower
@@ -776,8 +858,8 @@ MonoBehaviour:
     PropId: 
     PropDestination: 
   - EventId: KOTA_ALLOWED_ROUTE_RESPONSE
-    SceneId: 
-    StepIndex: 3
+    SceneId: DESK
+    StepIndex: 1
     Steps: []
     CatMarker: Cat_DeskFloor
     CatDestination: Cat_Desk
@@ -785,8 +867,8 @@ MonoBehaviour:
     PropId: 
     PropDestination: 
   - EventId: KOTA_ALLOWED_ROUTE_RESPONSE
-    SceneId: 
-    StepIndex: 4
+    SceneId: DESK
+    StepIndex: 2
     Steps: []
     CatMarker: Cat_Desk
     CatDestination: 

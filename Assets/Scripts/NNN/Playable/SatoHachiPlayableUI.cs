@@ -50,7 +50,9 @@ namespace NNN
                 var go = new GameObject("Event CG", typeof(RectTransform), typeof(UnityEngine.UI.RawImage));
                 eventCg = go.GetComponent<UnityEngine.UI.RawImage>();
                 var rect = eventCg.rectTransform; rect.SetParent(ObservationImage.transform, false);
-                rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero;
+                // 観察枠の中央80%に表示し、上下左右に10%ずつ余白を残す。
+                rect.anchorMin = new Vector2(.1f, .1f); rect.anchorMax = new Vector2(.9f, .9f);
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
                 eventCg.raycastTarget = false;
                 var caption = new GameObject("CG Label", typeof(RectTransform), typeof(UnityEngine.UI.Text));
                 eventCgLabel = caption.GetComponent<UnityEngine.UI.Text>();

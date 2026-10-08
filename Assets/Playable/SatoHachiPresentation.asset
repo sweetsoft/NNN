@@ -52,106 +52,242 @@ MonoBehaviour:
   Stages:
   - EventId: VISIT_FIRST_CONTACT
     SceneId: 
+    Comment: "\u30CF\u30C1\u304C\u4F50\u85E4\u3078\u8FD1\u3065\u304D\u3001\u5DEE\u3057\u51FA\u3055\u308C\u3066\u3044\u306A\u3044\u624B\u306E\u5302\u3044\u3092\u55C5\u3050\u3002\n\u4F50\u85E4\u304C\u8DB3\u3092\u6B62\u3081\u3066\u3057\u3083\u304C\u3080\u3002\u30CF\u30C1\u306F\u305D\u306E\u5834\u306B\u6B8B\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      17:00\u301C17:06)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Door
-    CatMarker: Cat_Default
+    HumanStartPoint: Human_Door
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
     CatDestination: Cat_NearHumanDoor
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: REL_ENTER_HOME
     SceneId: 
+    Comment: "\u958B\u3044\u305F\u7384\u95A2\u304B\u3089\u30CF\u30C1\u304C\u5165\u308A\u3001\u58C1\u6CBF\u3044\u3092\u6B69\u304F\u3002\n\u4F50\u85E4\u304C\u6C34\u3068\u98DF\u5668\u3001\u30C8\u30A4\u30EC\u3001\u5BDD\u5E8A\u3092\u96E2\u3057\u3066\u7F6E\u304D\u3001\u7A93\u3068\u5371\u967A\u306A\u9699\u9593\u3092\u78BA\u304B\u3081\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u7384\u95A2\u304B\u3089\u30EA\u30D3\u30F3\u30B0\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      18:00\u301C18:06)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Door
-    CatMarker: Cat_Door
+    HumanStartPoint: Human_Door
+    HumanFacing: 0
+    CatStartPoint: Cat_Door
+    CatFacing: 0
     CatDestination: Cat_Default
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: REL_START_COHABITATION
     SceneId: 
+    Comment: "\u4F50\u85E4\u304C\u7FCC\u671D\u306E\u98DF\u4E8B\u3092\u7528\u610F\u3057\u3001\u30CF\u30C1\u306E\u5BDD\u5E8A\u306E\u8107\u3092\u7A7A\u3051\u308B\u3002\n\u30CF\u30C1\u304C\u5BDD\u5E8A\u3067\u4E38\u304F\u306A\u308B\u3002\u7384\u95A2\u3067\u97F3\u304C\u3059\u308B\u3068\u9854\u3092\u4E0A\u3052\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\uFF0F\u6642\u9593\u5E2F\uFF1A\u591C
+      20:00\u301C20:06)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Default
-    CatMarker: Cat_Bed
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Bed
+    CatFacing: 0
     CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: REL_OUTSIDE_REQUEST
     SceneId: 
+    Comment: "\u5BDD\u5E8A\u304B\u3089\u8D77\u304D\u305F\u30CF\u30C1\u304C\u7384\u95A2\u3078\u884C\u304D\u3001\u30C9\u30A2\u3092\u898B\u3066\u9CF4\u304F\u3002\n\u4F50\u85E4\u304C\u30C9\u30A2\u3078\u624B\u3092\u304B\u3051\u3001\u5916\u306E\u8ECA\u3092\u898B\u3066\u9589\u3081\u305F\u307E\u307E\u624B\u3092\u623B\u3059\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u7384\u95A2\u30FB\u30C9\u30A2\u524D\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      18:00\u301C18:06)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Door
-    CatMarker: Cat_Door
+    HumanStartPoint: Human_Door
+    HumanFacing: 0
+    CatStartPoint: Cat_Door
+    CatFacing: 0
     CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: NORMAL_OUTSIDE_REQUEST
     SceneId: 
+    Comment: "\u30CF\u30C1\u304C\u7384\u95A2\u3078\u6B69\u304D\u3001\u30C9\u30A2\u3092\u898B\u3066\u77ED\u304F\u9CF4\u304F\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u7384\u95A2\u30FB\u30C9\u30A2\u524D\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      18:30)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Door
-    CatMarker: Cat_Door
+    HumanStartPoint: Human_Door
+    HumanFacing: 0
+    CatStartPoint: Cat_Door
+    CatFacing: 0
     CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: REL_USE_TOWER_AND_RETURN_TO_DOOR
     SceneId: 
+    Comment: "\u30CF\u30C1\u304C\u30BF\u30EF\u30FC\u3078\u767B\u308A\u3001\u7A93\u8FBA\u3092\u898B\u6E21\u3059\u3002\n\u3057\u3070\u3089\u304F\u4F11\u3093\u3060\u3042\u3068\u3001\u30CF\u30C1\u304C\u7384\u95A2\u306E\u30C9\u30A2\u3092\u898B\u3066\u9CF4\u304F\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u30BF\u30EF\u30FC\u304B\u3089\u7384\u95A2\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      16:00\u301C18:00)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Default
-    CatMarker: Cat_Default
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
     CatDestination: Cat_Tower
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: NORMAL_USE_TOWER
     SceneId: 
+    Comment: "\u30CF\u30C1\u304C\u30BF\u30EF\u30FC\u306E\u4E0A\u6BB5\u3078\u767B\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u30AD\u30E3\u30C3\u30C8\u30BF\u30EF\u30FC\uFF0F\u6642\u9593\u5E2F\uFF1A\u671D
+      10:00)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Default
-    CatMarker: Cat_Default
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
     CatDestination: Cat_Tower
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: NORMAL_VERTICAL_PATROL
     SceneId: 
+    Comment: "\u30CF\u30C1\u304C\u68DA\u304B\u3089\u7A93\u8FBA\u307E\u3067\u306E\u5DE1\u56DE\u8DEF\u3092\u6B69\u304F\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u68DA\u304B\u3089\u7A93\u8FBA\uFF0F\u6642\u9593\u5E2F\uFF1A\u663C
+      11:00)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Default
-    CatMarker: Cat_Tower
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Tower
+    CatFacing: 0
     CatDestination: Cat_Window
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: NORMAL_LOOK_WINDOW
     SceneId: 
+    Comment: "\u9AD8\u3044\u5834\u6240\u3067\u30CF\u30C1\u304C\u5916\u3092\u773A\u3081\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u7A93\u8FBA\uFF0F\u6642\u9593\u5E2F\uFF1A\u663C
+      15:00)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Default
-    CatMarker: Cat_Window
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Window
+    CatFacing: 0
     CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: NORMAL_HOME_REST
     SceneId: 
+    Comment: "\u30CF\u30C1\u304C\u5BB6\u306E\u5BDD\u5E8A\u3078\u623B\u308A\u3001\u6A2A\u306B\u306A\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u732B\u306E\u5BDD\u5E8A\uFF0F\u6642\u9593\u5E2F\uFF1A\u663C
+      14:00)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Default
-    CatMarker: Cat_Bed
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Bed
+    CatFacing: 0
     CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: REL_SEARCH_SAFE_OUTDOOR_METHOD
     SceneId: 
+    Comment: "\u4F50\u85E4\u306E\u30B9\u30DE\u30DB\u306B\u732B\u7528\u30CF\u30FC\u30CD\u30B9\u3068\u30AD\u30E3\u30EA\u30FC\u306E\u5546\u54C1\u304C\u4E26\u3076\u3002\u30B5\u30A4\u30BA\u8868\u3092\u958B\u304D\u3001\u30CF\u30C1\u306E\u8EAB\u4F53\u3092\u898B\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\uFF0F\u6642\u9593\u5E2F\uFF1A\u591C
+      20:00)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Table
-    CatMarker: Cat_Default
+    HumanStartPoint: Human_Table
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
     CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: REL_FIRST_HARNESS
     SceneId: 
+    Comment: "\u4F50\u85E4\u304C\u5BA4\u5185\u3067\u30CF\u30FC\u30CD\u30B9\u3092\u88C5\u7740\u3057\u3001\u30EA\u30FC\u30C9\u3092\u7DE9\u3081\u3066\u5F85\u3064\u3002\n\u8179\u3092\u4F4E\u304F\u3057\u305F\u307E\u307E\u5BDD\u5E8A\u3078\u5411\u304B\u3046\u3002\u4F50\u85E4\u304C\u30CF\u30FC\u30CD\u30B9\u3092\u5916\u3059\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      17:00\u301C17:12)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Default
-    CatMarker: Cat_Default
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
     CatDestination: Cat_Bed
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: REL_HARNESS_FEW_STEPS
     SceneId: 
+    Comment: "\u4F50\u85E4\u304C\u30CF\u30FC\u30CD\u30B9\u3092\u3064\u3051\u305F\u30CF\u30C1\u306E\u524D\u3067\u3057\u3083\u304C\u307F\u3001\u30EA\u30FC\u30C9\u3092\u7DE9\u3081\u308B\u3002\n\u30CF\u30C1\u304C\u6570\u6B69\u9032\u3093\u3067\u6B62\u307E\u308B\u3002\u4F50\u85E4\u304C\u5F85\u3064\u3068\u3001\u3055\u3089\u306B\u4E00\u6B69\u9032\u3080\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
+      17:00\u301C17:06)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Default
-    CatMarker: Cat_Default
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
     CatDestination: Cat_Window
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: REL_SHOPPING_STREET_SHORT_TRIP
     SceneId: DEPARTURE
+    Comment: "\u30CF\u30C1\u304C\u4F50\u85E4\u5B85\u3067\u30AD\u30E3\u30EA\u30FC\u3078\u5165\u308B\u3002\u4F50\u85E4\u304C\u6249\u3092\u9589\u3081\u3066\u78BA\u304B\u3081\u308B\u3002\n\u4F50\u85E4\u304C\u30AD\u30E3\u30EA\u30FC\u3092\u6301\u3061\u3001\u751F\u6D3B\u9053\u8DEF\u3068\u5927\u901A\u308A\u3092\u6E21\u308B\u3002\u30CF\u30C1\u306F\u4E2D\u306B\u3044\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u7384\u95A2\u30FB\u51FA\u767A\u6E96\u5099\uFF0F\u6642\u9593\u5E2F\uFF1A\u671D
+      10:00\u301C10:06)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Table
-    CatMarker: Cat_Default
+    HumanStartPoint: Human_Table
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
     CatDestination: Cat_Carrier
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: REL_SHOPPING_STREET_SHORT_TRIP
     SceneId: ARRIVAL
+    Comment: "\u5546\u5E97\u8857\u306E\u8ECA\u304C\u5165\u3089\u306A\u3044\u5834\u6240\u3067\u3001\u4F50\u85E4\u304C\u30AD\u30E3\u30EA\u30FC\u3092\u7F6E\u304F\u3002\n\u30CF\u30C1\u304C\u5E97\u5148\u306E\u5302\u3044\u3092\u55C5\u304E\u3001\u6B69\u304D\u59CB\u3081\u308B\u3002\n(\u80CC\u666F\uFF1A\u5546\u5E97\u8857\uFF0F\u6642\u9593\u5E2F\uFF1A\u671D
+      10:30\u301C10:42)"
+    StagePrefab: {fileID: 0}
     BackgroundId: SHOPPING_STREET
-    HumanMarker: Human_Default
-    CatMarker: Cat_Carrier
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Carrier
+    CatFacing: 0
     CatDestination: Cat_Default
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: REL_SHOPPING_STREET_SHORT_TRIP
     SceneId: MISMATCH
+    Comment: "\u30CF\u30C1\u304C\u8FF7\u308F\u305A\u5E97\u3068\u5E97\u306E\u9593\u306E\u7D30\u3044\u9699\u9593\u3078\u5411\u304B\u3046\u3002\n\u30EA\u30FC\u30C9\u306E\u5148\u3067\u30CF\u30C1\u304C\u6B62\u307E\u308B\u3002\u9699\u9593\u306E\u5965\u3092\u898B\u3066\u77ED\u304F\u9CF4\u304F\u3002\n(\u80CC\u666F\uFF1A\u5546\u5E97\u8857\uFF0F\u6642\u9593\u5E2F\uFF1A\u663C
+      11:00\u301C11:12)"
+    StagePrefab: {fileID: 0}
     BackgroundId: SHOPPING_STREET
-    HumanMarker: Human_Alley
-    CatMarker: Cat_Default
+    HumanStartPoint: Human_Alley
+    HumanFacing: 0
+    CatStartPoint: Cat_Default
+    CatFacing: 0
     CatDestination: Cat_Alley
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   - EventId: REL_SHOPPING_STREET_SHORT_TRIP
     SceneId: RETURN
+    Comment: "\u4F50\u85E4\u304C\u30AD\u30E3\u30EA\u30FC\u3092\u958B\u3051\u3066\u5F85\u3064\u3002\u30CF\u30C1\u304C\u623B\u3063\u3066\u5165\u308A\u3001\u4F50\u85E4\u304C\u6249\u3092\u9589\u3081\u308B\u3002\n\u30CF\u30C1\u304C\u5BB6\u306E\u5BDD\u5E8A\u3067\u6A2A\u306B\u306A\u308B\u3002\u3057\u3070\u3089\u304F\u3057\u3066\u7384\u95A2\u306E\u65B9\u3078\u9854\u3092\u5411\u3051\u308B\u3002\n(\u80CC\u666F\uFF1A\u81EA\u5B85\u306E\u30EA\u30D3\u30F3\u30B0\u30FB\u5E30\u5B85\u5F8C\uFF0F\u6642\u9593\u5E2F\uFF1A\u663C
+      11:30\u301C12:06)"
+    StagePrefab: {fileID: 0}
     BackgroundId: HOME
-    HumanMarker: Human_Default
-    CatMarker: Cat_Bed
+    HumanStartPoint: Human_Default
+    HumanFacing: 0
+    CatStartPoint: Cat_Bed
+    CatFacing: 0
     CatDestination: 
+    PropSetups: []
+    EventCgId: 
+    TriggerStep: -1
   Information:
   - Id: KNOW_CAT_WANTS_OUTSIDE
     Label: "\u4F11\u3093\u3067\u3082\u5916\u3078\u884C\u304D\u305F\u304C\u308B"
@@ -171,6 +307,9 @@ MonoBehaviour:
     Label: "\u30AD\u30E3\u30EA\u30FC\u3068\u73FE\u5730\u30CF\u30FC\u30CD\u30B9\u3067\u518D\u8A2A\u3067\u304D\u308B"
   - Id: KNOW_SHOPPING_STREET_ROUTE_MISMATCH
     Label: "\u4EBA\u9593\u304C\u4ED8\u3044\u3066\u3044\u3051\u306A\u3044\u7D4C\u8DEF\u304C\u3042\u308B"
+  LogStages: []
+  WorldPropSetups: []
+  PreviewFirstSceneOnDayStart: 0
   GuidedActions:
   - SKIP
   - SKIP
@@ -185,3 +324,4 @@ MonoBehaviour:
   - SKIP
   HumanName: "\u4F50\u85E4"
   CatName: "\u30CF\u30C1"
+  SliceTitle: SatoHachi Vertical Slice

@@ -146,19 +146,19 @@ namespace NNN
             // 遊び工作の観察はNightの後、実際に遊ぶ時間が確保されてから成立する。
             // VerticalInterestより高い優先度で最初の効果を先に見せるが、机へ登る行動は残す。
             Major(r, PlayResponse, "いっぱい走った。", 220, new[] { Happened(Night), World(PlayRoutine), Trait(Activity), Trait(PlayDrive) },
-                L(19, "HUMAN_PLAY", "佐藤が帰宅後、前より長くコタと遊ぶ。"), L(19.1f, "CAT_PLAY", "コタが何度もおもちゃへ飛びつく。"),
-                L(19.2f, "CAT_RUN", "コタが短く走って、おもちゃを追う。"),
-                L(21, "CAT_REST", "遊んだあとの夜、コタは前に走り回った時間を床で休んで過ごす。"),
-                L(21.1f, "CAT_JUMP", "休んだあと、コタがまた机へ登る。"));
+                S("LIVING", 19, "HUMAN_PLAY", "佐藤が帰宅後、前より長くコタと遊ぶ。"), S("LIVING", 19.1f, "CAT_PLAY", "コタが何度もおもちゃへ飛びつく。"),
+                S("LIVING", 19.2f, "CAT_RUN", "コタが短く走って、おもちゃを追う。"),
+                S("LIVING", 21, "CAT_REST", "遊んだあとの夜、コタは前に走り回った時間を床で休んで過ごす。"),
+                S("DESK", 21.1f, "CAT_JUMP", "休んだあと、コタがまた机へ登る。"));
             // 高所の実験は遊び工作への依存を持たせない。別順序のプレイでも成立可能。
             // 高所が増えたあとも親和性による接近を残し、「高さだけが理由」とは断定しない。
             Major(r, VerticalInterest, "高いところ、好き。", 100, new[] { Happened(Night), Trait(Curiosity), Trait(Exploration) },
-                L(17, "CAT_JUMP", "コタが棚の空いた段へ飛び乗る。"), L(17.1f, "CAT_LOOK", "高い位置から部屋を見渡す。"),
-                L(17.2f, "CAT_WALK", "棚を降りたあと、コタが佐藤の机へ歩く。"));
+                S("LIVING", 17, "CAT_JUMP", "コタが棚の空いた段へ飛び乗る。"), S("LIVING", 17.1f, "CAT_LOOK", "高い位置から部屋を見渡す。"),
+                S("DESK", 17.2f, "CAT_WALK", "棚を降りたあと、コタが佐藤の机へ歩く。"));
             Major(r, VerticalResponse, "ここもいい。", 250, new[] { Happened(VerticalInterest), World(Tower), World(VerticalRoute), Trait(Exploration) },
-                L(17, "CAT_JUMP", "コタが新しいタワーへ飛び乗る。"), L(17.1f, "CAT_WALK", "空けた棚から窓辺まで、コタが歩く。"),
-                L(18, "HUMAN_PC", "佐藤がPC作業を始める。"), L(18.1f, "CAT_JUMP", "コタがタワーを降り、作業机へ登る。"),
-                L(18.2f, "CAT_SIT", "コタがキーボードの横へ座る。"));
+                S("LIVING", 17, "CAT_JUMP", "コタが新しいタワーへ飛び乗る。"), S("LIVING", 17.1f, "CAT_WALK", "空けた棚から窓辺まで、コタが歩く。"),
+                S("DESK", 18, "HUMAN_PC", "佐藤がPC作業を始める。"), S("DESK", 18.1f, "CAT_JUMP", "コタがタワーを降り、作業机へ登る。"),
+                S("DESK", 18.2f, "CAT_SIT", "コタがキーボードの横へ座る。"));
             Major(r, Proximity, "近くにいたい。", 200, new[] { Happened(VerticalInterest), Trait(Affinity), Trait(Curiosity) },
                 L(18, "HUMAN_PC", "佐藤がPC作業をしている。コタが近くに来る。"),
                 L(18.1f, "CAT_SIT", "コタがキーボードの横で休もうとする。"),
