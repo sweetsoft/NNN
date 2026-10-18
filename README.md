@@ -10,13 +10,13 @@
 
 - Unity 2022.3 LTS（2022.3系の任意の新しいパッチを推奨）
 - Built-in Render Pipeline。追加パッケージは不要です。
-- シーン作成は不要です。Play開始時にデバッグUIが自動起動します。
+- デバッグUIは専用シーン `Assets/Scenes/NNNHumanBenchmarkDebug.unity` でのみ起動します。
 
 ## 開き方
 
 1. Unity Hubで `NNN_CandidateTest_Unity` フォルダを「Add project from disk」から追加します。
 2. Unity 2022.3 LTSで開き、スクリプトのインポート完了を待ちます。
-3. 空のシーン、またはUnityが最初に開いた任意のシーンでPlayを押します。
+3. `Assets/Scenes/NNNHumanBenchmarkDebug.unity` を開いてPlayを押します。別のシーンへ切り替えるとデバッグUIは終了します。
 
 `ProjectVersion.txt` は 2022.3.62f1 を指定していますが、手元の2022.3 LTSの別パッチで開いて構いません。初回にUnityがProjectSettingsを補完する場合があります。
 

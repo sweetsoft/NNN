@@ -7,6 +7,8 @@ namespace NNN
     public sealed class ObservationStageView : MonoBehaviour
     {
         public string StageId;
+        [Tooltip("複数Directorがある場合に再生対象を指定。未指定なら唯一のDirectorを使用する。")]
+        public UnityEngine.Playables.PlayableDirector TimelineDirector;
         public Transform CameraPoint;
         public float CameraSize = 4;
         public ObservationStagePoint[] StagePoints => GetComponentsInChildren<ObservationStagePoint>(true);

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Playables;
 
 namespace NNN
 {
@@ -42,7 +43,7 @@ namespace NNN
             LineTimer = Mathf.Max(0, LineTimer - Time.unscaledDeltaTime);
             if (LineTimer == 0) ClearLine();
         }
-        private void OnDisable() { Stop(); }
+        private void OnDisable() { DisposeStage(); }
         public string Caption { get; private set; }
         public string BackgroundId { get; private set; } = "HOME";
         public string EventId { get; private set; }
@@ -55,6 +56,8 @@ namespace NNN
         private Coroutine sequence;
         private SceneStageBinding currentStage;
         public bool IsPlaying => sequence != null;
+        public bool UsesTimeline { get; private set; }
+        private PlayableDirector director;
         public ObservationStageView CurrentStage { get; private set; }
         public Camera StageCamera;
         private Vector3 cameraPosition;
@@ -79,6 +82,8 @@ namespace NNN
         public void ResetShotTelemetry() { DisposeStage(); ShotPropMoves.Clear(); }
         private void DisposeStage()
         {
+            Stop();
+            director = null; UsesTimeline = false;
             if (CurrentStage == null) return;
             foreach (var prop in CurrentStage.StageProps)
                 ShotPropMoves[prop.Id] = (ShotPropMoves.TryGetValue(prop.Id, out int count) ? count : 0) + prop.Moves;
@@ -92,10 +97,30 @@ namespace NNN
             if (binding.StagePrefab == null) return;
             if (binding.StagePrefab.GetComponent<ObservationStageView>() == null)
             { Debug.LogWarning("Stage prefab root is missing ObservationStageView", binding.StagePrefab); return; }
-            CurrentStage = Instantiate(binding.StagePrefab, transform).GetComponent<ObservationStageView>();
+            // 非アクティブな親の下で作成し、Play On Awakeを無効にしてから表示する。
+            var staging = new GameObject("Stage Setup");
+            staging.transform.SetParent(transform, false); staging.SetActive(false);
+            CurrentStage = Instantiate(binding.StagePrefab, staging.transform).GetComponent<ObservationStageView>();
+            var directors = CurrentStage.GetComponentsInChildren<PlayableDirector>(true);
+            UsesTimeline = directors.Length > 0;
+            director = CurrentStage.TimelineDirector;
+            if (director != null && Array.IndexOf(directors, director) < 0)
+            {
+                Debug.LogWarning("TimelineDirector must belong to this Stage instance.", CurrentStage);
+                director = null;
+            }
+            if (director == null && directors.Length == 1) director = directors[0];
+            foreach (var item in directors) item.playOnAwake = false;
+            if (UsesTimeline && director == null)
+                Debug.LogWarning("Multiple Directors: specify ObservationStageView.TimelineDirector. NEXT remains available.", CurrentStage);
+            CurrentStage.transform.SetParent(transform, false);
+            Destroy(staging);
             CurrentStage.gameObject.SetActive(true);
-            CurrentStage.BindActor(Actions.Human.GetComponent<ObservationStageTarget>());
-            CurrentStage.BindActor(Actions.Cat.GetComponent<ObservationStageTarget>());
+            if (!UsesTimeline)
+            {
+                CurrentStage.BindActor(Actions.Human.GetComponent<ObservationStageTarget>());
+                CurrentStage.BindActor(Actions.Cat.GetComponent<ObservationStageTarget>());
+            }
             if (StageCamera != null && CurrentStage.CameraPoint != null)
             {
                 if (!cameraCaptured) { cameraPosition = StageCamera.transform.position; cameraRotation = StageCamera.transform.rotation; cameraSize = StageCamera.orthographicSize; cameraCaptured = true; }
@@ -156,12 +181,13 @@ namespace NNN
         {
             ClearLine();
             if (sequence != null) StopCoroutine(sequence); sequence = null;
-            if (Actions != null)
+            if (director != null) director.Stop();
+            if (Actions != null && !UsesTimeline)
             {
                 if (Actions.Human != null) Actions.Human.ResetPose();
                 if (Actions.Cat != null) Actions.Cat.ResetPose();
             }
-            foreach (var prop in ActiveProps) if (prop != null) prop.StopMotion();
+            if (!UsesTimeline) foreach (var prop in ActiveProps) if (prop != null) prop.StopMotion();
         }
         /// <summary>再生と独立したSetup入口。未定義SceneもDefault Markerから必ず組み立てる。</summary>
         public void SetupScene(ObservationScene scene)
@@ -180,14 +206,51 @@ namespace NNN
         /// <summary>ワイプ中に配置済みのSceneを、再配置せず開幕後から再生する。</summary>
         public void PlayPreparedScene(ObservationScene scene, bool fast)
         {
+            if (IsPlaying) return;
+            if (UsesTimeline)
+            {
+                if (director == null || !director.isActiveAndEnabled || director.playableAsset == null || double.IsInfinity(director.duration)
+                    || double.IsNaN(director.duration) || director.duration <= 0)
+                {
+                    Debug.LogWarning("Shot Timeline is missing or has no finite duration. NEXT remains available.", this);
+                    Caption = string.Join("\n", scene.Logs.ConvertAll(log => log.Text)); LogIndex = scene.Logs.Count;
+                    return;
+                }
+                sequence = StartCoroutine(PlayTimeline(scene.Logs));
+                return;
+            }
             if (scene.Logs.Count > 0) sequence = StartCoroutine(PlayLogs(scene.Logs, fast));
+        }
+        private IEnumerator PlayTimeline(List<ObservationLogEntry> logs)
+        {
+            director.extrapolationMode = DirectorWrapMode.Hold;
+            director.timeUpdateMode = DirectorUpdateMode.UnscaledGameTime;
+            director.time = 0; director.Play();
+            // 最初のyieldは、短いTimelineでもCoroutineハンドルを確実に解放するため必要。
+            do
+            {
+                if (logs.Count > 0)
+                {
+                    int index = Mathf.Min(logs.Count - 1, (int)(director.time / director.duration * logs.Count));
+                    LogIndex = index + 1; Caption = logs[index].Text;
+                }
+                yield return null;
+            } while (director != null && director.state == PlayState.Playing && director.time < director.duration - .0001);
+            if (director != null) { director.time = director.duration; director.Evaluate(); director.Pause(); }
+            LogIndex = logs.Count;
+            if (logs.Count > 0) Caption = logs[logs.Count - 1].Text;
+            sequence = null;
         }
         private void SetStage(SceneStageBinding binding)
         {
             // デフォルト -> World由来Setup -> Scene Setup -> World表示制約の順。
             // 前SceneでFallenやStoredになったことは、この再構成には影響しない。
             InstantiateStage(binding);
+            // Actorはシーンに常設されている。Timeline中はルートごと停止し、更新も抑止する。
+            Actions.Human.gameObject.SetActive(!UsesTimeline);
+            Actions.Cat.gameObject.SetActive(!UsesTimeline);
             foreach (var prop in Props) prop.gameObject.SetActive(CurrentStage == null);
+            if (UsesTimeline) { SetBackground(binding.BackgroundId); return; }
             foreach (var prop in ActiveProps) prop.ResetProp();
             // 朝の準備状態は値コピー。場面Setupで準備途中を演出しても世界状態へ書き戻さない。
             foreach (var preparation in CurrentStage != null ? CurrentStage.Preparation : PreparationProps)

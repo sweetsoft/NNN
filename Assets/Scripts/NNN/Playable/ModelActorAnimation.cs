@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace NNN
 {
-    /// <summary>ActionをHumanActorView.Playへ接続する。視線は演出対象へ追従し、Simulationは変更しない。</summary>
+    /// <summary>Actionを人間の専用再生APIまたは単体モデルのAnimatorへ接続する。Simulationは変更しない。</summary>
     [DefaultExecutionOrder(900)] // SteppedAnimator(1000)のIK評価前に視線位置を更新する。
     public sealed class ModelActorAnimation : MonoBehaviour
     {
@@ -16,6 +16,10 @@ namespace NNN
             public Vector3 FacingEuler;
         }
         public SteppedAnimator Stepped;
+        /// <summary>単体の3Dモデル用。HumanView/Steppedがある場合は従来の同期再生を優先する。</summary>
+        public Animator Animator;
+        public List<string> MovementStates = new List<string> { "HUMAN_WALK" };
+        public List<string> OneShotStates = new List<string>();
         public HumanActorView HumanView;
         private Transform gazeTarget;
         private Vector3 defaultLookPosition;
@@ -61,6 +65,11 @@ namespace NNN
         }
         private void LateUpdate()
         {
+            if (Animator != null && OneShotStates.Contains(CurrentState))
+            {
+                var state = Animator.GetCurrentAnimatorStateInfo(0);
+                if (state.IsName(CurrentState) && state.normalizedTime >= 1f) Play(IdleState);
+            }
             if (gazeTarget != null && HumanView != null && HumanView.LookTarget != null)
                 HumanView.LookTarget.position = gazeTarget.position;
             else ResetLook(); // Stageの破棄・対象消失でも前の位置を残さない。
@@ -68,7 +77,7 @@ namespace NNN
         public string IdleState = "HUMAN_IDLE_STAND";
         public Vector3 DefaultEuler = new Vector3(0, 180, 0);
         public List<ActionState> Actions = new List<ActionState>();
-        public Animator MasterAnimator => Stepped != null ? Stepped.MasterAnimator : null;
+        public Animator MasterAnimator => Stepped != null ? Stepped.MasterAnimator : Animator;
         public string CurrentState { get; private set; }
 
         public void Play(string actionId)
@@ -83,7 +92,9 @@ namespace NNN
             CurrentState = state;
             // MasterだけにPlayを送ると服や髪が旧ステートに残る。既存APIでMasterを含む全パーツへ送る。
             if (HumanView != null && HumanView.isActiveAndEnabled) HumanView.Play(state);
-            else if (HumanView == null && Stepped.isActiveAndEnabled) Stepped.Play(state); // 旧Scene互換
+            else if (HumanView == null && Stepped != null && Stepped.isActiveAndEnabled) Stepped.Play(state); // 旧Scene互換
+            else if (HumanView == null && Stepped == null && Animator != null && Animator.isActiveAndEnabled)
+                Animator.Play(state, 0, 0f);
         }
         public void ResetPose()
         {
@@ -98,7 +109,7 @@ namespace NNN
         }
         public void MovementCompleted()
         {
-            if (CurrentState == "HUMAN_WALK") Play(IdleState);
+            if (MovementStates.Contains(CurrentState)) Play(IdleState);
         }
     }
 }

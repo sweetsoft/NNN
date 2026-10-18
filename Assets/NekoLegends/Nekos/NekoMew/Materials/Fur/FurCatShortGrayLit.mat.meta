@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: bd0fa51f74e32e849991ea2db2f812e3
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 260929
+  packageName: Mew - 3D Model & Shader
+  packageVersion: 3.4.2
+  assetPath: Assets/NekoLegends/Nekos/NekoMew/Materials/Fur/FurCatShortGrayLit.mat
+  uploadId: 794138

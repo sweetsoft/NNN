@@ -121,7 +121,7 @@ namespace NNN.Editor
         {
             var root = new GameObject(name); var actor = root.AddComponent<CharacterActorView>();
             actor.Visual = new GameObject("Replaceable Visual").transform; actor.Visual.SetParent(root.transform, false);
-            if (cat) { CatSpriteSceneSetup.Attach(actor); return actor; }
+            if (cat) { CatModelSceneSetup.Attach(actor); return actor; }
             HumanPrefabSceneSetup.Attach(actor);
             return actor;
         }

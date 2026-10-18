@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a72d7de79d34e2d40b3ac3de10d30484
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 260929
+  packageName: Mew - 3D Model & Shader
+  packageVersion: 3.4.2
+  assetPath: Assets/NekoLegends/Nekos/NekoMew/Materials/Fur/FurCatShortWhiteUnlit.mat
+  uploadId: 794138

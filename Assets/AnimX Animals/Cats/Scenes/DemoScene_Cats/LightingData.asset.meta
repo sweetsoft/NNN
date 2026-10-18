@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4b9ee2ddeb4e1db4f9915f40f48473b3
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 112000000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 185493
+  packageName: AnimX - Anvanced Cats
+  packageVersion: 2.0.0
+  assetPath: Assets/AnimX Animals/Cats/Scenes/DemoScene_Cats/LightingData.asset
+  uploadId: 458753

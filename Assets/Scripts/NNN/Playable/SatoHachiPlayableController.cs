@@ -58,7 +58,11 @@ namespace NNN
             transition = null; IsTransitioning = false;
             if (TransitionUI != null) TransitionUI.SetWipe(0);
         }
-        private void OnDisable() => CancelTransition();
+        private void OnDisable()
+        {
+            CancelTransition();
+            if (Presentation != null) Presentation.ResetShotTelemetry();
+        }
         private void ChangeView(Action covered, Action revealed = null)
         {
             if (TransitionUI == null) { covered(); revealed?.Invoke(); return; }

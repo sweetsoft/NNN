@@ -22,7 +22,7 @@ namespace NNN.Editor
         private static bool humanAnimationAdvanced;
         private static readonly System.Collections.Generic.List<string> lines = new System.Collections.Generic.List<string>();
         private static bool listening;
-        private static readonly System.Collections.Generic.HashSet<Sprite> idleFrames = new System.Collections.Generic.HashSet<Sprite>();
+        private static bool catAnimationAdvanced;
         static SatoKotaPlayableVerification() { EditorApplication.update += Tick; }
         /// <summary>Scene生成は別の検証入口が担当する。ここでは保存済みSceneの参照切れも検出する。</summary>
         public static void RunBatch()
@@ -46,9 +46,9 @@ namespace NNN.Editor
                 }
                 if (c.Phase != ObservationDayPhase.Observing || c.SceneIndex < 0)
                     Check(c.Presentation.CurrentLine == null && c.Presentation.LineTimer == 0, "Human Line leaked outside observation");
-                var sprite = c.Presentation.Actions.Cat.SpriteAnimation;
-                Check(sprite != null && sprite.Renderer != null && sprite.Renderer.sprite != null, "Cat sprite references");
-                if (sprite.CurrentClip == sprite.Idle) idleFrames.Add(sprite.Renderer.sprite);
+                var catModel = c.Presentation.Actions.Cat.ModelAnimation;
+                Check(catModel != null && catModel.Animator != null, "Cat 3D references");
+                catAnimationAdvanced |= catModel.Animator.GetCurrentAnimatorStateInfo(0).normalizedTime > .02f;
                 c.AutoAdvance = true;
                 var humanModel = c.Presentation.Actions.Human.ModelAnimation;
                 Check(humanModel != null, "Human prefab reference");
@@ -74,48 +74,8 @@ namespace NNN.Editor
                 Debug.Log("HUMAN LINE: PASS / DAY1-4 order / fast occurrence / review and day isolation");
                 Check(humanAnimationAdvanced, "Stepped human animation must advance during Play Mode");
                 HumanPrefabSceneSetup.Verify(c.Presentation.Actions.Human);
-                Check(idleFrames.Count > 1, "Idle sprite frames must advance during Play Mode");
-                var actor = c.Presentation.Actions.Cat;
-                foreach (var pair in new[] {
-                    new[] { "CAT_SIT", "ANIM_SIT" }, new[] { "CAT_REST", "ANIM_REST" },
-                    new[] { "CAT_WALK", "ANIM_WALK" }, new[] { "CAT_APPROACH", "ANIM_WALK" },
-                    new[] { "CAT_ENTER_HOME", "ANIM_WALK" }, new[] { "CAT_EXPLORE", "ANIM_WALK" },
-                    new[] { "HARNESS_LOW_WALK", "ANIM_WALK" }, new[] { "CAT_RUN", "ANIM_RUN" },
-                    new[] { "CAT_PAW", "ANIM_PAW" }, new[] { "CAT_PLAY", "ANIM_PAW" },
-                    new[] { "CAT_RUB", "ANIM_RUB" }, new[] { "CAT_SLEEP", "ANIM_SLEEP" },
-                    new[] { "CAT_JUMP", "ANIM_JUMP_UP" }, new[] { "CAT_JUMP_DOWN", "ANIM_JUMP_DOWN" },
-                    new[] { "CAT_DRINK", "ANIM_DRINK" },
-                    new[] { "UNKNOWN", "ANIM_IDLE" } })
-                {
-                    actor.PlayAction(ActorMotion.Sit, pair[0]);
-                    Check(sprite.CurrentClip.name == pair[1] && sprite.Renderer.sprite.texture.name == pair[1], "Cat clip mapping " + pair[0]);
-                    if (pair[1] != "ANIM_REST")
-                    {
-                        var first = sprite.Renderer.sprite;
-                        sprite.Animator.Update(.25f);
-                        Check(sprite.Renderer.sprite != first, "Sprite frames advance: " + pair[0]);
-                    }
-                }
-                actor.Face(Vector3.right); Check(sprite.Renderer.flipX, "Sprite faces right");
-                actor.Face(Vector3.left); Check(!sprite.Renderer.flipX, "Sprite faces left");
-                actor.ResetPose(); Check(sprite.CurrentClip == sprite.Idle && !sprite.Renderer.flipX, "Sprite reset");
-                Check(sprite.Actions.All(x => x.Clip.name.StartsWith("ANIM_")) && sprite.Idle.name == "ANIM_IDLE", "Confirmed clips only");
-                foreach (string id in new[] { "CAT_JUMP", "CAT_JUMP_DOWN" })
-                {
-                    sprite.Play(id); sprite.Animator.Update(sprite.CurrentClip.length + .1f);
-                    sprite.SendMessage("LateUpdate");
-                    Check(sprite.CurrentClip == sprite.Idle, "One-shot jump returns to idle: " + id);
-                }
-                var target = new GameObject("Jump verification marker").transform;
-                var jumpLog = new ObservationLogEntry { Actor = ObservationActor.Cat, ActionId = "CAT_JUMP" };
-                target.position = actor.transform.position + Vector3.down;
-                c.Presentation.Actions.Play(jumpLog, target);
-                Check(sprite.CurrentClip.name == "ANIM_JUMP_DOWN", "Descending marker selects jump down");
-                target.position = actor.transform.position + Vector3.up;
-                c.Presentation.Actions.Play(jumpLog, target);
-                Check(sprite.CurrentClip.name == "ANIM_JUMP_UP", "Ascending marker selects jump");
-                actor.ResetPose(); UnityEngine.Object.Destroy(target.gameObject);
-                Debug.Log("CAT SPRITES: PASS / all 11 clips including DRINK / animated frames / one-shot jumps / height selection / fallback / facing / reset.");
+                Check(catAnimationAdvanced, "Cat model animation advances");
+                CatModelSceneSetup.Verify(c.Presentation.Actions.Cat);
                 Check(c.Measurements.Count == 11 && c.Reviews.Count == 11 && c.Measurements.All(x => x.Scenes > 0 && x.Seconds > 0), "Playable completion/telemetry");
                 Check(c.Measurements.All(x => x.Clicks == x.Scenes + 5), "Shared input flow");
                 // Viewを通さない日次実行と照合し、アニメーションやUIが物語の結果を変えていないか調べる。
