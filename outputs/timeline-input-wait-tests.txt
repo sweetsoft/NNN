@@ -1,0 +1,15 @@
+PASS: Actor bindings
+PASS: Blend-in starts at the frozen pose
+PASS: Enter / ignore early input
+PASS: Input gate ready
+PASS: Timeline clock held for 5 sec
+PASS: Both skeletons animate (human 9.098 deg, cat 37.017 deg)
+PASS: Roots remain fixed
+PASS: Resume once / ignore duplicate input
+PASS: Blend-out starts without a pose jump
+PASS: Blend-out returns to the exact Timeline pose
+PASS: Blend out resumes Timeline
+PASS: Consumed marker does not retrigger
+PASS: Restart can wait again
+PASS: Cancel releases loop graphs
+PASS: isolated input-wait regression

@@ -51,7 +51,7 @@ namespace NNN
         private PlayableDayMeasurement measurement;
         private double dayStart;
         private float nextAuto;
-        public bool CanAdvance => !IsTransitioning && !SliceComplete && Phase != ObservationDayPhase.ActionSelection && !Presentation.IsPlaying;
+        public bool CanAdvance => !IsTransitioning && !SliceComplete && Phase != ObservationDayPhase.ActionSelection && (!Presentation.IsPlaying || Presentation.IsWaitingForInput);
         private void CancelTransition()
         {
             if (transition != null) StopCoroutine(transition);
@@ -146,6 +146,7 @@ namespace NNN
         {
             if (!CanAdvance) return;
             measurement.Clicks++;
+            if (Presentation.IsWaitingForInput) { Presentation.ResumeTimeline(); return; }
             switch (Phase)
             {
                 case ObservationDayPhase.Observing:

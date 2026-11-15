@@ -176,7 +176,9 @@ namespace NNN
                 BodyText.text = Controller.SceneIndex < 0 ? "今日の生活を観察します。" :
                     "場面 " + (Controller.SceneIndex + 1) + " / " + Controller.Scenes.Count + "   ·   " + Controller.Presentation.LogIndex + " / " + Controller.Presentation.LogCount;
                 DetailText.text = "NEXT / Space / Enter で次へ";
-                if (Controller.Presentation.IsPlaying) next = "再生中…";
+                if (Controller.Presentation.IsWaitingForInput)
+                { next = Controller.Presentation.WaitButtonLabel; DetailText.text = "NEXT / Space / Enter で再開"; }
+                else if (Controller.Presentation.IsPlaying) next = "再生中…";
             }
             else if (Controller.ReviewVisible)
             {

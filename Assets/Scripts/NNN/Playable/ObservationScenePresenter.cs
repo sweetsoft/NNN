@@ -39,7 +39,7 @@ namespace NNN
         public void ClearLine() { CurrentLine = null; LineTimer = 0; }
         private void Update()
         {
-            if (CurrentLine == null) return;
+            if (CurrentLine == null || (inputWait != null && inputWait.Active)) return;
             LineTimer = Mathf.Max(0, LineTimer - Time.unscaledDeltaTime);
             if (LineTimer == 0) ClearLine();
         }
@@ -58,6 +58,10 @@ namespace NNN
         public bool IsPlaying => sequence != null;
         public bool UsesTimeline { get; private set; }
         private PlayableDirector director;
+        private TimelineInputWait inputWait;
+        public bool IsWaitingForInput => inputWait != null && inputWait.WaitingForInput;
+        public string WaitButtonLabel => inputWait != null ? inputWait.ButtonLabel : "NEXT";
+        public bool ResumeTimeline() => inputWait != null && inputWait.Resume();
         public ObservationStageView CurrentStage { get; private set; }
         public Camera StageCamera;
         private Vector3 cameraPosition;
@@ -180,6 +184,7 @@ namespace NNN
         public void Stop()
         {
             ClearLine();
+            if (inputWait != null) inputWait.Cancel();
             if (sequence != null) StopCoroutine(sequence); sequence = null;
             if (director != null) director.Stop();
             if (Actions != null && !UsesTimeline)
@@ -225,6 +230,9 @@ namespace NNN
         {
             director.extrapolationMode = DirectorWrapMode.Hold;
             director.timeUpdateMode = DirectorUpdateMode.UnscaledGameTime;
+            inputWait = director.GetComponent<TimelineInputWait>();
+            if (inputWait == null) inputWait = director.gameObject.AddComponent<TimelineInputWait>();
+            inputWait.Begin(director);
             director.time = 0; director.Play();
             // 最初のyieldは、短いTimelineでもCoroutineハンドルを確実に解放するため必要。
             do
@@ -235,7 +243,7 @@ namespace NNN
                     LogIndex = index + 1; Caption = logs[index].Text;
                 }
                 yield return null;
-            } while (director != null && director.state == PlayState.Playing && director.time < director.duration - .0001);
+            } while (director != null && (director.state == PlayState.Playing || (inputWait != null && inputWait.Active)) && director.time < director.duration - .0001);
             if (director != null) { director.time = director.duration; director.Evaluate(); director.Pause(); }
             LogIndex = logs.Count;
             if (logs.Count > 0) Caption = logs[logs.Count - 1].Text;
