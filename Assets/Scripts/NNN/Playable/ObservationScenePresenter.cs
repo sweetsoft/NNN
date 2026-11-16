@@ -39,7 +39,7 @@ namespace NNN
         public void ClearLine() { CurrentLine = null; LineTimer = 0; }
         private void Update()
         {
-            if (CurrentLine == null || (inputWait != null && inputWait.Active)) return;
+            if (displaySequence?.HasLines == true || CurrentLine == null || (inputWait != null && inputWait.Active)) return;
             LineTimer = Mathf.Max(0, LineTimer - Time.unscaledDeltaTime);
             if (LineTimer == 0) ClearLine();
         }
@@ -59,6 +59,9 @@ namespace NNN
         public bool UsesTimeline { get; private set; }
         private PlayableDirector director;
         private TimelineInputWait inputWait;
+        private TimelineDisplaySequence displaySequence;
+        private readonly HashSet<int> visibleTimelineLogs = new HashSet<int>();
+        public bool IsLogVisible(int index) => displaySequence?.HasLogs == true ? visibleTimelineLogs.Contains(index) : index < LogIndex;
         public bool IsWaitingForInput => inputWait != null && inputWait.WaitingForInput;
         public string WaitButtonLabel => inputWait != null ? inputWait.ButtonLabel : "NEXT";
         public bool ResumeTimeline() => inputWait != null && inputWait.Resume();
@@ -184,6 +187,7 @@ namespace NNN
         public void Stop()
         {
             ClearLine();
+            displaySequence = null; visibleTimelineLogs.Clear();
             if (inputWait != null) inputWait.Cancel();
             if (sequence != null) StopCoroutine(sequence); sequence = null;
             if (director != null) director.Stop();
@@ -233,21 +237,57 @@ namespace NNN
             inputWait = director.GetComponent<TimelineInputWait>();
             if (inputWait == null) inputWait = director.gameObject.AddComponent<TimelineInputWait>();
             inputWait.Begin(director);
+            displaySequence = new TimelineDisplaySequence(director.playableAsset as UnityEngine.Timeline.TimelineAsset);
+            displaySequence.Reset += () => { visibleTimelineLogs.Clear(); LogIndex = 0; Caption = null; };
+            displaySequence.Clear += ClearLine;
+            displaySequence.Log += index =>
+            {
+                if (index < 0 || index >= logs.Count) { Debug.LogWarning("Invalid Timeline log index: " + index, this); return; }
+                visibleTimelineLogs.Add(index); LogIndex = visibleTimelineLogs.Count; Caption = logs[index].Text;
+                PresentTimelineLog(index, !displaySequence.HasLines);
+            };
+            displaySequence.Line += marker =>
+            {
+                var line = marker.Resolve(Actions.Definition, EventId, SceneId);
+                if (line != null) { CurrentLine = line; LinePresented?.Invoke(line); return; }
+                ClearLine(); Debug.LogWarning("Missing Timeline Human Line: " + marker.StepIndex + "/" + marker.LineIndex, this);
+            };
             director.time = 0; director.Play();
+            int presented = -1;
             // 最初のyieldは、短いTimelineでもCoroutineハンドルを確実に解放するため必要。
             do
             {
-                if (logs.Count > 0)
+                double displayTime = inputWait.PresentationTime;
+                displaySequence.Tick(displayTime);
+                if (displaySequence.HasLines && CurrentLine != null) LineTimer = displaySequence.Remaining(displayTime);
+                if (!displaySequence.HasLogs && logs.Count > 0)
                 {
-                    int index = Mathf.Min(logs.Count - 1, (int)(director.time / director.duration * logs.Count));
+                    int index = Mathf.Min(logs.Count - 1, (int)(displayTime / director.duration * logs.Count));
+                    while (presented < index) PresentTimelineLog(++presented, !displaySequence.HasLines);
                     LogIndex = index + 1; Caption = logs[index].Text;
                 }
                 yield return null;
             } while (director != null && (director.state == PlayState.Playing || (inputWait != null && inputWait.Active)) && director.time < director.duration - .0001);
             if (director != null) { director.time = director.duration; director.Evaluate(); director.Pause(); }
+            displaySequence.Tick(director != null ? director.time : 0);
+            if (!displaySequence.HasLogs)
+            {
+            while (presented + 1 < logs.Count) PresentTimelineLog(++presented, !displaySequence.HasLines);
             LogIndex = logs.Count;
             if (logs.Count > 0) Caption = logs[logs.Count - 1].Text;
+            }
+            if (displaySequence.HasLines) ClearLine();
             sequence = null;
+        }
+        private void PresentTimelineLog(int index, bool showLine = true)
+        {
+            // 既存Human Line/CGを表示だけに利用。Actor/Prop用Stepは実行しない。
+            var binding = Actions.Definition.FindStep(EventId, SceneId, index);
+            if (showLine && binding != null) foreach (var step in binding.Steps)
+                if (step.Line != null && !string.IsNullOrWhiteSpace(step.Line.Text))
+                { CurrentLine = step.Line; LineTimer = Mathf.Max(.1f, step.Line.DurationSeconds); LinePresented?.Invoke(step.Line); }
+            if (currentStage.TriggerStep == index && !string.IsNullOrEmpty(currentStage.EventCgId))
+            { CurrentEventCgId = currentStage.EventCgId; EventCgRequested?.Invoke(CurrentEventCgId); }
         }
         private void SetStage(SceneStageBinding binding)
         {

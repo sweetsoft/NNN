@@ -23,6 +23,17 @@ namespace NNN
         private bool returning;
         private int enteredFrame;
         private double pausedTime;
+        // Clamp before LateUpdate enters the gate: display events after it must not leak through a slow frame.
+        public double PresentationTime
+        {
+            get
+            {
+                if (director == null) return 0;
+                if (Active) return pausedTime;
+                var next = markers.FirstOrDefault(m => !consumed.Contains(m) && m.time <= director.time && m.time < director.duration);
+                return next == null ? director.time : next.time;
+            }
+        }
         public bool Active => current != null;
         public bool WaitingForInput => Active && !returning && blendTime >= current.BlendSeconds;
         public string ButtonLabel => current == null ? "NEXT" : current.ButtonLabel;

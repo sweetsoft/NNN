@@ -228,9 +228,10 @@ namespace NNN
             for (int i = 0; i <= Controller.SceneIndex && i < Controller.Scenes.Count; i++)
             {
                 var scene = Controller.Scenes[i];
-                int count = i < Controller.SceneIndex ? scene.Logs.Count : Math.Min(Controller.Presentation.LogIndex, scene.Logs.Count);
+                int count = i < Controller.SceneIndex ? scene.Logs.Count : scene.Logs.Count;
                 for (int j = 0; j < count; j++)
                 {
+                    if (i == Controller.SceneIndex && !Controller.Presentation.IsLogVisible(j)) continue;
                     var log = scene.Logs[j]; time = log.Time;
                     body.Append(Clock(log.Time)).Append("  ").Append(log.Actor == ObservationActor.Human ? Controller.Definition.HumanName : Controller.Definition.CatName)
                         .Append('\n').Append(log.Text).Append("\n\n");

@@ -1346,6 +1346,14 @@ MonoBehaviour:
   m_Markers:
     m_Objects:
     - {fileID: 4953575445725093520}
+    - {fileID: -6910923508758481582}
+    - {fileID: -6469922734945431092}
+    - {fileID: -5903499067646374655}
+    - {fileID: 42587728107146610}
+    - {fileID: 2776164374923641888}
+    - {fileID: 4372942667739953271}
+    - {fileID: 5189656285737379913}
+    - {fileID: 7685968473270647365}
 --- !u!114 &4953575445725093520
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1369,3 +1377,116 @@ MonoBehaviour:
   CatLoop: {fileID: 7400000, guid: 7aaa5ebed9bf485408ad0a91ae16ff66, type: 2}
   BlendSeconds: 0.3
   ButtonLabel: "NEXT \u25B6"
+--- !u!114 &-6910923508758481582
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00aa95fb524f13b7fe0c135a7f3253, type: 3}
+  m_Name: Log 4
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
+  m_Time: 15
+  LogIndex: 4
+--- !u!114 &-6469922734945431092
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dce57aa8aaa34faaa7bd03a1d53b2e08, type: 3}
+  m_Name: "Human Line: \u4EBA\u61D0\u3063\u3053\u3044\u306A"
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.HumanLineMarker
+  m_Time: 12.2
+  StepIndex: 2
+  LineIndex: 0
+  DurationSeconds: 2.5
+--- !u!114 &-5903499067646374655
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00aa95fb524f13b7fe0c135a7f3253, type: 3}
+  m_Name: Log 2
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
+  m_Time: 9.45
+  LogIndex: 2
+--- !u!114 &42587728107146610
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5003cd36f3e4c55bf69c2559aecefcf, type: 3}
+  m_Name: Clear Human Line
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ClearHumanLineMarker
+  m_Time: 14.7
+--- !u!114 &2776164374923641888
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00aa95fb524f13b7fe0c135a7f3253, type: 3}
+  m_Name: Log 5
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
+  m_Time: 16
+  LogIndex: 5
+--- !u!114 &4372942667739953271
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00aa95fb524f13b7fe0c135a7f3253, type: 3}
+  m_Name: Log 3
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
+  m_Time: 12.5
+  LogIndex: 3
+--- !u!114 &5189656285737379913
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00aa95fb524f13b7fe0c135a7f3253, type: 3}
+  m_Name: Log 0
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
+  m_Time: 0
+  LogIndex: 0
+--- !u!114 &7685968473270647365
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00aa95fb524f13b7fe0c135a7f3253, type: 3}
+  m_Name: Log 1
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
+  m_Time: 5.7666667
+  LogIndex: 1
