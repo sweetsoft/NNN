@@ -12,6 +12,7 @@ namespace NNN
     {
         private readonly List<IMarker> markers;
         private int cursor;
+        private HumanLineMarker activeLine;
         private double previous = -1, expires = double.PositiveInfinity;
         public bool HasLogs { get; }
         public bool HasLines { get; }
@@ -38,19 +39,28 @@ namespace NNN
         { yield return track; foreach(var child in track.GetChildTracks()) foreach(var t in Children(child)) yield return t; }
         public void Tick(double time)
         {
-            if(time < previous) { cursor=0; expires=double.PositiveInfinity; Reset?.Invoke(); Clear?.Invoke(); }
+            if(time < previous) { cursor=0; activeLine=null; expires=double.PositiveInfinity; Reset?.Invoke(); Clear?.Invoke(); }
             previous=time;
             while(cursor<markers.Count && markers[cursor].time<=time)
             {
                 var marker=markers[cursor++]; Expire(marker.time);
                 if(marker is ObservationLogMarker log) Log?.Invoke(log.LogIndex);
-                else if(marker is ClearHumanLineMarker) { expires=double.PositiveInfinity; Clear?.Invoke(); }
+                else if(marker is ClearHumanLineMarker) ClearActiveLine();
                 else if(marker is HumanLineMarker line)
-                { expires=line.DurationSeconds>0 ? line.time+line.DurationSeconds : double.PositiveInfinity; Line?.Invoke(line); }
+                { activeLine=line; expires=line.EndMode == HumanLineEndMode.Duration && line.DurationSeconds>0 ? line.time+line.DurationSeconds : double.PositiveInfinity; Line?.Invoke(line); }
             }
             Expire(time);
         }
+        /// <summary>受理されたNEXT入力から呼ぶ。同時刻の台詞も先に処理してから消す。</summary>
+        public void ReleaseInputWait(double time)
+        {
+            Tick(time);
+            if (activeLine != null && activeLine.EndMode == HumanLineEndMode.InputWaitReleased)
+                ClearActiveLine();
+        }
+        private void ClearActiveLine()
+        { activeLine=null; expires=double.PositiveInfinity; Clear?.Invoke(); }
         private void Expire(double time)
-        { if(time>=expires) { expires=double.PositiveInfinity; Clear?.Invoke(); } }
+        { if(time>=expires) ClearActiveLine(); }
     }
 }

@@ -3,16 +3,17 @@ PASS: Authored display channels
 PASS: First log at zero
 PASS: Logs and Human Line before input gate
 PASS: Paused time retains line without duplicate events
+PASS: Accepted input clears default line
+PASS: Return blend does not redisplay line
 PASS: Resume advances next log
 PASS: Skipped frame catches all logs and clears line
 PASS: Rewind rebuilds display
 PASS: Unmarked Shot retains fallback
 PASS: Same-time log precedes line
+PASS: Duration line survives input release
 PASS: Timeline duration expires line
-
-Game View manual verification (2026-11-15):
-PASS: First Contact logs appear at authored marker times; only 3/6 logs visible at the 12.2-second gate.
-PASS: Existing Human Line text displayed during the input wait and retained until NEXT.
-PASS: Human Line cleared after resume; remaining logs displayed; all authored input gates resumed and Shot completed.
-PASS: Unity compilation and play execution completed without new compile/runtime errors.
-Not run: DAY1-11 / Hachi / Suzu full regression (Simulation code unchanged in this task).
+PASS: Default line ignores duration until input release
+PASS: Repeated release clears only once
+PASS: Same-time line is processed before input release
+PASS: Explicit line survives duration and input release
+PASS: Explicit Clear remains supported

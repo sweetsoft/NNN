@@ -1349,7 +1349,6 @@ MonoBehaviour:
     - {fileID: -6910923508758481582}
     - {fileID: -6469922734945431092}
     - {fileID: -5903499067646374655}
-    - {fileID: 42587728107146610}
     - {fileID: 2776164374923641888}
     - {fileID: 4372942667739953271}
     - {fileID: 5189656285737379913}
@@ -1421,19 +1420,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
   m_Time: 9.45
   LogIndex: 2
---- !u!114 &42587728107146610
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5003cd36f3e4c55bf69c2559aecefcf, type: 3}
-  m_Name: Clear Human Line
-  m_EditorClassIdentifier: Assembly-CSharp::NNN.ClearHumanLineMarker
-  m_Time: 14.7
 --- !u!114 &2776164374923641888
 MonoBehaviour:
   m_ObjectHideFlags: 1

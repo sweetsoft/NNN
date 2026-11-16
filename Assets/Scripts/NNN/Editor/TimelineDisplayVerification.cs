@@ -23,10 +23,10 @@ namespace NNN.Editor
             { var m=asset.markerTrack.CreateMarker<ObservationLogMarker>(times[i]); m.LogIndex=i; m.name="Log " + i; EditorUtility.SetDirty(m); }
             var line=asset.markerTrack.CreateMarker<HumanLineMarker>(12.2);
             line.StepIndex=2; line.LineIndex=0; line.DurationSeconds=2.5f; line.name="Human Line: 人懐っこいな";
-            var clear=asset.markerTrack.CreateMarker<ClearHumanLineMarker>(14.7); clear.name="Clear Human Line";
-            EditorUtility.SetDirty(line); EditorUtility.SetDirty(clear); EditorUtility.SetDirty(asset.markerTrack); EditorUtility.SetDirty(asset);
+            line.EndMode=HumanLineEndMode.InputWaitReleased;
+            EditorUtility.SetDirty(line); EditorUtility.SetDirty(asset.markerTrack); EditorUtility.SetDirty(asset);
             AssetDatabase.SaveAssetIfDirty(asset);
-            Debug.Log("First Contact: six log markers, Human Line 12.2 sec, Clear 14.7 sec.");
+            Debug.Log("First Contact: six log markers, Human Line 12.2 sec, clear on next input wait release.");
         }
         [MenuItem("NNN/Playable/Verify Timeline Display Markers")]
         public static void Verify()
@@ -47,7 +47,9 @@ namespace NNN.Editor
                 player.Tick(12.2); Check(logs.SequenceEqual(new[]{0,1,2}) && lines==1 && visible,"Logs and Human Line before input gate",report);
                 for(int i=0;i<100;i++) player.Tick(12.2);
                 Check(lines==1 && visible && logs.Count==3,"Paused time retains line without duplicate events",report);
-                player.Tick(12.5); Check(logs.Count==4 && visible,"Resume advances next log",report);
+                player.ReleaseInputWait(12.2); Check(!visible,"Accepted input clears default line",report);
+                player.Tick(12.2); Check(!visible,"Return blend does not redisplay line",report);
+                player.Tick(12.5); Check(logs.Count==4 && !visible,"Resume advances next log",report);
                 player.Tick(16); Check(logs.SequenceEqual(new[]{0,1,2,3,4,5}) && !visible,"Skipped frame catches all logs and clears line",report);
                 player.Tick(0); Check(logs.SequenceEqual(new[]{0}) && !visible,"Rewind rebuilds display",report);
                 temporary=ScriptableObject.CreateInstance<TimelineAsset>();
@@ -55,11 +57,26 @@ namespace NNN.Editor
                 Check(!player.HasLogs && !player.HasLines,"Unmarked Shot retains fallback",report);
                 temporary.CreateMarkerTrack();
                 temporary.markerTrack.CreateMarker<ObservationLogMarker>(1);
-                var m=temporary.markerTrack.CreateMarker<HumanLineMarker>(1); m.DurationSeconds=2;
+                var m=temporary.markerTrack.CreateMarker<HumanLineMarker>(1); m.DurationSeconds=2; m.EndMode=HumanLineEndMode.Duration;
                 var order=new List<string>(); player=new TimelineDisplaySequence(temporary);
                 player.Log+=i=>order.Add("log"); player.Line+=x=>order.Add("line"); player.Clear+=()=>order.Add("clear");
                 player.Tick(1); Check(string.Join(",",order)=="log,line","Same-time log precedes line",report);
+                player.ReleaseInputWait(1); Check(order.Last()=="line","Duration line survives input release",report);
                 player.Tick(3); Check(order.Last()=="clear","Timeline duration expires line",report);
+                m.EndMode=HumanLineEndMode.InputWaitReleased;
+                player=new TimelineDisplaySequence(temporary); visible=false; int clears=0;
+                player.Line+=x=>visible=true; player.Clear+=()=>{visible=false;clears++;};
+                player.Tick(10); Check(visible,"Default line ignores duration until input release",report);
+                player.ReleaseInputWait(10); player.ReleaseInputWait(10);
+                Check(!visible && clears==1,"Repeated release clears only once",report);
+                player.Tick(0); player.ReleaseInputWait(1);
+                Check(!visible,"Same-time line is processed before input release",report);
+                m.EndMode=HumanLineEndMode.ExplicitClear;
+                player=new TimelineDisplaySequence(temporary); player.Line+=x=>visible=true; player.Clear+=()=>visible=false;
+                player.Tick(1); player.ReleaseInputWait(10); Check(visible,"Explicit line survives duration and input release",report);
+                temporary.markerTrack.CreateMarker<ClearHumanLineMarker>(11);
+                player=new TimelineDisplaySequence(temporary); player.Line+=x=>visible=true; player.Clear+=()=>visible=false;
+                player.Tick(11); Check(!visible,"Explicit Clear remains supported",report);
             }
             catch(Exception e) { report.Add("FAIL: "+e); Debug.LogException(e); }
             finally

@@ -7,13 +7,15 @@ Markers上のマーカーを選び、InspectorのTimeまたはドラッグで時
 - ObservationLogMarker: Log IndexはShot内のログ番号（0始まり）。既存ObservationLogEntry.Textを表示する。
 - HumanLineMarker: Step Indexは現在のEventId/SceneIdのLogStageBinding.StepIndex。
   Line IndexはそのBinding内のLineを持つStepだけを数えた番号（0始まり）。
-  Duration SecondsはTimeline上の秒数。0なら明示ClearまたはShot終了まで保持する。
+  End Modeは標準でInput Wait Released。次の入力待ちでNEXTが受理された瞬間に消す。
+  DurationはDuration Seconds（Timeline秒）で消去。0なら明示Clearまで保持。
+  Explicit ClearはClearマーカーまで保持。全モードで新しい台詞は上書きし、Shot終了時に消去する。
 - ClearHumanLineMarker: 指定時刻で台詞を消す。
 
 初接触の初期設定:
 Log 0=0秒 / 1=5.7666667秒 / 2=9.45秒 / 3=12.5秒 / 4=15秒 / 5=16秒。
 Human Line=12.2秒、Step Index=2、Line Index=0、Duration Seconds=2.5。
-既存台詞「……人懐っこいな」を参照。Clear=14.7秒。
+既存台詞「……人懐っこいな」を参照。End Mode=Input Wait Released。固定時刻のClearは不要。
 既存の入力待ちマーカーとActorアニメーション設定は保持する。
 
 入力待ちではTimeline時間が止まるため台詞は消えない。

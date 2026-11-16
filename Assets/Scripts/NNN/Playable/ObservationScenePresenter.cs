@@ -64,7 +64,13 @@ namespace NNN
         public bool IsLogVisible(int index) => displaySequence?.HasLogs == true ? visibleTimelineLogs.Contains(index) : index < LogIndex;
         public bool IsWaitingForInput => inputWait != null && inputWait.WaitingForInput;
         public string WaitButtonLabel => inputWait != null ? inputWait.ButtonLabel : "NEXT";
-        public bool ResumeTimeline() => inputWait != null && inputWait.Resume();
+        public bool ResumeTimeline()
+        {
+            if (inputWait == null || !inputWait.Resume()) return false;
+            // 入力受理時に消去。待機開始・無効入力・復帰ブレンド中の再入力では消さない。
+            displaySequence?.ReleaseInputWait(inputWait.PresentationTime);
+            return true;
+        }
         public ObservationStageView CurrentStage { get; private set; }
         public Camera StageCamera;
         private Vector3 cameraPosition;
