@@ -17,3 +17,9 @@ PASS: Repeated release clears only once
 PASS: Same-time line is processed before input release
 PASS: Explicit line survives duration and input release
 PASS: Explicit Clear remains supported
+PASS: Image channel detected
+PASS: Image holds during wait without repeating
+PASS: Input release clears image once
+PASS: Same-time image clears on release
+PASS: Rewind clears image
+PASS: New image replaces previous image

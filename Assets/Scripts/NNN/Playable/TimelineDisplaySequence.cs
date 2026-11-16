@@ -13,6 +13,10 @@ namespace NNN
         private readonly List<IMarker> markers;
         private int cursor;
         private HumanLineMarker activeLine;
+        private EventImageMarker activeImage;
+        public bool HasImages { get; }
+        public event Action<EventImageMarker> Image;
+        public event Action ClearImage;
         private double previous = -1, expires = double.PositiveInfinity;
         public bool HasLogs { get; }
         public bool HasLines { get; }
@@ -24,8 +28,9 @@ namespace NNN
         public TimelineDisplaySequence(TimelineAsset asset)
         {
             markers = Tracks(asset).SelectMany(t=>t.GetMarkers()).Distinct()
-                .Where(m=>m is ObservationLogMarker || m is HumanLineMarker || m is ClearHumanLineMarker)
+                .Where(m=>m is ObservationLogMarker || m is HumanLineMarker || m is ClearHumanLineMarker || m is EventImageMarker)
                 .OrderBy(m=>m.time).ThenBy(m=>m is ObservationLogMarker ? 0 : m is ClearHumanLineMarker ? 1 : 2).ToList();
+            HasImages = markers.Any(m=>m is EventImageMarker);
             HasLogs = markers.Any(m=>m is ObservationLogMarker);
             HasLines = markers.Any(m=>m is HumanLineMarker || m is ClearHumanLineMarker);
         }
@@ -39,12 +44,13 @@ namespace NNN
         { yield return track; foreach(var child in track.GetChildTracks()) foreach(var t in Children(child)) yield return t; }
         public void Tick(double time)
         {
-            if(time < previous) { cursor=0; activeLine=null; expires=double.PositiveInfinity; Reset?.Invoke(); Clear?.Invoke(); }
+            if(time < previous) { cursor=0; ClearActiveImage(); activeLine=null; expires=double.PositiveInfinity; Reset?.Invoke(); Clear?.Invoke(); }
             previous=time;
             while(cursor<markers.Count && markers[cursor].time<=time)
             {
                 var marker=markers[cursor++]; Expire(marker.time);
                 if(marker is ObservationLogMarker log) Log?.Invoke(log.LogIndex);
+                else if(marker is EventImageMarker image) { activeImage=image; Image?.Invoke(image); }
                 else if(marker is ClearHumanLineMarker) ClearActiveLine();
                 else if(marker is HumanLineMarker line)
                 { activeLine=line; expires=line.EndMode == HumanLineEndMode.Duration && line.DurationSeconds>0 ? line.time+line.DurationSeconds : double.PositiveInfinity; Line?.Invoke(line); }
@@ -57,7 +63,10 @@ namespace NNN
             Tick(time);
             if (activeLine != null && activeLine.EndMode == HumanLineEndMode.InputWaitReleased)
                 ClearActiveLine();
+            ClearActiveImage();
         }
+        private void ClearActiveImage()
+        { if(activeImage == null) return; activeImage=null; ClearImage?.Invoke(); }
         private void ClearActiveLine()
         { activeLine=null; expires=double.PositiveInfinity; Clear?.Invoke(); }
         private void Expire(double time)

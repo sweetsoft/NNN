@@ -28,6 +28,30 @@ namespace NNN.Editor
             AssetDatabase.SaveAssetIfDirty(asset);
             Debug.Log("First Contact: six log markers, Human Line 12.2 sec, clear on next input wait release.");
         }
+        [MenuItem("NNN/Playable/Configure First Contact Event Image Marker")]
+        public static void ConfigureEventImage()
+        {
+            if (EditorApplication.isPlaying) throw new InvalidOperationException("Configure outside Play mode.");
+            var asset = AssetDatabase.LoadAssetAtPath<TimelineAsset>(Path);
+            var markers = TimelineDisplaySequence.Tracks(asset).SelectMany(t => t.GetMarkers()).Distinct().ToArray();
+            if (markers.OfType<EventImageMarker>().Any())
+            { Debug.Log("First Contact image marker already exists; authored settings preserved."); return; }
+            var source = markers.OfType<ObservationLogMarker>().Single(m => m.LogIndex == 4);
+            var image = AssetDatabase.LoadAssetAtPath<Texture>(AssetDatabase.GUIDToAssetPath("f615657784650dd44ae8fe1c3d2433d1"));
+            if (image == null) throw new InvalidOperationException("First Contact event image is missing.");
+            Undo.RegisterCompleteObjectUndo(asset.markerTrack, "Add First Contact Event Image");
+            var marker = asset.markerTrack.CreateMarker<EventImageMarker>(source.time);
+            Undo.RegisterCreatedObjectUndo(marker, "Add First Contact Event Image");
+            marker.name = "Event Image: 初接触・頬寄せ";
+            marker.Image = image;
+            marker.EventCgId = "KOTA_FIRST_CONTACT";
+            EditorUtility.SetDirty(marker); EditorUtility.SetDirty(asset.markerTrack); EditorUtility.SetDirty(asset);
+            AssetDatabase.SaveAssetIfDirty(asset);
+            UnityEditor.Timeline.TimelineEditor.Refresh(UnityEditor.Timeline.RefreshReason.ContentsAddedOrRemoved);
+            var nextWait = markers.OfType<WaitForInputMarker>().Where(m => m.time >= source.time).OrderBy(m => m.time).FirstOrDefault();
+            Debug.Log($"First Contact Event Image configured: {source.time:0.###} sec; clear on input release at {nextWait?.time:0.###} sec.");
+        }
+
         [MenuItem("NNN/Playable/Verify Timeline Display Markers")]
         public static void Verify()
         {
@@ -77,6 +101,28 @@ namespace NNN.Editor
                 temporary.markerTrack.CreateMarker<ClearHumanLineMarker>(11);
                 player=new TimelineDisplaySequence(temporary); player.Line+=x=>visible=true; player.Clear+=()=>visible=false;
                 player.Tick(11); Check(!visible,"Explicit Clear remains supported",report);
+                var imageMarker=temporary.markerTrack.CreateMarker<EventImageMarker>(2);
+                imageMarker.EventCgId="TEST_IMAGE";
+                player=new TimelineDisplaySequence(temporary);
+                bool imageVisible=false; int imageCount=0, imageClears=0;
+                player.Image+=x=>{imageVisible=true; imageCount++;};
+                player.ClearImage+=()=>{imageVisible=false; imageClears++;};
+                Check(player.HasImages,"Image channel detected",report);
+                player.Tick(2); player.Tick(2); player.Tick(10);
+                Check(imageVisible && imageCount==1,"Image holds during wait without repeating",report);
+                player.ReleaseInputWait(10); player.ReleaseInputWait(10);
+                Check(!imageVisible && imageClears==1,"Input release clears image once",report);
+                player.Tick(0); player.ReleaseInputWait(2);
+                Check(!imageVisible && imageCount==2,"Same-time image clears on release",report);
+                player.Tick(0); player.Tick(2); player.Tick(0);
+                Check(!imageVisible,"Rewind clears image",report);
+                var secondImage=temporary.markerTrack.CreateMarker<EventImageMarker>(3);
+                secondImage.EventCgId="SECOND_IMAGE";
+                string shown=null;
+                player=new TimelineDisplaySequence(temporary);
+                player.Image+=x=>shown=x.EventCgId;
+                player.Tick(3);
+                Check(shown=="SECOND_IMAGE","New image replaces previous image",report);
             }
             catch(Exception e) { report.Add("FAIL: "+e); Debug.LogException(e); }
             finally

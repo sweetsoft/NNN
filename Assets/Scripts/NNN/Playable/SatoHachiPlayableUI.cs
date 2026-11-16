@@ -34,17 +34,19 @@ namespace NNN
         private Text eventCgLabel;
         private RenderTexture cgSnapshot;
         private string shownCg;
+        private Texture shownCgImage;
         private void UpdateEventCg()
         {
             string id = Controller.Presentation.CurrentEventCgId;
-            bool visible = !string.IsNullOrEmpty(id) && Controller.Phase == ObservationDayPhase.Observing && !Controller.SliceComplete;
+            var directImage = Controller.Presentation.CurrentEventCgImage;
+            bool visible = (directImage != null || !string.IsNullOrEmpty(id)) && Controller.Phase == ObservationDayPhase.Observing && !Controller.SliceComplete;
             if (!visible)
             {
-                shownCg = null;
+                shownCg = null; shownCgImage = null;
                 if (eventCg != null) eventCg.gameObject.SetActive(false);
                 ReleaseCgSnapshot(); return;
             }
-            if (shownCg == id) return;
+            if (shownCg == id && shownCgImage == directImage) return;
             if (eventCg == null)
             {
                 var go = new GameObject("Event CG", typeof(RectTransform), typeof(UnityEngine.UI.RawImage));
@@ -64,7 +66,7 @@ namespace NNN
                 caption.AddComponent<UnityEngine.UI.Outline>().effectColor = Color.black;
             }
             ReleaseCgSnapshot();
-            var assigned = EventCgImages?.FirstOrDefault(x => x != null && x.Id == id)?.Image;
+            var assigned = directImage != null ? directImage : EventCgImages?.FirstOrDefault(x => x != null && x.Id == id)?.Image;
             if (assigned == null)
             {
                 if (texture == null) return; // RenderTextureの準備後に再試行する。
@@ -75,7 +77,7 @@ namespace NNN
             eventCgLabel.text = assigned != null ? "" : "EVENT CG · 仮画像\n" + id;
             eventCg.gameObject.SetActive(true);
             eventCg.transform.SetAsFirstSibling(); // Human LineとワイプはCGより上に表示。
-            shownCg = id;
+            shownCg = id; shownCgImage = directImage;
         }
         private void ReleaseCgSnapshot()
         {

@@ -1345,6 +1345,7 @@ MonoBehaviour:
   m_Clips: []
   m_Markers:
     m_Objects:
+    - {fileID: 1021355589828372746}
     - {fileID: 4953575445725093520}
     - {fileID: -6910923508758481582}
     - {fileID: -6469922734945431092}
@@ -1476,3 +1477,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
   m_Time: 5.7666667
   LogIndex: 1
+--- !u!114 &1021355589828372746
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cfb1628c93d043c03a2bcfbcc61f6fc, type: 3}
+  m_Name: "Event Image: \u521D\u63A5\u89E6\u30FB\u982C\u5BC4\u305B"
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.EventImageMarker
+  m_Time: 15
+  Image: {fileID: 2800000, guid: f615657784650dd44ae8fe1c3d2433d1, type: 3}
+  EventCgId: KOTA_FIRST_CONTACT

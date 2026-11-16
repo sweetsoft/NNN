@@ -27,3 +27,13 @@ Human Line=12.2秒、Step Index=2、Line Index=0、Duration Seconds=2.5。
 初期設定メニュー: NNN > Playable > Configure First Contact Display Markers
 初期設定は既存表示マーカーがある場合は何も上書きしない。
 EditorのスクラブによるGame UIプレビューは対象外。Game ViewのPlay時に表示する。
+
+
+## 一枚絵マーカー
+TimelineのAdd Marker > Event Image Markerで追加し、ImageへTextureを指定する。
+Image未指定時はEvent Cg Idから既存UIのEventCgImagesを参照する。
+紫の額入り画像アイコンで表示。観察枠中央80%の既存UIを使用する。
+次のInputWaitでNEXTが受理されるまで保持し、解除時・Shot終了・中断・巻き戻しで消去する。
+新しい画像マーカーは前の画像を置き換える。HumanLineとは独立して同時表示できる。
+画像マーカーがあるShotは従来のTriggerStepによるCG表示を抑制し、再表示の競合を防ぐ。
+画像マーカーのないShotの従来CGトリガーは維持する。

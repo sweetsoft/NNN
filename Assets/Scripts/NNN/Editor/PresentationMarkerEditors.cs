@@ -56,11 +56,32 @@ namespace NNN.Editor
                     Box(.74f - .16f * i, t, .2f, .2f, ink);
                 }
             }
+            else if (Symbol == 4) // 額入りの一枚絵
+            {
+                Box(.05f, .1f, .9f, .8f, ink);
+                Box(.15f, .2f, .7f, .6f, Tint);
+                Box(.23f, .55f, .3f, .2f, ink);
+                Box(.43f, .4f, .3f, .35f, ink);
+                Box(.23f, .28f, .14f, .14f, ink);
+            }
             else // 入力待ち ||
             {
                 Box(.15f, .1f, .24f, .8f, ink);
                 Box(.61f, .1f, .24f, .8f, ink);
             }
+        }
+    }
+
+    [CustomTimelineEditor(typeof(EventImageMarker))]
+    public sealed class EventImageMarkerEditor : PresentationMarkerEditor
+    {
+        protected override Color Tint => new Color(.64f, .28f, .78f);
+        protected override string Title => "Event Image / 一枚絵";
+        protected override int Symbol => 4;
+        protected override string Details(IMarker marker)
+        {
+            var image = (EventImageMarker)marker;
+            return $"画像: {image.Image?.name ?? image.EventCgId}\n消去: 次のInputWait解除";
         }
     }
 

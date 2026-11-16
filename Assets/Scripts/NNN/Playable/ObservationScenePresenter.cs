@@ -51,6 +51,8 @@ namespace NNN
         public int LogIndex { get; private set; }
         public int LogCount { get; private set; }
         public string CurrentEventCgId { get; private set; }
+        public Texture CurrentEventCgImage { get; private set; }
+        private void ClearEventImage() { CurrentEventCgId = null; CurrentEventCgImage = null; }
         /// <summary>指定Stepの演出終了時に通知するだけ。画像表示・進行停止・世界状態更新は行わない。</summary>
         public event Action<string> EventCgRequested;
         private Coroutine sequence;
@@ -192,7 +194,7 @@ namespace NNN
         /// <summary>Coroutineだけでなく、途中のActor/Prop移動も打ち切る。</summary>
         public void Stop()
         {
-            ClearLine();
+            ClearLine(); ClearEventImage();
             displaySequence = null; visibleTimelineLogs.Clear();
             if (inputWait != null) inputWait.Cancel();
             if (sequence != null) StopCoroutine(sequence); sequence = null;
@@ -246,6 +248,15 @@ namespace NNN
             displaySequence = new TimelineDisplaySequence(director.playableAsset as UnityEngine.Timeline.TimelineAsset);
             displaySequence.Reset += () => { visibleTimelineLogs.Clear(); LogIndex = 0; Caption = null; };
             displaySequence.Clear += ClearLine;
+            displaySequence.ClearImage += ClearEventImage;
+            displaySequence.Image += marker =>
+            {
+                CurrentEventCgImage = marker.Image;
+                CurrentEventCgId = marker.EventCgId;
+                if (marker.Image == null && string.IsNullOrEmpty(marker.EventCgId))
+                    Debug.LogWarning("Event Image marker has no Image or Event Cg Id.", this);
+                EventCgRequested?.Invoke(CurrentEventCgId);
+            };
             displaySequence.Log += index =>
             {
                 if (index < 0 || index >= logs.Count) { Debug.LogWarning("Invalid Timeline log index: " + index, this); return; }
@@ -283,6 +294,7 @@ namespace NNN
             if (logs.Count > 0) Caption = logs[logs.Count - 1].Text;
             }
             if (displaySequence.HasLines) ClearLine();
+            if (displaySequence.HasImages) ClearEventImage();
             sequence = null;
         }
         private void PresentTimelineLog(int index, bool showLine = true)
@@ -292,7 +304,7 @@ namespace NNN
             if (showLine && binding != null) foreach (var step in binding.Steps)
                 if (step.Line != null && !string.IsNullOrWhiteSpace(step.Line.Text))
                 { CurrentLine = step.Line; LineTimer = Mathf.Max(.1f, step.Line.DurationSeconds); LinePresented?.Invoke(step.Line); }
-            if (currentStage.TriggerStep == index && !string.IsNullOrEmpty(currentStage.EventCgId))
+            if (displaySequence?.HasImages != true && currentStage.TriggerStep == index && !string.IsNullOrEmpty(currentStage.EventCgId))
             { CurrentEventCgId = currentStage.EventCgId; EventCgRequested?.Invoke(CurrentEventCgId); }
         }
         private void SetStage(SceneStageBinding binding)
