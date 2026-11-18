@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Runtime.InteropServices;
@@ -46,9 +46,12 @@ public static class HapticManager
 #if UNITY_ANDROID && !UNITY_EDITOR
             vibrator.Call("vibrate", milliseconds);
 #endif
+// Handheld vibration is a mobile API; desktop builds have no fallback.
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
         if (milliseconds >= 1000)
         {
             Handheld.Vibrate();
         }
+#endif
     }
 }
