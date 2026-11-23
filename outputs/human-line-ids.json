@@ -1,0 +1,12 @@
+{
+  "そこは仕事するところ": "L02_SATO_WORKSPACE",
+  "……また来た": "L03_SATO_BACK_AGAIN",
+  "……人懐っこいな": "D01_SATO_FRIENDLY_CAT",
+  "……ついてくるの？": "D03_SATO_FOLLOWING_ME",
+  "え、ちょっと": "D11_SATO_WAIT",
+  "とりあえず、これくらいあれば……": "D13_SATO_BASIC_SUPPLIES",
+  "あ、昨日の猫": "D02_SATO_RECOGNIZE_CAT",
+  "……どうしよう": "D12_SATO_WHAT_NOW",
+  "帰る気、ないのかな": "D15_SATO_STAYING_HERE",
+  "……そろそろ帰らないと": "D01_SATO_TIME_TO_GO_HOME"
+}

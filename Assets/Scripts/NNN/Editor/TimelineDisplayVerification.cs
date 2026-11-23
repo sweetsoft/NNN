@@ -22,7 +22,7 @@ namespace NNN.Editor
             for(int i=0;i<times.Length;i++)
             { var m=asset.markerTrack.CreateMarker<ObservationLogMarker>(times[i]); m.LogIndex=i; m.name="Log " + i; EditorUtility.SetDirty(m); }
             var line=asset.markerTrack.CreateMarker<HumanLineMarker>(12.2);
-            line.StepIndex=2; line.LineIndex=0; line.DurationSeconds=2.5f; line.name="Human Line: 人懐っこいな";
+            line.LineId="D01_SATO_FRIENDLY_CAT"; line.StepIndex=2; line.LineIndex=0; line.DurationSeconds=2.5f; line.name="Human Line: 人懐っこいな";
             line.EndMode=HumanLineEndMode.InputWaitReleased;
             EditorUtility.SetDirty(line); EditorUtility.SetDirty(asset.markerTrack); EditorUtility.SetDirty(asset);
             AssetDatabase.SaveAssetIfDirty(asset);

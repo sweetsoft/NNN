@@ -12,6 +12,8 @@ namespace NNN
     /// <summary>観察事実と独立した短い反応。Simulationへの効果は持たない。</summary>
     [Serializable] public sealed class PresentationLine
     {
+        /// <summary>台詞の固定識別子。文章・配置順を編集しても維持する。</summary>
+        public string LineId;
         public PresentationSpeaker Speaker;
         public PresentationLineType LineType;
         public string Text;

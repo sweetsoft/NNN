@@ -267,7 +267,7 @@ namespace NNN
             {
                 var line = marker.Resolve(Actions.Definition, EventId, SceneId);
                 if (line != null) { CurrentLine = line; LinePresented?.Invoke(line); return; }
-                ClearLine(); Debug.LogWarning("Missing Timeline Human Line: " + marker.StepIndex + "/" + marker.LineIndex, this);
+                ClearLine(); Debug.LogWarning("Missing or duplicate Timeline Human Line ID: " + marker.LineId, this);
             };
             director.time = 0; director.Play();
             int presented = -1;

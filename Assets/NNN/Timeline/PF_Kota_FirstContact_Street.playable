@@ -1404,6 +1404,7 @@ MonoBehaviour:
   m_Name: "Human Line: \u4EBA\u61D0\u3063\u3053\u3044\u306A"
   m_EditorClassIdentifier: Assembly-CSharp::NNN.HumanLineMarker
   m_Time: 12.2
+  LineId: D01_SATO_FRIENDLY_CAT
   StepIndex: 2
   LineIndex: 0
   DurationSeconds: 2.5

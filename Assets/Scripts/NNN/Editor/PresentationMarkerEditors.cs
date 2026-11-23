@@ -105,7 +105,7 @@ namespace NNN.Editor
             var line = (HumanLineMarker)marker;
             string end = line.EndMode == HumanLineEndMode.InputWaitReleased ? "次のInputWait解除" :
                 line.EndMode == HumanLineEndMode.ExplicitClear ? "明示Clear" : $"{line.DurationSeconds:0.##}秒（0は保持）";
-            return $"Step Index: {line.StepIndex} / Line Index: {line.LineIndex}\n消去: {end}";
+            return $"Line ID: {line.LineId}\n消去: {end}";
         }
     }
 

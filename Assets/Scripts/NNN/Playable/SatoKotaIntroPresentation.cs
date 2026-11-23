@@ -39,17 +39,17 @@ namespace NNN
             Step(d, Living, "USE", 1, Act(ObservationActor.Cat, "CAT_WALK", "Cat_Water", .5f), Act(ObservationActor.Cat, "CAT_DRINK"));
             Stage(d, Living, "NIGHT", "INTRO_HOME_NIGHT", "Human_Inside", "Cat_IntroBed", true);
             Step(d, Living, "NIGHT", 1, Act(ObservationActor.Human, "HUMAN_WALK", "Human_PassBed"));
-            AddLine(d, Contact, "STREET", 2, "……人懐っこいな");
-            AddLine(d, Entry, "REUNION", 0, "あ、昨日の猫");
-            AddLine(d, Entry, "REUNION", 3, "……ついてくるの？", PresentationLineType.Spoken);
-            AddLine(d, Entry, "ENTRANCE", 2, "え、ちょっと", PresentationLineType.Spoken);
-            AddLine(d, Entry, "EXPLORE", 3, "……どうしよう");
-            AddLine(d, Living, "PREPARE", 1, "とりあえず、これくらいあれば……");
-            AddLine(d, Living, "NIGHT", 3, "帰る気、ないのかな");
-            AddLine(d, DeskTrouble, "", 2, "そこは仕事するところ", PresentationLineType.Spoken);
-            AddLine(d, DeskTrouble, "", 5, "……また来た");
+            AddLine(d, Contact, "STREET", 2, "D01_SATO_FRIENDLY_CAT", "……人懐っこいな");
+            AddLine(d, Entry, "REUNION", 0, "D02_SATO_RECOGNIZE_CAT", "あ、昨日の猫");
+            AddLine(d, Entry, "REUNION", 3, "D03_SATO_FOLLOWING_ME", "……ついてくるの？", PresentationLineType.Spoken);
+            AddLine(d, Entry, "ENTRANCE", 2, "D11_SATO_WAIT", "え、ちょっと", PresentationLineType.Spoken);
+            AddLine(d, Entry, "EXPLORE", 3, "D12_SATO_WHAT_NOW", "……どうしよう");
+            AddLine(d, Living, "PREPARE", 1, "D13_SATO_BASIC_SUPPLIES", "とりあえず、これくらいあれば……");
+            AddLine(d, Living, "NIGHT", 3, "D15_SATO_STAYING_HERE", "帰る気、ないのかな");
+            AddLine(d, DeskTrouble, "", 2, "L02_SATO_WORKSPACE", "そこは仕事するところ", PresentationLineType.Spoken);
+            AddLine(d, DeskTrouble, "", 5, "L03_SATO_BACK_AGAIN", "……また来た");
         }
-        private static void AddLine(ObservationPresentationDefinition d, string e, string scene, int index, string text,
+        private static void AddLine(ObservationPresentationDefinition d, string e, string scene, int index, string lineId, string text,
             PresentationLineType type = PresentationLineType.Mutter)
         {
             var binding = d.FindStep(e, scene, index);
@@ -60,7 +60,7 @@ namespace NNN
                 var log = CreateRoute().Events.Single(x => x.Id == e).Logs.Where(x => (x.SceneId ?? "") == scene).ElementAt(index);
                 binding.Steps.Add(Act(log.Actor, log.ActionId, binding.CatDestination, 1.5f));
             }
-            binding.Steps.Add(new PresentationStep { Line = new PresentationLine { Text = text, LineType = type, DurationSeconds = 2.5f } });
+            binding.Steps.Add(new PresentationStep { Line = new PresentationLine { LineId = lineId, Text = text, LineType = type, DurationSeconds = 2.5f } });
         }
         private static void Stage(ObservationPresentationDefinition d, string e, string scene, string background, string human, string cat, bool supplies = false)
         {

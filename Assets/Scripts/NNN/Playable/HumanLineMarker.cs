@@ -12,9 +12,11 @@ namespace NNN
     /// <summary>現在のEventId / SceneIdに属する既存Presentation Lineを参照する。</summary>
     public sealed class HumanLineMarker : Marker
     {
-        [Min(0), Tooltip("LogStageBindingのStepIndex（0始まり）")]
+        [Tooltip("台本のHuman Line ID。例: D01_SATO_FRIENDLY_CAT")]
+        public string LineId;
+        [HideInInspector]
         public int StepIndex;
-        [Min(0), Tooltip("そのBinding内の台詞番号。Lineを持つStepだけを数える（0始まり）")]
+        [HideInInspector]
         public int LineIndex;
         [Tooltip("標準は次の入力待ち解除まで保持。新しい台詞・明示Clear・Shot終了でも消去する")]
         public HumanLineEndMode EndMode = HumanLineEndMode.InputWaitReleased;
@@ -22,6 +24,20 @@ namespace NNN
         public float DurationSeconds = 2.5f;
         public PresentationLine Resolve(ObservationPresentationDefinition definition, string eventId, string sceneId)
         {
+            if (definition == null) return null;
+            if (!string.IsNullOrWhiteSpace(LineId))
+            {
+                PresentationLine found = null;
+                foreach (var b in definition.LogStages)
+                {
+                    if (b.EventId != eventId || (b.SceneId ?? "") != (sceneId ?? "")) continue;
+                    foreach (var step in b.Steps)
+                        if (step.Line != null && step.Line.LineId == LineId && !string.IsNullOrWhiteSpace(step.Line.Text))
+                        { if (found != null) return null; found = step.Line; }
+                }
+                return found; // 不明・重複IDを旧番号へフォールバックしない。
+            }
+            // 未移行Assetの互換経路。新規マーカーにはLineIdを設定する。
             var binding = definition.FindStep(eventId, sceneId, StepIndex);
             int index = 0;
             if (binding != null) foreach (var step in binding.Steps)

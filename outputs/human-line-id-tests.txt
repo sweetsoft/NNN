@@ -1,0 +1,1 @@
+PASS: 10 lines / 2 markers migrated; order and StepIndex independence; unknown/duplicate ID rejected; Event/Scene scope; legacy compatibility. Timeline display / Kota / Hachi verification executed.
