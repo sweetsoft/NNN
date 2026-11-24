@@ -91,7 +91,7 @@ namespace NNN.Editor
         protected override Color Tint => new Color(.12f, .43f, .8f);
         protected override string Title => "Observation Log / 観察ログ";
         protected override int Symbol => 0;
-        protected override string Details(IMarker marker) => $"Log Index: {((ObservationLogMarker)marker).LogIndex}";
+        protected override string Details(IMarker marker) => $"Log Index: {((ObservationLogMarker)marker).LogIndex}\n{((ObservationLogMarker)marker).Comment}";
     }
 
     [CustomTimelineEditor(typeof(HumanLineMarker))]
@@ -105,7 +105,7 @@ namespace NNN.Editor
             var line = (HumanLineMarker)marker;
             string end = line.EndMode == HumanLineEndMode.InputWaitReleased ? "次のInputWait解除" :
                 line.EndMode == HumanLineEndMode.ExplicitClear ? "明示Clear" : $"{line.DurationSeconds:0.##}秒（0は保持）";
-            return $"Line ID: {line.LineId}\n消去: {end}";
+            return $"Line ID: {line.LineId}\n{line.Comment}\n消去: {end}";
         }
     }
 
