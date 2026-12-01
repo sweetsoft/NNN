@@ -5,6 +5,9 @@ EditorUserSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 4
   m_ConfigSettings:
+    KeyCommitHash:
+      value: 0755005054055e
+      flags: 0
     RecentlyUsedSceneGuid-0:
       value: 0104060400565f035a5f542443705944454e4a7c797e73657f7f496be1e5303d
       flags: 0

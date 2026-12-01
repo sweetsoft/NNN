@@ -475,7 +475,7 @@ namespace NNN
             foreach (string tag in definition.AddKnowledgeTags)
                 if (State.PlayerKnowledgeFlags.Add(tag)) result.AddedKnowledgeTags.Add(tag);
             foreach (var log in definition.Logs)
-                result.LogEntries.Add(new ObservationLogEntry { EventId = definition.Id, SceneId = log.SceneId,
+                result.LogEntries.Add(new ObservationLogEntry { LogId = log.LogId, EventId = definition.Id, SceneId = log.SceneId,
                     Time = log.Time, Actor = log.Actor, ActionId = log.ActionId, Text = log.Text, Importance = log.Importance });
         }
 

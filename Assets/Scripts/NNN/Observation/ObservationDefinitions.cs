@@ -154,6 +154,7 @@ namespace NNN
     /// <summary>イベント定義に保存する観測ログの雛形。Textには推測を入れず画面で観測できる事実を書く。</summary>
     public sealed class ObservationLogTemplate
     {
+        public string LogId;
         /// <summary>同じイベント内の表示場面。空ならイベント全体を一場面にする。</summary>
         public string SceneId;
         [Range(0f, 24f)] public float Time;
@@ -202,6 +203,7 @@ namespace NNN
     /// <summary>UIへ渡す実行済みログ。テンプレートから複製されるため表示側はイベント定義を参照しなくてよい。</summary>
     public sealed class ObservationLogEntry
     {
+        public string LogId;
         public string EventId;
         public string SceneId;
         public float Time;
@@ -271,6 +273,7 @@ namespace NNN
     /// <summary>アニメーションの素材とは独立した、UIへ渡す一場面の観察ログ。</summary>
     public sealed class ObservationScene
     {
+        public bool IsPlaceholder;
         public string EventId;
         public string SceneId;
         public List<ObservationLogEntry> Logs;

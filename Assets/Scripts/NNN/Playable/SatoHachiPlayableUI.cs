@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
@@ -27,6 +28,8 @@ namespace NNN
         private Rect previousRect;
         private readonly Vector3[] corners = new Vector3[4];
         private string lastLog;
+        private int scenarioMenu; // 0:種別、1:調査、2:工作
+        private int operationPage;
         private RectTransform wipeMask;
         [Serializable] public sealed class EventCgImage { public string Id; public Texture Image; }
         public EventCgImage[] EventCgImages = new EventCgImage[0];
@@ -142,7 +145,14 @@ namespace NNN
         private void LateUpdate()
         {
             UpdateCamera();
-            if (Controller == null || Controller.Simulator == null) return;
+            if (Controller == null) return;
+            if (Controller.CurrentState == null)
+            {
+                ErrorText.text = Controller.Error ?? "";
+                NextButton.interactable = false;
+                foreach (var button in ActionButtons) button.gameObject.SetActive(false);
+                return;
+            }
             UpdateEventCg();
             DayText.text = "DAY " + Controller.Day.ToString("00") + " / " + Controller.Definition.CatName;
             LocationText.text = !string.IsNullOrEmpty(Controller.Presentation.BackgroundLabel) ? Controller.Presentation.BackgroundLabel
@@ -153,6 +163,8 @@ namespace NNN
             HumanLineText.text = showLine ? FormatLine(line) : "";
             UpdateLog();
             CaptionText.text = CaptionsVisible && !Controller.ReviewVisible ? Controller.Presentation.Caption : "";
+            if (CaptionsVisible && Controller.Presentation.IsPlaceholder && Controller.Phase == ObservationDayPhase.Observing)
+                CaptionText.text = "[仮演出 / " + Controller.Presentation.EventId + "]\n" + CaptionText.text;
             DebugToggle.SetIsOnWithoutNotify(Controller.DebugVisible);
             AutoToggle.SetIsOnWithoutNotify(Controller.AutoAdvance);
             GuidedToggle.SetIsOnWithoutNotify(Controller.GuidedMode);
@@ -161,7 +173,10 @@ namespace NNN
             UpdateDebug();
             ErrorText.text = Controller.Error ?? "";
             if (Controller.Phase != ObservationDayPhase.ActionSelection || Controller.SliceComplete)
+            {
                 foreach (var button in ActionButtons) button.gameObject.SetActive(false);
+                scenarioMenu = operationPage = 0;
+            }
             GuidedButton.gameObject.SetActive(Controller.GuidedMode && Controller.Phase == ObservationDayPhase.ActionSelection && !Controller.SliceComplete);
             BodyText.text = DetailText.text = "";
             NextButton.gameObject.SetActive(Controller.Phase != ObservationDayPhase.ActionSelection || Controller.SliceComplete);
@@ -170,6 +185,7 @@ namespace NNN
             if (Controller.SliceComplete)
             {
                 PhaseText.text = Controller.Definition.SliceTitle + " Complete";
+                if (Controller.Scenario != null) BodyText.text = "暮らしの到達点：" + EndingName(Controller.Scenario.Ending);
                 next = "もう一度プレイ";
             }
             else if (Controller.Phase == ObservationDayPhase.Observing)
@@ -192,18 +208,23 @@ namespace NNN
             else if (Controller.Phase == ObservationDayPhase.CatReport)
             {
                 PhaseText.text = "CAT REPORT / " + Controller.Definition.CatName;
-                BodyText.text = "「" + Controller.Simulator.DayContext.CatReport.Text + "」";
-                DetailText.text = Controller.Simulator.ObservedKnowledgeTags.Count == 0 ? "" : "観察で分かったこと\n" +
+                BodyText.text = "「" + Controller.CurrentReport.Text + "」";
+                DetailText.text = Controller.Scenario != null || Controller.Simulator.ObservedKnowledgeTags.Count == 0 ? "" : "観察で分かったこと\n" +
                     string.Join("\n", Controller.Simulator.ObservedKnowledgeTags.Select(Controller.Definition.InformationText));
-                next = "NNN ACTION →";
+                next = Controller.Scenario != null ? "今日を終える →" : "NNN ACTION →";
             }
-            else if (Controller.Phase == ObservationDayPhase.ActionSelection) ShowActions();
+            else if (Controller.Phase == ObservationDayPhase.ActionSelection)
+            { if (Controller.Scenario != null) ShowScenarioActions(); else ShowActions(); }
             else
             {
-                ShowResult();
-                next = Controller.Day == 11 ? "COMPLETE" : "NEXT DAY →";
+                if (Controller.Scenario != null && !Controller.Scenario.ResultPending)
+                { PhaseText.text = "DAY COMPLETE"; BodyText.text = Controller.Day == 11 ? EndingName(Controller.Scenario.Ending) : "今日の観察が終わりました。"; }
+                else ShowResult();
+                next = Controller.Scenario?.ResultPending == true ? "OBSERVATION →" : Controller.Day == 11 ? "COMPLETE" : "NEXT DAY →";
             }
             NextButton.GetComponentInChildren<Text>().text = next;
+            if (Controller.IsTransitioning)
+                foreach (var button in ActionButtons) button.interactable = false;
         }
 
         // CameraはRawImageの中へ描画する。Size/位置はSceneのCamera設定をそのまま使う。
@@ -259,6 +280,7 @@ namespace NNN
         }
         private void SelectOption(int index)
         {
+            if (Controller.Scenario != null) { SelectScenarioOption(index); return; }
             if (Controller.Options == null) return;
             var options = Controller.Options.Where(x => x.Visibility != NNNActionVisibility.Hidden).ToList();
             if (index < options.Count && options[index].IsAvailable) Controller.SelectAction(options[index].Definition.Id);
@@ -291,14 +313,16 @@ namespace NNN
                 PhaseText.text = "調査結果 / " + Controller.SelectedAction.DisplayName;
                 BodyText.text = result.ResultText;
                 var operations = result.NewlyDiscoveredOperationIds.Union(result.NewlyUnlockedOperationIds).Select(id => Controller.Route.Actions.Single(x => x.Id == id).DisplayName).ToList();
-                DetailText.text = "NEW INFORMATION\n" + string.Join("\n", result.AddedKnowledgeTags.Select(x => "・" + Controller.Definition.InformationText(x))) +
-                    "\n\nNEW OPERATION\n" + (operations.Count > 0 ? string.Join(" / ", operations) : "今回の新規発見はありません");
+                DetailText.text = "NEW INFORMATION\n" + string.Join("\n", result.AddedKnowledgeTags.Select(x => "・" + (Controller.Scenario != null ? KotaScenarioRunner.Label(x) : Controller.Definition.InformationText(x)))) +
+                    "\n\nNEW OPERATION\n" + (operations.Count > 0 ? string.Join(" / ", operations) : "今回の新規発見はありません") +
+                    (Controller.Scenario != null ? "\n工作は翌日以降のACTIONで選択できます。" : "");
             }
             else
             {
                 bool operation = Controller.SelectedAction.Kind == NNNActionKind.Operation;
-                PhaseText.text = operation ? "NNN OPERATION" : "SKIP";
-                BodyText.text = operation ? "次の工作を手配しました。\n「" + Controller.SelectedAction.DisplayName + "」\n効果は翌日以降に現れます。" : "今日は手を加えず、様子を見ます。";
+                PhaseText.text = operation ? "NNN OPERATION" : Controller.Scenario != null ? "見守り" : "SKIP";
+                BodyText.text = operation ? "次の工作を手配しました。\n「" + Controller.SelectedAction.DisplayName + "」\n" +
+                    (Controller.Scenario != null ? "今日の観察から環境に反映されます。" : "効果は翌日以降に現れます。") : "今日は手を加えず、様子を見ます。";
             }
         }
         private string Friendly(string value)
@@ -309,12 +333,51 @@ namespace NNN
         private void UpdateDebug()
         {
             if (!Controller.DebugVisible) return;
-            var state = Controller.Simulator.State;
+            var state = Controller.CurrentState;
             DebugText.text = "DAY " + Controller.Day + " / " + Controller.Phase + "\nEvent: " + Controller.Presentation.EventId +
                 "\nScene: " + Controller.Presentation.SceneId + "\n\n" + state.Relationship +
                 "\n\nKnowledge\n" + string.Join("\n", state.PlayerKnowledgeFlags) + "\n\nWorld Flags\n" + string.Join("\n", state.WorldFlags) +
                 "\n\nDays played: " + Controller.Measurements.Count + "\nTOTAL: " + Controller.Measurements.Sum(x => x.Seconds).ToString("F1") + " sec" +
                 (Controller.Review == null ? "" : "\n\nInsight: " + Controller.Review.SelectedInsightId + "\nQuestion: " + Controller.Review.CurrentQuestionId);
+        }
+        private static string EndingName(SatoEndingType ending) => ending == SatoEndingType.PersonalTime ? "自分の時間を取り戻す" :
+            ending == SatoEndingType.SharedWorkspace ? "仕事場を共有する" : "まだ練習中";
+        private List<NNNActionOption> ScenarioChoices() => Controller.Options.Where(x => x.Visibility != NNNActionVisibility.Hidden &&
+            x.Definition.Kind == (scenarioMenu == 1 ? NNNActionKind.Investigation : NNNActionKind.Operation)).ToList();
+        private void ShowScenarioActions()
+        {
+            PhaseText.text = "DAY START / NNN ACTION（1日1回）";
+            CaptionText.text = "観察前に、今日の関わり方を選びます。";
+            BodyText.text = Controller.Scenario.DayStartSummary;
+            for (int i = 0; i < ActionButtons.Length; i++) { ActionButtons[i].gameObject.SetActive(false); ActionButtons[i].interactable = true; }
+            if (scenarioMenu == 0)
+            {
+                ScenarioButton(0,"調査\n対象を選ぶ"); ScenarioButton(1,"工作\n解禁条件・期限を確認"); ScenarioButton(2,"見守る\n今日の二人に任せる");
+                return;
+            }
+            var choices = ScenarioChoices();
+            int capacity = ActionButtons.Length - 1;
+            for (int i = 0; i < capacity && operationPage * capacity + i < choices.Count; i++)
+            {
+                var option = choices[operationPage * capacity + i];
+                ScenarioButton(i,option.Definition.DisplayName + "\n" + option.Definition.Description +
+                    (option.IsAvailable ? "" : "\n不足：" + option.UnavailableReason)); ActionButtons[i].interactable = option.IsAvailable;
+            }
+            ScenarioButton(capacity,(operationPage + 1) * capacity < choices.Count ? "次の工作 →" : "← 種別選択へ戻る");
+            if (choices.Count == 0) DetailText.text = "現在、期間と状況に合う工作はありません。";
+        }
+        private void ScenarioButton(int index,string text)
+        { var button = ActionButtons[index]; button.gameObject.SetActive(true); button.GetComponentInChildren<Text>().text = text; }
+        private void SelectScenarioOption(int index)
+        {
+            if (Controller.Phase != ObservationDayPhase.ActionSelection) return;
+            if (scenarioMenu == 0)
+            { if (index == 2) Controller.SelectAction(KotaScenarioRunner.Watch); else { scenarioMenu = index + 1; operationPage = 0; } return; }
+            int capacity = ActionButtons.Length - 1; var choices = ScenarioChoices();
+            if (index == capacity)
+            { if ((operationPage + 1) * capacity < choices.Count) operationPage++; else scenarioMenu = operationPage = 0; return; }
+            int selected = operationPage * capacity + index;
+            if (selected < choices.Count && choices[selected].IsAvailable) Controller.SelectAction(choices[selected].Definition.Id);
         }
     }
 }

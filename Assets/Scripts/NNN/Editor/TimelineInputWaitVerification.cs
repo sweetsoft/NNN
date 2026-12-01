@@ -13,7 +13,7 @@ namespace NNN.Editor
     /// <summary>One-Shot setup and isolated regression harness; never modifies the open Scene.</summary>
     public static class TimelineInputWaitVerification
     {
-        private const string PrefabPath = "Assets/Playable/Kota/Shots/PF_Kota_FirstContact_Street.prefab";
+        private const string PrefabPath = "Assets/Playable/Kota/Shots/PF_D01_Sato_Kota_FirstContact_Street.prefab";
         [MenuItem("NNN/Playable/Configure First Contact Input Wait")]
         public static void Configure()
         {

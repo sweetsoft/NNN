@@ -101,7 +101,7 @@ namespace NNN.Editor
             controller.Content = content; controller.Definition = d; controller.Presentation = presenter;
             var ui = new GameObject("UI - Observation Review Report Action Result").AddComponent<SatoHachiPlayableUI>(); ui.Controller = controller; ui.WorldCamera = camera; PlayableUGUILayout.Build(ui);
             SatoKotaIntroSceneSetup.ConfigureScene(controller);
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(EventShotPrefabMigration.Folder + "/PF_Kota_FirstContact_Street.prefab") != null) EventShotPrefabMigration.Configure(controller);
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(EventShotPrefabMigration.Folder + "/PF_D01_Sato_Kota_FirstContact_Street.prefab") != null) EventShotPrefabMigration.Configure(controller);
             EditorUtility.SetDirty(d); AssetDatabase.SaveAssets(); EditorSceneManager.SaveScene(scene, KotaScenePath);
             // 起動Sceneはコタ。既存のテストScene登録は保持する。
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(KotaScenePath, true) }

@@ -7,8 +7,30 @@ namespace NNN
     public sealed class ObservationStageView : MonoBehaviour
     {
         public string StageId;
+        [System.Serializable] public sealed class TimelineVariant
+        {
+            public string EventId, SceneId;
+            public UnityEngine.Timeline.TimelineAsset Timeline;
+        }
+        public TimelineVariant[] TimelineVariants = new TimelineVariant[0];
+        public Transform PlaceholderHuman, PlaceholderCat;
+        public void ConfigureTimeline(SceneStageBinding binding)
+        {
+            var variant = TimelineVariants.FirstOrDefault(v => v.EventId == binding.EventId && (v.SceneId ?? "") == (binding.SceneId ?? ""));
+            if (variant != null && TimelineDirector != null) TimelineDirector.playableAsset = variant.Timeline;
+            Place(PlaceholderHuman, binding.HumanStartPoint, "Human_Default");
+            Place(PlaceholderCat, binding.CatStartPoint, "Cat_Default");
+        }
+        private void Place(Transform actor, string pointId, string fallback)
+        {
+            if (actor == null) return;
+            var point = ResolvePoint(pointId) ?? ResolvePoint(fallback);
+            if (point != null) actor.SetPositionAndRotation(point.position, point.rotation);
+        }
         [Tooltip("複数Directorがある場合に再生対象を指定。未指定なら唯一のDirectorを使用する。")]
         public UnityEngine.Playables.PlayableDirector TimelineDirector;
+        [Tooltip("PlayableAsset未設定時に無効化する、Timeline専用Actorのルート。共有Actorは指定しない。")]
+        public GameObject[] TimelineActorRoots = new GameObject[0];
         public Transform CameraPoint;
         public float CameraSize = 4;
         public ObservationStagePoint[] StagePoints => GetComponentsInChildren<ObservationStagePoint>(true);

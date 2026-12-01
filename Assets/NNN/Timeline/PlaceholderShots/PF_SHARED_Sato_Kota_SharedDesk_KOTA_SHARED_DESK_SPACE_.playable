@@ -1,0 +1,626 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-5474822408072165817
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dce57aa8aaa34faaa7bd03a1d53b2e08, type: 3}
+  m_Name: "Line ID\u672A\u8A2D\u5B9A\uFF08\u7121\u52B9\uFF09"
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.HumanLineMarker
+  m_Time: 0.25
+  Enabled: 0
+  Comment: "\u672A\u8A2D\u5B9A\uFF1ALine ID\u3092\u6307\u5B9A\u3057\u3001\u5BFE\u5FDC\u3059\u308B\u53F0\u8A5E\u306E\u8AAC\u660E\u3092\u8A18\u5165\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
+  LineId: 
+  StepIndex: 0
+  LineIndex: 0
+  EndMode: 0
+  DurationSeconds: 2.5
+--- !u!114 &-5269535149797944537
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21dcc2386d650c4597f3633c75a1f98, type: 3}
+  m_Name: "Cat Idle (\u4EEE)"
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationTrack
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips:
+  - m_Version: 1
+    m_Start: 0
+    m_ClipIn: 0
+    m_Asset: {fileID: 8077922280771179929}
+    m_Duration: 13.999999999999
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -5269535149797944537}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 1
+    m_PreExtrapolationMode: 1
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: AnimationPlayableAsset
+  m_Markers:
+    m_Objects: []
+  m_InfiniteClipPreExtrapolation: 0
+  m_InfiniteClipPostExtrapolation: 0
+  m_InfiniteClipOffsetPosition: {x: 0, y: 0, z: 0}
+  m_InfiniteClipOffsetEulerAngles: {x: 0, y: 0, z: 0}
+  m_InfiniteClipTimeOffset: 0
+  m_InfiniteClipRemoveOffset: 0
+  m_InfiniteClipApplyFootIK: 1
+  mInfiniteClipLoop: 0
+  m_MatchTargetFields: 63
+  m_Position: {x: 0, y: 0, z: 0}
+  m_EulerAngles: {x: 0, y: 0, z: 0}
+  m_AvatarMask: {fileID: 0}
+  m_ApplyAvatarMask: 1
+  m_TrackOffset: 0
+  m_InfiniteClip: {fileID: 0}
+  m_OpenClipOffsetRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+  m_ApplyOffsets: 0
+--- !u!114 &-3670757433772564521
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00aa95fb524f13b7fe0c135a7f3253, type: 3}
+  m_Name: KOTA_SHARED_DESK_SPACE_HUMAN_LOOK
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
+  m_Time: 12
+  Enabled: 1
+  Comment: "\u4F50\u85E4\u304C\u30DA\u30F3\u3092\u898B\u3066\u3001\u77ED\u304F\u606F\u3092\u3064\u304F\u3002"
+  LogId: KOTA_SHARED_DESK_SPACE_HUMAN_LOOK
+  LogIndex: 6
+--- !u!114 &-1560350702436207009
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df522f93c12f48bd9368c4d4512c5cc2, type: 3}
+  m_Name: NEXT 2
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.WaitForInputMarker
+  m_Time: 3
+  Human:
+    exposedName: PlaceholderHuman
+    defaultValue: {fileID: 0}
+  Cat:
+    exposedName: PlaceholderCat
+    defaultValue: {fileID: 0}
+  HumanLoop: {fileID: 7400000, guid: 2a86206456f32874f9e7aa233e4f9c8f, type: 2}
+  CatLoop: {fileID: 7400000, guid: 7aaa5ebed9bf485408ad0a91ae16ff66, type: 2}
+  BlendSeconds: 0.25
+  ButtonLabel: "NEXT \u25B6"
+--- !u!114 &-981806981659507795
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21dcc2386d650c4597f3633c75a1f98, type: 3}
+  m_Name: "Human Idle (\u4EEE)"
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationTrack
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips:
+  - m_Version: 1
+    m_Start: 0
+    m_ClipIn: 0
+    m_Asset: {fileID: 6719692632722745079}
+    m_Duration: 13.999999999999
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -981806981659507795}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 1
+    m_PreExtrapolationMode: 1
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: AnimationPlayableAsset
+  m_Markers:
+    m_Objects: []
+  m_InfiniteClipPreExtrapolation: 0
+  m_InfiniteClipPostExtrapolation: 0
+  m_InfiniteClipOffsetPosition: {x: 0, y: 0, z: 0}
+  m_InfiniteClipOffsetEulerAngles: {x: 0, y: 0, z: 0}
+  m_InfiniteClipTimeOffset: 0
+  m_InfiniteClipRemoveOffset: 0
+  m_InfiniteClipApplyFootIK: 1
+  mInfiniteClipLoop: 0
+  m_MatchTargetFields: 63
+  m_Position: {x: 0, y: 0, z: 0}
+  m_EulerAngles: {x: 0, y: 0, z: 0}
+  m_AvatarMask: {fileID: 0}
+  m_ApplyAvatarMask: 1
+  m_TrackOffset: 0
+  m_InfiniteClip: {fileID: 0}
+  m_OpenClipOffsetRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+  m_ApplyOffsets: 0
+--- !u!114 &-466455456879941669
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df522f93c12f48bd9368c4d4512c5cc2, type: 3}
+  m_Name: NEXT 5
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.WaitForInputMarker
+  m_Time: 9
+  Human:
+    exposedName: PlaceholderHuman
+    defaultValue: {fileID: 0}
+  Cat:
+    exposedName: PlaceholderCat
+    defaultValue: {fileID: 0}
+  HumanLoop: {fileID: 7400000, guid: 2a86206456f32874f9e7aa233e4f9c8f, type: 2}
+  CatLoop: {fileID: 7400000, guid: 7aaa5ebed9bf485408ad0a91ae16ff66, type: 2}
+  BlendSeconds: 0.25
+  ButtonLabel: "NEXT \u25B6"
+--- !u!114 &-158657471316229297
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a16748d9461eae46a725db9776d5390, type: 3}
+  m_Name: Markers
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.MarkerTrack
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips: []
+  m_Markers:
+    m_Objects:
+    - {fileID: 5710574134663535291}
+    - {fileID: 373162680035338615}
+    - {fileID: 8984093639752531371}
+    - {fileID: -1560350702436207009}
+    - {fileID: 4236133248118422731}
+    - {fileID: 5494187891779011669}
+    - {fileID: 5515105574466968444}
+    - {fileID: 6441219005642422755}
+    - {fileID: 5080314110621538751}
+    - {fileID: -466455456879941669}
+    - {fileID: 1231938284633182837}
+    - {fileID: 6916403701199552383}
+    - {fileID: -3670757433772564521}
+    - {fileID: 4537403630949968826}
+    - {fileID: -5474822408072165817}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfda56da833e2384a9677cd3c976a436, type: 3}
+  m_Name: PF_SHARED_Sato_Kota_SharedDesk_KOTA_SHARED_DESK_SPACE_
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.TimelineAsset
+  m_Version: 0
+  m_Tracks:
+  - {fileID: -981806981659507795}
+  - {fileID: -5269535149797944537}
+  m_FixedDuration: 14
+  m_EditorSettings:
+    m_Framerate: 60
+    m_ScenePreview: 1
+  m_DurationMode: 1
+  m_MarkerTrack: {fileID: -158657471316229297}
+--- !u!114 &373162680035338615
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df522f93c12f48bd9368c4d4512c5cc2, type: 3}
+  m_Name: NEXT 1
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.WaitForInputMarker
+  m_Time: 1
+  Human:
+    exposedName: PlaceholderHuman
+    defaultValue: {fileID: 0}
+  Cat:
+    exposedName: PlaceholderCat
+    defaultValue: {fileID: 0}
+  HumanLoop: {fileID: 7400000, guid: 2a86206456f32874f9e7aa233e4f9c8f, type: 2}
+  CatLoop: {fileID: 7400000, guid: 7aaa5ebed9bf485408ad0a91ae16ff66, type: 2}
+  BlendSeconds: 0.25
+  ButtonLabel: "NEXT \u25B6"
+--- !u!114 &1231938284633182837
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00aa95fb524f13b7fe0c135a7f3253, type: 3}
+  m_Name: KOTA_SHARED_DESK_SPACE_CAT_PAW
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
+  m_Time: 10
+  Enabled: 1
+  Comment: "\u30B3\u30BF\u304C\u524D\u8DB3\u3092\u4F38\u3070\u3057\u3001\u4F5C\u696D\u4E2D\u306E\u30DA\u30F3\u3092\u4E00\u672C\u3060\u3051\u5E8A\u3078\u843D\u3068\u3059\u3002"
+  LogId: KOTA_SHARED_DESK_SPACE_CAT_PAW
+  LogIndex: 5
+--- !u!114 &4236133248118422731
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00aa95fb524f13b7fe0c135a7f3253, type: 3}
+  m_Name: KOTA_SHARED_DESK_SPACE_CAT_JUMP
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
+  m_Time: 4
+  Enabled: 1
+  Comment: "\u4ECA\u56DE\u306F\u30AD\u30FC\u30DC\u30FC\u30C9\u3067\u306F\u306A\u304F\u3001\u673A\u6A2A\u306E\u732B\u7528\u30AF\u30C3\u30B7\u30E7\u30F3\u3078\u98DB\u3073\u4E57\u308B\u3002"
+  LogId: KOTA_SHARED_DESK_SPACE_CAT_JUMP
+  LogIndex: 2
+--- !u!114 &4537403630949968826
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df522f93c12f48bd9368c4d4512c5cc2, type: 3}
+  m_Name: NEXT 7
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.WaitForInputMarker
+  m_Time: 13
+  Human:
+    exposedName: PlaceholderHuman
+    defaultValue: {fileID: 0}
+  Cat:
+    exposedName: PlaceholderCat
+    defaultValue: {fileID: 0}
+  HumanLoop: {fileID: 7400000, guid: 2a86206456f32874f9e7aa233e4f9c8f, type: 2}
+  CatLoop: {fileID: 7400000, guid: 7aaa5ebed9bf485408ad0a91ae16ff66, type: 2}
+  BlendSeconds: 0.25
+  ButtonLabel: "NEXT \u25B6"
+--- !u!114 &5080314110621538751
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00aa95fb524f13b7fe0c135a7f3253, type: 3}
+  m_Name: KOTA_SHARED_DESK_SPACE_CAT_REST
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
+  m_Time: 8
+  Enabled: 1
+  Comment: "\u30B3\u30BF\u304C\u3057\u3070\u3089\u304F\u4F11\u3080\u3002\u4F50\u85E4\u306F\u4F5C\u696D\u3092\u7D9A\u3051\u308B\u3002"
+  LogId: KOTA_SHARED_DESK_SPACE_CAT_REST
+  LogIndex: 4
+--- !u!114 &5494187891779011669
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df522f93c12f48bd9368c4d4512c5cc2, type: 3}
+  m_Name: NEXT 3
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.WaitForInputMarker
+  m_Time: 5
+  Human:
+    exposedName: PlaceholderHuman
+    defaultValue: {fileID: 0}
+  Cat:
+    exposedName: PlaceholderCat
+    defaultValue: {fileID: 0}
+  HumanLoop: {fileID: 7400000, guid: 2a86206456f32874f9e7aa233e4f9c8f, type: 2}
+  CatLoop: {fileID: 7400000, guid: 7aaa5ebed9bf485408ad0a91ae16ff66, type: 2}
+  BlendSeconds: 0.25
+  ButtonLabel: "NEXT \u25B6"
+--- !u!114 &5515105574466968444
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00aa95fb524f13b7fe0c135a7f3253, type: 3}
+  m_Name: KOTA_SHARED_DESK_SPACE_CAT_LOOK
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
+  m_Time: 6
+  Enabled: 1
+  Comment: "\u30B3\u30BF\u304C\u732B\u7528\u30B9\u30DA\u30FC\u30B9\u304B\u3089\u4F50\u85E4\u3092\u898B\u308B\u3002"
+  LogId: KOTA_SHARED_DESK_SPACE_CAT_LOOK
+  LogIndex: 3
+--- !u!114 &5710574134663535291
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00aa95fb524f13b7fe0c135a7f3253, type: 3}
+  m_Name: KOTA_SHARED_DESK_SPACE_HUMAN_PC
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
+  m_Time: 0
+  Enabled: 1
+  Comment: "\u4F50\u85E4\u304CPC\u4F5C\u696D\u3092\u59CB\u3081\u308B\u3002\u58CA\u308C\u3084\u3059\u3044\u5C0F\u7269\u306F\u53CE\u7D0D\u3055\u308C\u3066\u3044\u308B\u3002"
+  LogId: KOTA_SHARED_DESK_SPACE_HUMAN_PC
+  LogIndex: 0
+--- !u!114 &6441219005642422755
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df522f93c12f48bd9368c4d4512c5cc2, type: 3}
+  m_Name: NEXT 4
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.WaitForInputMarker
+  m_Time: 7
+  Human:
+    exposedName: PlaceholderHuman
+    defaultValue: {fileID: 0}
+  Cat:
+    exposedName: PlaceholderCat
+    defaultValue: {fileID: 0}
+  HumanLoop: {fileID: 7400000, guid: 2a86206456f32874f9e7aa233e4f9c8f, type: 2}
+  CatLoop: {fileID: 7400000, guid: 7aaa5ebed9bf485408ad0a91ae16ff66, type: 2}
+  BlendSeconds: 0.25
+  ButtonLabel: "NEXT \u25B6"
+--- !u!114 &6719692632722745079
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
+  m_Name: AnimationPlayableAsset of HUMAN_IDLE_STAND
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
+  m_Clip: {fileID: 7400000, guid: 2a86206456f32874f9e7aa233e4f9c8f, type: 2}
+  m_Position: {x: 0, y: 0, z: 0}
+  m_EulerAngles: {x: 0, y: 0, z: 0}
+  m_UseTrackMatchFields: 1
+  m_MatchTargetFields: 63
+  m_RemoveStartOffset: 1
+  m_ApplyFootIK: 1
+  m_Loop: 1
+  m_Version: 1
+  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+--- !u!114 &6916403701199552383
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df522f93c12f48bd9368c4d4512c5cc2, type: 3}
+  m_Name: NEXT 6
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.WaitForInputMarker
+  m_Time: 11
+  Human:
+    exposedName: PlaceholderHuman
+    defaultValue: {fileID: 0}
+  Cat:
+    exposedName: PlaceholderCat
+    defaultValue: {fileID: 0}
+  HumanLoop: {fileID: 7400000, guid: 2a86206456f32874f9e7aa233e4f9c8f, type: 2}
+  CatLoop: {fileID: 7400000, guid: 7aaa5ebed9bf485408ad0a91ae16ff66, type: 2}
+  BlendSeconds: 0.25
+  ButtonLabel: "NEXT \u25B6"
+--- !u!114 &8077922280771179929
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 030f85c3f73729f4f976f66ffb23b875, type: 3}
+  m_Name: AnimationPlayableAsset of Neko - standing idle
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AnimationPlayableAsset
+  m_Clip: {fileID: 7400000, guid: 7aaa5ebed9bf485408ad0a91ae16ff66, type: 2}
+  m_Position: {x: 0, y: 0, z: 0}
+  m_EulerAngles: {x: 0, y: 0, z: 0}
+  m_UseTrackMatchFields: 1
+  m_MatchTargetFields: 63
+  m_RemoveStartOffset: 1
+  m_ApplyFootIK: 1
+  m_Loop: 1
+  m_Version: 1
+  m_Rotation: {x: 0, y: 0, z: 0, w: 1}
+--- !u!114 &8984093639752531371
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00aa95fb524f13b7fe0c135a7f3253, type: 3}
+  m_Name: KOTA_SHARED_DESK_SPACE_CAT_APPROACH
+  m_EditorClassIdentifier: Assembly-CSharp::NNN.ObservationLogMarker
+  m_Time: 2
+  Enabled: 1
+  Comment: "\u30B3\u30BF\u304C\u4F50\u85E4\u306E\u305D\u3070\u3078\u6765\u308B\u3002"
+  LogId: KOTA_SHARED_DESK_SPACE_CAT_APPROACH
+  LogIndex: 1

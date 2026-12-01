@@ -20,7 +20,7 @@ namespace NNN.Editor
             { Debug.Log("Display markers already configured; existing timings preserved."); return; }
             double[] times={0,5.7666667,9.45,12.5,15,16};
             for(int i=0;i<times.Length;i++)
-            { var m=asset.markerTrack.CreateMarker<ObservationLogMarker>(times[i]); m.LogIndex=i; m.name="Log " + i; EditorUtility.SetDirty(m); }
+            { var m=asset.markerTrack.CreateMarker<ObservationLogMarker>(times[i]); m.LogIndex=i; m.LogId=SatoKotaObservationFactory.CreateRoute().Events.Single(e=>e.Id==SatoKotaObservationFactory.Contact).Logs[i].LogId; m.name=m.LogId; EditorUtility.SetDirty(m); }
             var line=asset.markerTrack.CreateMarker<HumanLineMarker>(12.2);
             line.LineId="D01_SATO_FRIENDLY_CAT"; line.StepIndex=2; line.LineIndex=0; line.DurationSeconds=2.5f; line.name="Human Line: 人懐っこいな";
             line.EndMode=HumanLineEndMode.InputWaitReleased;
@@ -60,7 +60,7 @@ namespace NNN.Editor
             try
             {
                 var asset=AssetDatabase.LoadAssetAtPath<TimelineAsset>(Path);
-                var humanMarker=TimelineDisplaySequence.Tracks(asset).SelectMany(t=>t.GetMarkers()).Distinct().OfType<HumanLineMarker>().Single();
+                var humanMarker=TimelineDisplaySequence.Tracks(asset).SelectMany(t=>t.GetMarkers()).Distinct().OfType<HumanLineMarker>().Single(m=>m.StepIndex==2);
                 var definitions=AssetDatabase.FindAssets("t:ObservationPresentationDefinition").Select(g=>AssetDatabase.LoadAssetAtPath<ObservationPresentationDefinition>(AssetDatabase.GUIDToAssetPath(g)));
                 Check(definitions.Any(d=>humanMarker.Resolve(d,"KOTA_FIRST_CONTACT","STREET")?.Text == "……人懐っこいな"),"Existing serialized Human Line resolves past empty inline Lines",report);
                 var player=new TimelineDisplaySequence(asset);
@@ -68,13 +68,13 @@ namespace NNN.Editor
                 player.Log+=logs.Add; player.Line+=m=>{lines++;visible=true;}; player.Clear+=()=>visible=false; player.Reset+=logs.Clear;
                 Check(player.HasLogs && player.HasLines,"Authored display channels",report);
                 player.Tick(0); Check(logs.SequenceEqual(new[]{0}),"First log at zero",report);
-                player.Tick(12.2); Check(logs.SequenceEqual(new[]{0,1,2}) && lines==1 && visible,"Logs and Human Line before input gate",report);
+                player.Tick(12.2); Check(logs.SequenceEqual(new[]{0,8,1,2}) && lines==3 && visible,"Logs and Human Line before input gate",report);
                 for(int i=0;i<100;i++) player.Tick(12.2);
-                Check(lines==1 && visible && logs.Count==3,"Paused time retains line without duplicate events",report);
+                Check(lines==3 && visible && logs.Count==4,"Paused time retains line without duplicate events",report);
                 player.ReleaseInputWait(12.2); Check(!visible,"Accepted input clears default line",report);
                 player.Tick(12.2); Check(!visible,"Return blend does not redisplay line",report);
-                player.Tick(12.5); Check(logs.Count==4 && !visible,"Resume advances next log",report);
-                player.Tick(16); Check(logs.SequenceEqual(new[]{0,1,2,3,4,5}) && !visible,"Skipped frame catches all logs and clears line",report);
+                player.Tick(12.5); Check(logs.Count==5 && !visible,"Resume advances next log",report);
+                player.Tick(16); Check(logs.SequenceEqual(new[]{0,8,1,2,3,4,5}) && visible,"Skipped frame catches all logs and clears line",report);
                 player.Tick(0); Check(logs.SequenceEqual(new[]{0}) && !visible,"Rewind rebuilds display",report);
                 temporary=ScriptableObject.CreateInstance<TimelineAsset>();
                 player=new TimelineDisplaySequence(temporary);

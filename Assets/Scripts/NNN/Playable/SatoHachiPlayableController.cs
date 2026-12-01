@@ -31,8 +31,11 @@ namespace NNN
         public bool IsTransitioning { get; private set; }
         private Coroutine transition;
         public ObservationSimulator Simulator { get; private set; }
+        public KotaScenarioRunner Scenario { get; private set; }
+        public ObservationSimulationState CurrentState => Scenario?.State ?? Simulator?.State;
+        public CatReportResult CurrentReport => Scenario?.Report ?? Simulator?.DayContext?.CatReport;
         public ObservationRouteDefinition Route { get; private set; }
-        public ObservationDayPhase Phase => Simulator?.DayContext?.Phase ?? ObservationDayPhase.Completed;
+        public ObservationDayPhase Phase => Scenario?.Phase ?? Simulator?.DayContext?.Phase ?? ObservationDayPhase.Completed;
         public int Day { get; private set; }
         public bool SliceComplete { get; private set; }
         public int SceneIndex { get; private set; } = -1;
@@ -103,7 +106,14 @@ namespace NNN
             Presentation.Stop(); Presentation.ResetShotTelemetry(); Measurements.Clear(); DayResults.Clear(); SliceComplete = false; Error = null;
             foreach (var prop in Presentation.Props) prop.ResetProp(true);
             Route = Content != null ? Content.CreateRoute() : SatoHachiObservationFactory.CreateRoute();
-            Simulator = new ObservationSimulator(Route, Seed);
+            Scenario = null; Simulator = null;
+            try { Scenario = Content?.CreateScenario(Route); }
+            catch (NotSupportedException e) { Error = e.Message; AutoAdvance = false; Debug.LogError(Error, this); return; }
+            Simulator = Scenario == null ? new ObservationSimulator(Route, Seed) : null;
+            if (Scenario != null)
+            {
+                Route.Actions = Scenario.Actions;
+            }
             insights = new ObservationInsightPresenter(Content != null ? Content.CreateInsights() : SatoHachiInsightFactory.Create()); Reviews.Clear();
             string folder = Path.Combine(Application.isEditor ? Path.GetFullPath(Path.Combine(Application.dataPath, "..")) : Application.persistentDataPath, "Logs/Playable");
             Directory.CreateDirectory(folder);
@@ -117,6 +127,15 @@ namespace NNN
             Review = null; ReviewVisible = false;
             measurement = new PlayableDayMeasurement { Day = day, StartUtc = DateTime.UtcNow.ToString("O"), Automated = AutoAdvance };
             dayStart = Time.realtimeSinceStartupAsDouble;
+            if (Scenario != null)
+            {
+                Scenario.BeginDay(day); Scenes = Scenario.Scenes; Options = Scenario.Options();
+                Presentation.SyncWorld(Scenario.State.WorldFlags);
+                Presentation.SyncPreparation(Scenario.State.Relationship.HomeReadiness);
+                Presentation.ResetDay();
+                nextAuto = Time.unscaledTime + .9f;
+                return;
+            }
             // 翌朝のOperationEffectを先に適用してから、そのWorldFlagsに設備表示を合わせる。
             // 当日の観察は一度だけ実行し、以降は確定したScenesを再生する。Viewで再抽選しない。
             Simulator.BeginDay(day);
@@ -147,6 +166,7 @@ namespace NNN
             if (!CanAdvance) return;
             measurement.Clicks++;
             if (Presentation.IsWaitingForInput) { Presentation.ResumeTimeline(); return; }
+            if (Scenario != null) { AdvanceScenario(); return; }
             switch (Phase)
             {
                 case ObservationDayPhase.Observing:
@@ -176,7 +196,7 @@ namespace NNN
         public void SelectGuided()
         {
             if (IsTransitioning || Phase != ObservationDayPhase.ActionSelection || SliceComplete) return;
-            string id = Definition.GuidedActions[Day - 1];
+            string id = Scenario != null ? KotaScenarioData.Guided[Day - 1] : Definition.GuidedActions[Day - 1];
             if (!Options.Any(x => x.Definition.Id == id && x.IsAvailable)) { Error = "Guided候補がありません: " + id; AutoAdvance = false; return; }
             SelectAction(id);
         }
@@ -184,13 +204,19 @@ namespace NNN
         {
             if (IsTransitioning || Phase != ObservationDayPhase.ActionSelection || !Options.Any(x => x.Definition.Id == id && x.IsAvailable)) return;
             SelectedAction = Route.Actions.Single(x => x.Id == id);
+            if (Scenario != null)
+            {
+                Scenario.Choose(id); Investigation = Scenario.Investigation;
+                measurement.SelectedActionId = id; measurement.Clicks++;
+                return;
+            }
             // 比較元は工作適用前のスナップショット。翌日のInsightが実際の環境差を説明するために使う。
             if (SelectedAction.Kind == NNNActionKind.Operation) insights.RecordOperation(id, Simulator);
             Investigation = Simulator.ApplyNNNAction(id); measurement.SelectedActionId = id; measurement.Clicks++;
         }
         private void FinishDay()
         {
-            DayResults.Add(Simulator.EndDay());
+            if (Scenario != null) Scenario.EndDay(); else DayResults.Add(Simulator.EndDay());
             measurement.EndUtc = DateTime.UtcNow.ToString("O"); measurement.Seconds = Time.realtimeSinceStartupAsDouble - dayStart;
             Measurements.Add(measurement);
             File.AppendAllText(CsvPath, string.Join(",", measurement.Day, measurement.StartUtc, measurement.EndUtc,
@@ -198,6 +224,43 @@ namespace NNN
                 measurement.Scenes, measurement.CatReportId, measurement.Clicks, measurement.Automated ? "Auto" : "Manual") + "\n");
             Debug.Log("Playable DAY " + Day + ": " + measurement.Seconds.ToString("F2") + " sec / " + measurement.Scenes + " scenes / " + measurement.Clicks + " inputs / " + measurement.SelectedActionId);
             if (Day == 11) Debug.Log("Playable TOTAL: " + Measurements.Sum(x => x.Seconds).ToString("F2") + " sec. CSV: " + CsvPath);
+        }
+        private void AdvanceScenario()
+        {
+            if (Scenario.ResultPending)
+            {
+                ChangeView(() =>
+                {
+                    Scenario.EvaluateDay(); Scenes = Scenario.Scenes;
+                    Presentation.SyncWorld(Scenario.State.WorldFlags);
+                    Presentation.SyncPreparation(Scenario.State.Relationship.HomeReadiness);
+                    Presentation.ResetDay();
+                });
+                return;
+            }
+            if (Phase == ObservationDayPhase.Observing)
+            {
+                if (SceneIndex + 1 < Scenes.Count)
+                {
+                    int next = SceneIndex + 1;
+                    ChangeView(() => { SceneIndex = next; measurement.Scenes++; Presentation.SetupScene(Scenes[next]); },
+                        () => Presentation.PlayPreparedScene(Scenes[next], AutoAdvance));
+                }
+                else
+                {
+                    SceneIndex++; Presentation.Stop(); Scenario.CompleteObservation();
+                    measurement.CatReportId = Scenario.Report.Id; Review = Scenario.Review(); Reviews.Add(Review); ReviewVisible = true;
+                }
+            }
+            else if (Phase == ObservationDayPhase.CatReport)
+            {
+                if (ReviewVisible) ReviewVisible = false; else Scenario.CompleteReport();
+            }
+            else if (Phase == ObservationDayPhase.Completed)
+            {
+                if (Day == 11) { FinishDay(); SliceComplete = true; }
+                else ChangeView(() => { FinishDay(); BeginDay(Day + 1); });
+            }
         }
     }
 }

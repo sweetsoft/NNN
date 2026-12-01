@@ -9,5 +9,6 @@ namespace NNN
         public abstract ObservationRouteDefinition CreateRoute();
         /// <summary>同じRouteに対応する表示定義を供給する。比較履歴は別のInsightPresenterが持つ。</summary>
         public abstract List<ObservationInsightDefinition> CreateInsights();
+        public virtual KotaScenarioRunner CreateScenario(ObservationRouteDefinition route) => null;
     }
 }

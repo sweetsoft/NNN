@@ -40,6 +40,8 @@ namespace NNN
             Stage(d, Living, "NIGHT", "INTRO_HOME_NIGHT", "Human_Inside", "Cat_IntroBed", true);
             Step(d, Living, "NIGHT", 1, Act(ObservationActor.Human, "HUMAN_WALK", "Human_PassBed"));
             AddLine(d, Contact, "STREET", 2, "D01_SATO_FRIENDLY_CAT", "……人懐っこいな");
+            AddDepartureLine(d);
+            D01ProposedLines.Apply(d);
             AddLine(d, Entry, "REUNION", 0, "D02_SATO_RECOGNIZE_CAT", "あ、昨日の猫");
             AddLine(d, Entry, "REUNION", 3, "D03_SATO_FOLLOWING_ME", "……ついてくるの？", PresentationLineType.Spoken);
             AddLine(d, Entry, "ENTRANCE", 2, "D11_SATO_WAIT", "え、ちょっと", PresentationLineType.Spoken);
@@ -48,6 +50,20 @@ namespace NNN
             AddLine(d, Living, "NIGHT", 3, "D15_SATO_STAYING_HERE", "帰る気、ないのかな");
             AddLine(d, DeskTrouble, "", 2, "L02_SATO_WORKSPACE", "そこは仕事するところ", PresentationLineType.Spoken);
             AddLine(d, DeskTrouble, "", 5, "L03_SATO_BACK_AGAIN", "……また来た");
+        }
+        /// <summary>既存の確定台詞を保持したまま、退場前の一言だけを追加する。</summary>
+        public static void AddDepartureLine(ObservationPresentationDefinition d)
+        {
+            var binding = d.FindStep(Contact, "STREET", 6);
+            if (binding == null)
+            {
+                binding = new LogStageBinding { EventId = Contact, SceneId = "STREET", StepIndex = 6 };
+                d.LogStages.Add(binding);
+                binding.Steps.Add(Act(ObservationActor.Human, "HUMAN_WALK", "Human_Out", 3));
+            }
+            if (!binding.Steps.Any(s => s.Line != null && s.Line.Text == "……そろそろ帰らないと"))
+                binding.Steps.Add(new PresentationStep { Line = new PresentationLine {
+                    LineId = "D01_SATO_TIME_TO_GO_HOME", Text = "……そろそろ帰らないと", LineType = PresentationLineType.Mutter, DurationSeconds = 2.5f } });
         }
         private static void AddLine(ObservationPresentationDefinition d, string e, string scene, int index, string lineId, string text,
             PresentationLineType type = PresentationLineType.Mutter)

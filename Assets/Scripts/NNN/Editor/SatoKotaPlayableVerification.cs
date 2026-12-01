@@ -27,8 +27,8 @@ namespace NNN.Editor
         /// <summary>Scene生成は別の検証入口が担当する。ここでは保存済みSceneの参照切れも検出する。</summary>
         public static void RunBatch()
         {
-            EditorSceneManager.OpenScene(SatoKotaPlayableSceneBuilder.KotaScenePath);
-            SessionState.SetBool(Key, true); EditorApplication.isPlaying = true;
+            // 現行Kotaはフラグ方式。旧Simulator用の検証本体はLegacy比較用として残す。
+            KotaScenarioVerification.RunPlayBatch();
         }
         private static void Tick()
         {
@@ -69,7 +69,7 @@ namespace NNN.Editor
                     Check(prop.Target.activeSelf == (allowed && !temporaryHidden), "World prop visibility");
                 }
                 if (!c.SliceComplete) return;
-                Check(lines.SequenceEqual(new[] { "1:……人懐っこいな", "2:あ、昨日の猫", "2:……ついてくるの？", "2:え、ちょっと", "2:……どうしよう",
+                Check(lines.SequenceEqual(new[] { "1:……人懐っこいな", "1:……そろそろ帰らないと", "2:あ、昨日の猫", "2:……ついてくるの？", "2:え、ちょっと", "2:……どうしよう",
                     "3:とりあえず、これくらいあれば……", "3:帰る気、ないのかな", "4:そこは仕事するところ", "4:……また来た" }), "Human Line occurrence/order");
                 Debug.Log("HUMAN LINE: PASS / DAY1-4 order / fast occurrence / review and day isolation");
                 Check(humanAnimationAdvanced, "Stepped human animation must advance during Play Mode");

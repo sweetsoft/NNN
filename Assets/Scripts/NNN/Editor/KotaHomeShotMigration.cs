@@ -52,8 +52,8 @@ namespace NNN.Editor
                 // 既存の明示的な演出設定は勝手に別背景へ置き換えない。
                 if (binding != null && binding.BackgroundId != "HOME") continue;
                 float hour = scene.Min(x => x.Time);
-                string suffix = hour < 11 ? "Moning" : hour < 16 ? "Day" : hour < 19 ? "Evening" : "Night";
-                string path = EventShotPrefabMigration.Folder + "/PF_Kota_HomeLiving" + suffix + ".prefab";
+                string suffix = hour < 11 ? "Morning" : hour < 16 ? "Day" : hour < 19 ? "Evening" : "Night";
+                string path = EventShotPrefabMigration.Folder + "/PF_SHARED_Sato_Kota_HomeLiving" + suffix + ".prefab";
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 if (prefab == null) throw new InvalidOperationException("Missing HOME prefab: " + path);
                 if (binding == null)

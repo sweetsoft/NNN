@@ -321,7 +321,7 @@ MonoBehaviour:
   - EventId: KOTA_FIRST_CONTACT
     SceneId: STREET
     Comment: "\u5915\u65B9\u3001\u4F50\u85E4\u304C\u81EA\u5B85\u8FD1\u304F\u306E\u4F4F\u5B85\u8857\u3092\u6B69\u3044\u3066\u5E30\u308B\u3002\n\u4F50\u85E4\u304C\u3057\u3083\u304C\u3080\u3002\u30B3\u30BF\u306F\u9003\u3052\u305A\u3001\u3059\u3050\u305D\u3070\u306B\u6B8B\u308B\u3002\n(\u80CC\u666F\uFF1A\u4F4F\u5B85\u8857\u30FB\u81EA\u5B85\u8FD1\u304F\u306E\u8DEF\u4E0A\u30FB\u5915\u65B9\uFF0F\u6642\u9593\u5E2F\uFF1A\u5915\u65B9
-      17:00\u301C17:30)"
+      17:00\u301C17:42)"
     StagePrefab: {fileID: 2651132857191635419, guid: 26db83e818dce694c817acc7368a8c05, type: 3}
     BackgroundId: RESIDENTIAL_EVENING
     HumanStartPoint: Human_Return
@@ -665,6 +665,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -691,6 +692,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -735,6 +737,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 0.55
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -752,6 +755,7 @@ MonoBehaviour:
       PropState: 2
       DurationSeconds: 0.65
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -769,6 +773,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 0.3
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -795,6 +800,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -821,6 +827,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -964,6 +971,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 0.35
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -981,6 +989,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.9
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1007,6 +1016,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 0.8
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1024,6 +1034,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.1
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1050,6 +1061,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 0.6
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1067,6 +1079,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 0.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1084,6 +1097,7 @@ MonoBehaviour:
       PropState: 4
       DurationSeconds: 0.4
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1119,6 +1133,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1145,6 +1160,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1171,6 +1187,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1197,6 +1214,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 0.55
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1214,6 +1232,7 @@ MonoBehaviour:
       PropState: 2
       DurationSeconds: 0.65
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1231,6 +1250,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 0.3
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1257,6 +1277,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1283,6 +1304,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1309,6 +1331,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1353,6 +1376,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1379,6 +1403,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1405,6 +1430,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1449,6 +1475,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1475,6 +1502,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1519,6 +1547,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1545,6 +1574,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1571,6 +1601,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1597,6 +1628,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1614,6 +1646,7 @@ MonoBehaviour:
       PropState: 0
       DurationSeconds: 0.15
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1631,6 +1664,7 @@ MonoBehaviour:
       PropState: 0
       DurationSeconds: 0.15
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1657,6 +1691,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1674,6 +1709,7 @@ MonoBehaviour:
       PropState: 0
       DurationSeconds: 0.15
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1691,6 +1727,7 @@ MonoBehaviour:
       PropState: 0
       DurationSeconds: 0.15
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1735,6 +1772,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 0.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1752,6 +1790,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1778,6 +1817,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.2
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1804,6 +1844,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1848,6 +1889,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1892,6 +1934,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1936,6 +1979,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1962,6 +2006,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -1988,6 +2033,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -2014,6 +2060,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -2040,6 +2087,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -2066,6 +2114,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -2092,6 +2141,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -2118,6 +2168,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -2144,6 +2195,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -2170,6 +2222,7 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
@@ -2196,9 +2249,199 @@ MonoBehaviour:
       PropState: 1
       DurationSeconds: 1.5
       Line:
+        LineId: 
         Speaker: 0
         LineType: 0
         Text: 
+        DurationSeconds: 2.5
+    CatMarker: 
+    CatDestination: 
+    HumanMarker: 
+    PropId: 
+    PropDestination: 
+  - EventId: KOTA_FIRST_CONTACT
+    SceneId: STREET
+    StepIndex: 6
+    Steps:
+    - Actor: 0
+      ActionId: HUMAN_WALK
+      TargetPointId: Human_Out
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 3
+      Line:
+        LineId: 
+        Speaker: 0
+        LineType: 0
+        Text: 
+        DurationSeconds: 2.5
+    - Actor: 0
+      ActionId: 
+      TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 0.75
+      Line:
+        LineId: D01_SATO_TIME_TO_GO_HOME
+        Speaker: 0
+        LineType: 1
+        Text: "\u2026\u2026\u305D\u308D\u305D\u308D\u5E30\u3089\u306A\u3044\u3068"
+        DurationSeconds: 2.5
+    - Actor: 0
+      ActionId: 
+      TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 0.75
+      Line:
+        LineId: D01_SATO_MORE_MESSAGES
+        Speaker: 0
+        LineType: 0
+        Text: "\u2026\u2026\u307E\u3060\u6765\u308B\u306E\u304B\u3001\u9023\u7D61"
+        DurationSeconds: 2.5
+    - Actor: 0
+      ActionId: 
+      TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 0.75
+      Line:
+        LineId: D01_SATO_NOTICE_CAT
+        Speaker: 0
+        LineType: 0
+        Text: "\u3093\uFF1F \u2026\u2026\u732B\uFF1F"
+        DurationSeconds: 2.5
+    - Actor: 0
+      ActionId: 
+      TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 0.75
+      Line:
+        LineId: D01_SATO_FRIENDLY_REACTION
+        Speaker: 0
+        LineType: 0
+        Text: "\u3048\u3001\u306A\u306B\u3002\u4EBA\u61D0\u3063\u3053\u3044\u306A\u3001\u304A\u524D"
+        DurationSeconds: 2.5
+    - Actor: 0
+      ActionId: 
+      TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 0.75
+      Line:
+        LineId: D01_SATO_WHY_SO_CLOSE
+        Speaker: 0
+        LineType: 0
+        Text: "\u2026\u2026\u3069\u3046\u3057\u305F\u306E\uFF1F \u305D\u3093\u306A\u306B\u304F\u3063\u3064\u3044\u3066"
+        DurationSeconds: 2.5
+    - Actor: 0
+      ActionId: 
+      TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 0.75
+      Line:
+        LineId: D01_SATO_CAT_REPLIED
+        Speaker: 0
+        LineType: 0
+        Text: "\u3075\u3075\u3063\u3002\u8FD4\u4E8B\u3057\u305F"
+        DurationSeconds: 2.5
+    - Actor: 0
+      ActionId: 
+      TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 0.75
+      Line:
+        LineId: D01_SATO_WORK_REMINDER
+        Speaker: 0
+        LineType: 0
+        Text: "\u2026\u2026\u3042\u3001\u4ED5\u4E8B"
+        DurationSeconds: 2.5
+    - Actor: 0
+      ActionId: 
+      TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 0.75
+      Line:
+        LineId: D01_SATO_SORRY_TIME_TO_GO
+        Speaker: 0
+        LineType: 0
+        Text: "\u3054\u3081\u3093\u306D\u3002\u305D\u308D\u305D\u308D\u5E30\u3089\u306A\u3044\u3068"
+        DurationSeconds: 2.5
+    - Actor: 0
+      ActionId: 
+      TargetPointId: 
+      TargetType: 0
+      TargetId: 
+      TargetAnchorId: 
+      StartPointId: 
+      DestinationPointId: 
+      FaceTarget: 0
+      TargetPropId: 
+      PropState: 1
+      DurationSeconds: 0.75
+      Line:
+        LineId: D01_SATO_GOODBYE
+        Speaker: 0
+        LineType: 0
+        Text: "\u2026\u2026\u3058\u3083\u3042\u306D"
         DurationSeconds: 2.5
     CatMarker: 
     CatDestination: 

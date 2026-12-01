@@ -73,6 +73,7 @@ namespace NNN
             displaySequence?.ReleaseInputWait(inputWait.PresentationTime);
             return true;
         }
+        public bool IsPlaceholder { get; private set; }
         public ObservationStageView CurrentStage { get; private set; }
         public Camera StageCamera;
         private Vector3 cameraPosition;
@@ -116,6 +117,7 @@ namespace NNN
             var staging = new GameObject("Stage Setup");
             staging.transform.SetParent(transform, false); staging.SetActive(false);
             CurrentStage = Instantiate(binding.StagePrefab, staging.transform).GetComponent<ObservationStageView>();
+            CurrentStage.ConfigureTimeline(binding);
             var directors = CurrentStage.GetComponentsInChildren<PlayableDirector>(true);
             UsesTimeline = directors.Length > 0;
             director = CurrentStage.TimelineDirector;
@@ -126,6 +128,14 @@ namespace NNN
             }
             if (director == null && directors.Length == 1) director = directors[0];
             foreach (var item in directors) item.playOnAwake = false;
+            if (director != null && director.playableAsset == null)
+            {
+                // Assetがない場合だけ通常Stepへ戻す。既存PrefabもAnimatorを自動検出して重複を防ぐ。
+                foreach (var root in CurrentStage.TimelineActorRoots) if (root != null) root.SetActive(false);
+                foreach (var animator in CurrentStage.GetComponentsInChildren<Animator>(true)) animator.gameObject.SetActive(false);
+                director = null; UsesTimeline = false;
+                Debug.LogWarning("Shot Timeline Asset is missing; using Presentation Steps.", CurrentStage);
+            }
             if (UsesTimeline && director == null)
                 Debug.LogWarning("Multiple Directors: specify ObservationStageView.TimelineDirector. NEXT remains available.", CurrentStage);
             CurrentStage.transform.SetParent(transform, false);
@@ -189,6 +199,7 @@ namespace NNN
         public void ResetDay()
         {
             Stop(); EventId = null; SceneId = null; LogIndex = 0; LogCount = 0; CurrentEventCgId = null;
+            IsPlaceholder = false;
             SetStage(new SceneStageBinding()); Caption = "今日は、どんな一日になるだろう。";
         }
         /// <summary>Coroutineだけでなく、途中のActor/Prop移動も打ち切る。</summary>
@@ -210,6 +221,7 @@ namespace NNN
         public void SetupScene(ObservationScene scene)
         {
             Stop(); EventId = scene.EventId; SceneId = scene.SceneId;
+            IsPlaceholder = scene.IsPlaceholder;
             Caption = null; LogIndex = 0; LogCount = scene.Logs.Count; CurrentEventCgId = null;
             currentStage = Actions.Definition.Stages.Find(x => x.EventId == EventId &&
                 (x.SceneId ?? "") == (SceneId ?? "")) ?? new SceneStageBinding();
@@ -245,7 +257,7 @@ namespace NNN
             inputWait = director.GetComponent<TimelineInputWait>();
             if (inputWait == null) inputWait = director.gameObject.AddComponent<TimelineInputWait>();
             inputWait.Begin(director);
-            displaySequence = new TimelineDisplaySequence(director.playableAsset as UnityEngine.Timeline.TimelineAsset);
+            displaySequence = new TimelineDisplaySequence(director.playableAsset as UnityEngine.Timeline.TimelineAsset, logs);
             displaySequence.Reset += () => { visibleTimelineLogs.Clear(); LogIndex = 0; Caption = null; };
             displaySequence.Clear += ClearLine;
             displaySequence.ClearImage += ClearEventImage;
@@ -316,7 +328,6 @@ namespace NNN
             Actions.Human.gameObject.SetActive(!UsesTimeline);
             Actions.Cat.gameObject.SetActive(!UsesTimeline);
             foreach (var prop in Props) prop.gameObject.SetActive(CurrentStage == null);
-            if (UsesTimeline) { SetBackground(binding.BackgroundId); return; }
             foreach (var prop in ActiveProps) prop.ResetProp();
             // 朝の準備状態は値コピー。場面Setupで準備途中を演出しても世界状態へ書き戻さない。
             foreach (var preparation in CurrentStage != null ? CurrentStage.Preparation : PreparationProps)
@@ -324,6 +335,8 @@ namespace NNN
                     (preparationSnapshot & preparation.Required) == preparation.Required);
             ApplySetups(Actions.Definition.WorldPropSetups);
             SetBackground(binding.BackgroundId);
+            if (!UsesTimeline)
+            {
             Actions.Human.ResetPose(); Actions.Cat.ResetPose();
             Actions.Human.SetVisible(true); Actions.Cat.SetVisible(true);
             Actions.Human.PlaceAt(Marker(binding.HumanStartPoint) ?? Marker("Human_Default"));
@@ -335,6 +348,7 @@ namespace NNN
                 if (cat != null) Actions.Cat.Face(cat.forward);
             }
             Face(Actions.Human, binding.HumanFacing); Face(Actions.Cat, binding.CatFacing);
+            }
             ApplySetups(binding.PropSetups);
             foreach (var world in CurrentStage != null ? CurrentStage.WorldVisibility : WorldProps)
             {

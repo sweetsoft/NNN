@@ -9,6 +9,8 @@ namespace NNN
     [CreateAssetMenu(menuName = "NNN/Playable/Sato Kota")]
     public sealed class SatoKotaPlayableContent : ObservationPlayableContent
     {
+        public KotaScenarioInput ScenarioInput = new KotaScenarioInput();
+        public override KotaScenarioRunner CreateScenario(ObservationRouteDefinition route) => new KotaScenarioRunner(route, ScenarioInput);
         public override ObservationRouteDefinition CreateRoute() => SatoKotaObservationFactory.CreateRoute();
         public override List<ObservationInsightDefinition> CreateInsights() => SatoKotaInsightFactory.Create();
     }

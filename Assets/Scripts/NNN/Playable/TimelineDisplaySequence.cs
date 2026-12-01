@@ -11,6 +11,7 @@ namespace NNN
     public sealed class TimelineDisplaySequence
     {
         private readonly List<IMarker> markers;
+        private readonly IList<ObservationLogEntry> logs;
         private int cursor;
         private HumanLineMarker activeLine;
         private EventImageMarker activeImage;
@@ -25,10 +26,11 @@ namespace NNN
         public event Action Clear;
         public event Action Reset;
         public float Remaining(double time) => double.IsPositiveInfinity(expires) ? float.PositiveInfinity : (float)Math.Max(0, expires-time);
-        public TimelineDisplaySequence(TimelineAsset asset)
+        public TimelineDisplaySequence(TimelineAsset asset, IList<ObservationLogEntry> logs = null)
         {
+            this.logs = logs;
             markers = Tracks(asset).SelectMany(t=>t.GetMarkers()).Distinct()
-                .Where(m=>m is ObservationLogMarker || m is HumanLineMarker || m is ClearHumanLineMarker || m is EventImageMarker)
+                .Where(m=>(m is ObservationLogMarker lm && lm.Enabled) || (m is HumanLineMarker hm && hm.Enabled) || m is ClearHumanLineMarker || m is EventImageMarker)
                 .OrderBy(m=>m.time).ThenBy(m=>m is ObservationLogMarker ? 0 : m is ClearHumanLineMarker ? 1 : 2).ToList();
             HasImages = markers.Any(m=>m is EventImageMarker);
             HasLogs = markers.Any(m=>m is ObservationLogMarker);
@@ -49,7 +51,7 @@ namespace NNN
             while(cursor<markers.Count && markers[cursor].time<=time)
             {
                 var marker=markers[cursor++]; Expire(marker.time);
-                if(marker is ObservationLogMarker log) Log?.Invoke(log.LogIndex);
+                if(marker is ObservationLogMarker log) Log?.Invoke(logs == null ? log.LogIndex : log.ResolveIndex(logs));
                 else if(marker is EventImageMarker image) { activeImage=image; Image?.Invoke(image); }
                 else if(marker is ClearHumanLineMarker) ClearActiveLine();
                 else if(marker is HumanLineMarker line)

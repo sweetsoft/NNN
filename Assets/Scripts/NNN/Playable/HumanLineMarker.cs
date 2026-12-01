@@ -12,7 +12,8 @@ namespace NNN
     /// <summary>現在のEventId / SceneIdに属する既存Presentation Lineを参照する。</summary>
     public sealed class HumanLineMarker : Marker
     {
-        [TextArea(2, 5), Tooltip("内容確認用コメント。ゲーム内表示やID解決には使用しません。") ]
+        public bool Enabled = true;
+        [TextArea(2, 5), Tooltip("編集用メモ。ログ・台詞の内容確認用で、ゲーム内表示やID解決には使用しません。") ]
         public string Comment;
         [Tooltip("台本のHuman Line ID。例: D01_SATO_FRIENDLY_CAT")]
         public string LineId;

@@ -78,8 +78,8 @@ namespace NNN.Editor
             var old = d.Stages.SingleOrDefault(x => x.EventId == eventId && string.IsNullOrEmpty(x.SceneId));
             if (old == null) return false; // 再実行でユーザー編集や添字を再変更しない。
             string suffix = night ? "Night" : "Evening";
-            var livingPrefab = Load("PF_Kota_HomeLiving" + suffix);
-            var deskPrefab = Load("PF_SatoHome_Desk" + suffix);
+            var livingPrefab = Load("PF_SHARED_Sato_Kota_HomeLiving" + suffix);
+            var deskPrefab = Load("PF_SHARED_Sato_Kota_Desk" + suffix);
             var living = JsonUtility.FromJson<SceneStageBinding>(JsonUtility.ToJson(old));
             var desk = JsonUtility.FromJson<SceneStageBinding>(JsonUtility.ToJson(old));
             living.SceneId = "LIVING"; living.StagePrefab = livingPrefab;

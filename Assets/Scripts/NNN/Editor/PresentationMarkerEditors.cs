@@ -91,7 +91,7 @@ namespace NNN.Editor
         protected override Color Tint => new Color(.12f, .43f, .8f);
         protected override string Title => "Observation Log / 観察ログ";
         protected override int Symbol => 0;
-        protected override string Details(IMarker marker) => $"Log Index: {((ObservationLogMarker)marker).LogIndex}\n{((ObservationLogMarker)marker).Comment}";
+        protected override string Details(IMarker marker) => $"Log ID: {((ObservationLogMarker)marker).LogId}\n{((ObservationLogMarker)marker).Comment}";
     }
 
     [CustomTimelineEditor(typeof(HumanLineMarker))]
